@@ -2,6 +2,7 @@ import { type ChangeEvent, type FormEvent, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Link } from '@/components/Link';
 import { JOB_LEVELS } from '@/constants/levels';
+import { useSession } from '@/lib/auth-client';
 import { createJob, type JobFormInput, updateJob } from '@/lib/jobsApi';
 import type { Job } from '@/types/api';
 import styles from './Auth.module.css';
@@ -53,6 +54,9 @@ export default function JobFormPage() {
   const { jobId } = useParams();
   const isEdit = Boolean(jobId);
   const navigate = useNavigate();
+  // ProtectedRoute ya espera a que resuelva la sesión antes de renderizar
+  // esta página, así que acá siempre hay sesión cuando isEdit es true.
+  const { data: session } = useSession();
 
   const [form, setForm] = useState<JobFormState>(INITIAL_STATE);
   const [error, setError] = useState<string | null>(null);
@@ -78,6 +82,17 @@ export default function JobFormPage() {
           return;
         }
         const job: Job = await response.json();
+
+        // Ownership en la página: el servidor ya responde 403 al guardar
+        // (y tiene sus tests), pero no tiene sentido mostrar un formulario
+        // completo que después se niega. Sesión distinta o empleo sin
+        // dueño (seed, userId vacío) → vuelvo al detalle, que es público.
+        // Mismo patrón de comparación que DetailOwnerActions en Detail.tsx.
+        if (session?.user?.id !== job.userId) {
+          navigate(`/jobs/${jobId}`, { replace: true });
+          return;
+        }
+
         setForm({
           title: job.title,
           company: job.company,
@@ -101,7 +116,7 @@ export default function JobFormPage() {
 
     loadJob();
     return () => controller.abort();
-  }, [jobId, isEdit]);
+  }, [jobId, isEdit, session, navigate]);
 
   const handleChange = (
     event: ChangeEvent<
