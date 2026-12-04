@@ -39,9 +39,6 @@ export default function Profile() {
     }
   };
 
-  const numberOfFavorites = useFavoritesStore(
-    (state) => state.favorites.length,
-  );
   const clearFavorites = useFavoritesStore((state) => state.clearFavorites);
 
   const handleLogout = async () => {
@@ -60,14 +57,6 @@ export default function Profile() {
     >
       <title>Perfil · laburoDev</title>
       <div className={styles.container}>
-        <div className={styles.header}>
-          <div className={styles.avatar}>
-            <User />
-          </div>
-          <h1 className={styles.name}>{user?.name ?? ''}</h1>
-          <p className={styles.email}>{user?.email ?? ''}</p>
-        </div>
-
         <div className={styles.section}>
           <h2 className={styles.sectionTitle}>Cuenta</h2>
           <div className={styles.infoGrid}>
@@ -78,10 +67,6 @@ export default function Profile() {
             <div className={styles.infoItem}>
               <span className={styles.infoLabel}>Email</span>
               <span className={styles.infoValue}>{user?.email ?? '—'}</span>
-            </div>
-            <div className={styles.infoItem}>
-              <span className={styles.infoLabel}>Favoritos</span>
-              <span className={styles.infoValue}>{numberOfFavorites}</span>
             </div>
           </div>
         </div>
