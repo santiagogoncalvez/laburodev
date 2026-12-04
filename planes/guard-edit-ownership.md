@@ -1,5 +1,7 @@
 # Guard de ownership en el formulario de edición
 
+> **Estado (2026-12-02): APLICADO y VERIFICADO.** Commit `cb05b0a` en `development`. Funciona en **local** (guion de 6 pasos completo) y en **preview de desarrollo remoto** (confirmado por Santiago). El flujo `planes/` quedó probado de punta a punta: un agente sin contexto del repo lo aplicó solo a partir de la ruta del plan, respetando las secciones "Qué NO hacer" y "Cómo verificar".
+
 ## Contexto
 
 La ruta `/jobs/:jobId/edit` solo valida sesión + rol `recruiter` (`ProtectedRoute`), pero **no** chequea que el empleo sea del usuario. Cualquier recruiter puede abrir la URL de edición de un empleo ajeno, ver el formulario completo con los datos y recién al guardar recibe el 403 del servidor ("No autorizado para modificar este empleo").
