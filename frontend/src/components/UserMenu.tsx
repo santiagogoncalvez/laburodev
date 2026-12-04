@@ -72,6 +72,9 @@ export function UserMenu() {
             aria-hidden="true"
           />
           <div className="user-menu-panel" role="menu">
+            <span className="user-menu-role">
+              Rol: {isRecruiter ? 'Reclutador' : 'Candidato'}
+            </span>
             {isRecruiter && (
               <button type="button" role="menuitem" onClick={handlePublish}>
                 Publicar empleo

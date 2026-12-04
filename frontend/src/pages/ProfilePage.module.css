@@ -73,36 +73,49 @@
 	font-size: var(--fs-body);
 }
 
-.experienceItem {
-	margin-bottom: var(--space-4);
+/* Selector de rol simétrico (candidato ↔ reclutador): mismo patrón de
+   tarjetas del registro, borde transparente → acento + check al activo. */
+.roleSelector {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--space-3);
 }
 
-.experienceItem:last-child {
-	margin-bottom: 0;
-}
-
-.experienceTitle {
-	font-size: var(--fs-body);
-	font-weight: 500;
-}
-
-.experienceCompany {
-	color: var(--text-2);
-	font-size: var(--fs-small);
-}
-
-.experienceDescription {
-	color: var(--text-2);
-}
-
-.skills {
+.roleOption {
 	display: flex;
-	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid transparent;
+	border-radius: var(--r-md);
+	background-color: var(--bg-soft);
+	font: inherit;
+	font-weight: 500;
+	color: var(--text);
+	text-align: left;
+	cursor: pointer;
+}
+
+.roleOption:disabled {
+	cursor: default;
+	opacity: 0.7;
+}
+
+.roleOptionActive {
+	color: var(--accent);
+	border-color: var(--accent);
+}
+
+.roleOptionLabel {
+	display: flex;
+	align-items: center;
 	gap: var(--space-2);
 }
 
-.skill {
-	composes: badge from global;
+.roleNotice {
+	color: var(--text-2);
+	font-size: var(--fs-small);
+	margin-top: var(--space-3);
 }
 
 .roleError {
@@ -115,11 +128,6 @@
 	display: flex;
 	gap: var(--space-3);
 	margin-top: var(--space-5);
-}
-
-.editButton {
-	composes: btn btn-primary from global;
-	flex: 1;
 }
 
 .logoutButton {

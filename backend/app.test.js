@@ -943,4 +943,39 @@ describe("Perfil: candidate puede pasar a recruiter (Etapa C)", () => {
          headers: candidateHeaders,
       });
    });
+
+   test("update-user puede volver a candidate (rol simétrico) y bloquea publicar", async () => {
+      // Estado inicial idempotente: recruiter (el test anterior lo deja así).
+      const up = await fetch(`${BASE_URL}/api/auth/update-user`, {
+         method: "POST",
+         headers: { "Content-Type": "application/json", ...candidateHeaders },
+         body: JSON.stringify({ name: "Test Jobs", role: "recruiter" }),
+      });
+      assert.strictEqual(up.status, 200, await up.text());
+
+      const down = await fetch(`${BASE_URL}/api/auth/update-user`, {
+         method: "POST",
+         headers: { "Content-Type": "application/json", ...candidateHeaders },
+         body: JSON.stringify({ name: "Test Jobs", role: "candidate" }),
+      });
+      assert.strictEqual(down.status, 200, await down.text());
+
+      const session = await (await fetch(`${BASE_URL}/api/auth/get-session`, {
+         headers: candidateHeaders,
+      })).json();
+      assert.strictEqual(session.user.role, "candidate");
+
+      // Bajado a candidate ya no publica: el server responde 403 de rol.
+      const published = await fetch(`${BASE_URL}/jobs`, {
+         method: "POST",
+         headers: { "Content-Type": "application/json", ...candidateHeaders },
+         body: JSON.stringify({
+            title: "T005 candidate bajado no publica",
+            company: "Downgrade Corp",
+            data: { technology: ["qa"], mode: "remoto", level: "junior" },
+         }),
+      });
+      assert.strictEqual(published.status, 403);
+      assert.match((await published.json()).message, /recruiter/);
+   });
 });

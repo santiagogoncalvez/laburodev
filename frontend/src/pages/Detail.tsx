@@ -21,7 +21,7 @@ import { formatTechnology } from '@/constants/technologies';
 import { useSession } from '@/lib/auth-client';
 import { deleteJob } from '@/lib/jobsApi';
 import { useFavoritesStore } from '@/store/favoritesStore';
-import type { Job } from '@/types/api';
+import { getUserRole, type Job } from '@/types/api';
 import styles from './Detail.module.css';
 
 interface JobSectionProps {
@@ -70,8 +70,9 @@ interface DetailPageHeaderProps {
   job: Job;
 }
 
-// Acciones del dueño (Etapa B): Editar y Eliminar solo si la sesión
-// coincide con job.userId. Los empleos del seed (userId null) no muestran nada.
+// Acciones del dueño: solo si la sesión coincide con job.userId Y el rol
+// es recruiter. Si el dueño bajó a candidate, sus empleos quedan guardados
+// pero sin acciones hasta volver a recruiter (el server devolvería 403 igual).
 function DetailOwnerActions({ job }: DetailPageHeaderProps) {
   const { data: session } = useSession();
   const navigate = useNavigate();
@@ -79,8 +80,9 @@ function DetailOwnerActions({ job }: DetailPageHeaderProps) {
   const [error, setError] = useState<string | null>(null);
 
   const isOwner = session?.user?.id != null && session.user.id === job.userId;
+  const canManage = isOwner && getUserRole(session?.user) === 'recruiter';
 
-  if (!isOwner) return null;
+  if (!canManage) return null;
 
   const handleDelete = async () => {
     // Eliminación directa (T-003): sin alertas de navegador.

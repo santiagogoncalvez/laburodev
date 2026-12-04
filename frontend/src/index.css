@@ -251,6 +251,13 @@ button {
 	background-color: var(--bg-soft);
 }
 
+.user-menu-role {
+	padding: 0.35rem 0.8rem 0.15rem;
+	color: var(--text-2);
+	font-size: var(--fs-small);
+	font-weight: 500;
+}
+
 /* Formularios: sólidos sutiles, sin bordes */
 input[type="text"],
 input[type="search"],
