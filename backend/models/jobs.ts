@@ -64,9 +64,34 @@ export class JobModel {
     technology,
     modality,
     location,
+    userId,
+    ids,
   }: GetAllParams = {}): Promise<PaginatedJobsResponse> {
+    // T-006: ?ids= (lista vacía) → página vacía SIN consultar la DB:
+    // nunca error y nunca "cae hacia atrás" devolviendo todos los empleos.
+    if (ids !== undefined && ids.length === 0) {
+      return {
+        data: [],
+        total: 0,
+        limit: Number(limit ?? 10),
+        offset: Number(offset ?? 0),
+      };
+    }
+
     let sql = "SELECT * FROM jobs WHERE 1=1";
     const params: (string | number)[] = [];
+
+    // T-006 mine: solo los empleos del dueño (user_id NULL del seed no matchea).
+    if (userId !== undefined) {
+      sql += " AND user_id = ?";
+      params.push(userId);
+    }
+
+    // T-006 ids: placeholders dinámicos parametrizados (nunca interpolar valores).
+    if (ids !== undefined) {
+      sql += ` AND id IN (${ids.map(() => "?").join(", ")})`;
+      params.push(...ids);
+    }
 
     if (search) {
       sql += " AND (title LIKE ? OR description LIKE ?)";

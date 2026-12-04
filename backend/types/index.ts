@@ -49,6 +49,10 @@ export interface GetAllParams {
   technology?: string;
   modality?: string;
   location?: string;
+  /** Dueño de los empleos (T-006, GET /jobs?mine=true). */
+  userId?: string;
+  /** Lista blanca de ids (T-006, GET /jobs?ids=...). */
+  ids?: string[];
 }
 
 /** Valores distintos que alimentan los selects de filtros (GET /jobs/options). */

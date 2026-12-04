@@ -2,6 +2,7 @@
 // Vite proxy en dev, rewrite de Vercel en prod) para que las cookies de
 // sesión viajen. El GET del detalle también usa el alias para que el
 // userId del dueño llegue en mismo origen.
+import { parseApiError } from './apiError';
 
 export interface JobFormInput {
   title: string;
@@ -22,30 +23,13 @@ export interface JobFormInput {
   };
 }
 
-async function parseError(response: Response): Promise<string> {
-  try {
-    const body: unknown = await response.json();
-    if (
-      typeof body === 'object' &&
-      body !== null &&
-      'message' in body &&
-      typeof body.message === 'string'
-    ) {
-      return body.message;
-    }
-  } catch {
-    // Sin body JSON: mensaje genérico.
-  }
-  return 'Ocurrió un error. Intentá de nuevo.';
-}
-
 export async function createJob(input: JobFormInput): Promise<string> {
   const response = await fetch('/api/jobs', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
   });
-  if (!response.ok) throw new Error(await parseError(response));
+  if (!response.ok) throw new Error(await parseApiError(response));
   const job: unknown = await response.json();
   if (typeof job === 'object' && job !== null && 'id' in job) {
     return String(job.id);
@@ -62,7 +46,7 @@ export async function updateJob(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
   });
-  if (!response.ok) throw new Error(await parseError(response));
+  if (!response.ok) throw new Error(await parseApiError(response));
   return id;
 }
 
@@ -70,5 +54,5 @@ export async function deleteJob(id: string): Promise<void> {
   const response = await fetch(`/api/jobs/${id}`, {
     method: 'DELETE',
   });
-  if (!response.ok) throw new Error(await parseError(response));
+  if (!response.ok) throw new Error(await parseApiError(response));
 }

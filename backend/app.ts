@@ -39,7 +39,7 @@ app.get("/health", (_req, res) => {
 });
 
 app.use((_req, res) => {
-  res.status(404).json({ message: "Not found" });
+  res.status(404).json({ message: "Ruta no encontrada" });
 });
 
 // El body-parser marca JSON inválido con err.type = "entity.parse.failed".
@@ -55,10 +55,12 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   console.error(err);
 
   if (isInvalidJson(err)) {
-    return res.status(400).json({ message: "Invalid JSON body" });
+    return res
+      .status(400)
+      .json({ message: "El cuerpo de la petición no es un JSON válido" });
   }
 
-  res.status(500).json({ message: "Internal server error" });
+  res.status(500).json({ message: "Error interno del servidor" });
 });
 
 if (process.env.NODE_ENV !== "production" && process.env.NODE_ENV !== "test") {

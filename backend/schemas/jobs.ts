@@ -69,6 +69,12 @@ const partialJobSchema = z.object({
   content: contentSchema.partial().optional(),
 });
 
+// Lista de ids para GET /jobs?ids=... (T-006): UUIDs reales, tope 100 y
+// la lista vacía es VÁLIDA (?ids= → página vacía, nunca error).
+export const idsArraySchema = z
+  .array(z.string().uuid("ID de empleo inválido"))
+  .max(100, "Máximo 100 ids");
+
 // Tipos de entrada derivados del esquema (una sola fuente de verdad).
 export type JobInput = z.infer<typeof jobSchema>;
 export type JobUpdateInput = z.infer<typeof partialJobSchema>;

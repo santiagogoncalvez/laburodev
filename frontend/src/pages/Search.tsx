@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { JobListings } from '@/components/JobListings';
 import { Pagination } from '@/components/Pagination';
 import {
@@ -9,10 +9,49 @@ import {
 import { SearchResultsSkeleton } from '@/components/SearchResultsSkeleton';
 import { Skeleton } from '@/components/Skeleton';
 import { API_URL } from '@/config';
+import { caughtErrorMessage, parseApiError } from '@/lib/apiError';
+import { useSession } from '@/lib/auth-client';
+import { useFavoritesStore } from '@/store/favoritesStore';
 import type { Job, PaginatedJobsResponse } from '@/types/api';
 import styles from './Search.module.css';
 
 const RESULTS_PER_PAGE = 10;
+
+/** T-006: una sola vista, tres modos — la ruta define el modo. */
+export type SearchMode = 'all' | 'mine' | 'favorites';
+
+/** T-006: títulos de la sección por modo (en `all` mandan los defaults). */
+const HEADINGS_BY_MODE = {
+  mine: {
+    title: 'Publicados',
+    subtitle: 'Empleos que publicaste en laburoDev.',
+  },
+  favorites: {
+    title: 'Favoritos',
+    subtitle: 'Empleos que guardaste para revisar después.',
+  },
+} as const;
+
+/** T-006: estados vacíos por modo (solo sin criterios activos en la URL). */
+const EMPTY_BY_MODE = {
+  mine: {
+    message: 'Todavía no publicaste empleos',
+    to: '/jobs/new',
+    cta: 'Publicar empleo',
+  },
+  favorites: {
+    message: 'Todavía no guardaste favoritos',
+    to: '/search',
+    cta: 'Explorar empleos',
+  },
+} as const;
+
+/** T-006: prefijo del <title> por modo. */
+const TITLE_LABEL: Record<SearchMode, string> = {
+  all: 'Resultados',
+  mine: 'Publicados',
+  favorites: 'Favoritos',
+};
 
 // Pura (solo usa su argumento): vive a nivel de módulo para que el efecto de
 // lectura de la URL no dependa de identidades que cambian en cada render.
@@ -29,8 +68,20 @@ const readFromParams = (sp: URLSearchParams) => {
   };
 };
 
-const useFilters = () => {
+const useFilters = (mode: SearchMode) => {
   const [searchParams, setSearchParams] = useSearchParams();
+
+  // T-006: la vista de favoritos se apoya en la sesión y en los ids del store.
+  const { data, isPending } = useSession();
+  const hasSession = Boolean(data);
+  const sessionReady = useFavoritesStore((state) => state.sessionReady);
+  const favorites = useFavoritesStore((state) => state.favorites);
+
+  // Solo la lista de ids importa (string estable): togglear un favorito en
+  // /search no re-dispara el fetch de empleos ni su skeleton. En /favorites
+  // sí refresca la lista filtrada, pero sin volver a mostrar el skeleton.
+  const favoritesKey = mode === 'favorites' ? favorites.join(',') : '';
+  const lastCriteriaRef = useRef<string | null>(null);
 
   const [filters, setFilters] = useState<JobFilters>(
     () => readFromParams(searchParams).filters,
@@ -50,9 +101,22 @@ const useFilters = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    // T-006 favoritos: sin sesión no hay fetch (la vista muestra el CTA) y
+    // con sesión se espera sessionReady para usar los ids ya sincronizados.
+    if (mode === 'favorites' && (!hasSession || !sessionReady)) return;
+
     async function fetchJobs() {
       try {
-        setLoading(true);
+        // Refetch solo por cambio de favoritos (mismos criterios): silencioso.
+        const criteriaKey = JSON.stringify([
+          filters,
+          currentPage,
+          textToFilter,
+        ]);
+        const isFavoritesRefresh =
+          mode === 'favorites' && lastCriteriaRef.current === criteriaKey;
+        lastCriteriaRef.current = criteriaKey;
+        if (!isFavoritesRefresh) setLoading(true);
 
         const params = new URLSearchParams();
         if (textToFilter) params.append('text', textToFilter);
@@ -65,15 +129,19 @@ const useFilters = () => {
         params.append('limit', String(RESULTS_PER_PAGE));
         params.append('offset', String(offset));
 
+        if (mode === 'mine') params.append('mine', 'true');
+        if (mode === 'favorites') params.append('ids', favoritesKey);
+
         const queryParams = params.toString();
 
-        const response = await fetch(`${API_URL}/jobs?${queryParams}`);
+        // `all` sigue con la URL absoluta (invariante de los consumidores
+        // actuales); mine/favorites usan /api relativo para que viajen las
+        // cookies de sesión (proxy de Vite / rewrite de Vercel).
+        const base = mode === 'all' ? API_URL : '/api';
+        const response = await fetch(`${base}/jobs?${queryParams}`);
 
         if (!response.ok) {
-          const errBody: { message?: string } = await response
-            .json()
-            .catch(() => ({}));
-          throw new Error(errBody.message || `Error ${response.status}`);
+          throw new Error(await parseApiError(response));
         }
 
         // Defensivo: campos opcionales en el parseo, ver types/api.ts
@@ -82,17 +150,25 @@ const useFilters = () => {
         setJobs(json.data ?? []);
         setTotal(json.total ?? 0);
         setError(null);
-      } catch {
-        setError(
-          'No se pudieron cargar los empleos. Revisá que la API esté corriendo.',
-        );
+      } catch (err) {
+        setError(caughtErrorMessage(err));
       } finally {
         setLoading(false);
       }
     }
 
     fetchJobs();
-  }, [filters, currentPage, textToFilter]);
+    // favorites entra en las dependencias: tras el merge de
+    // useFavoritesSync se repite el fetch con los ids definitivos.
+  }, [
+    filters,
+    currentPage,
+    textToFilter,
+    mode,
+    hasSession,
+    sessionReady,
+    favoritesKey,
+  ]);
 
   // Atrás/adelante del navegador: la URL manda, el estado la sigue.
   // Este efecto nunca escribe la URL, solo la lee: no hay ciclo posible.
@@ -166,6 +242,8 @@ const useFilters = () => {
     totalPages,
     currentPage,
     textToFilter,
+    sessionPending: isPending,
+    hasSession,
     handlePageChange,
     handleSearch,
     handleTextFilter,
@@ -173,7 +251,13 @@ const useFilters = () => {
   };
 };
 
-export default function SearchPage() {
+interface SearchPageProps {
+  /** T-006: la ruta define el modo (all = /search, mine = /my-jobs,
+   *  favorites = /favorites). */
+  mode?: SearchMode;
+}
+
+export default function SearchPage({ mode = 'all' }: SearchPageProps) {
   const {
     filters,
     jobs,
@@ -183,62 +267,108 @@ export default function SearchPage() {
     totalPages,
     currentPage,
     textToFilter,
+    sessionPending,
+    hasSession,
     handlePageChange,
     handleSearch,
     handleTextFilter,
     handleClearSearch,
-  } = useFilters();
+  } = useFilters(mode);
 
-  const title = loading
-    ? `Cargando... - laburoDev`
-    : `Resultados: ${total}, Página ${currentPage} - laburoDev`;
+  // En `all` mandan los defaults de SearchFormSection (nada cambia en /search).
+  const headings = mode === 'all' ? null : HEADINGS_BY_MODE[mode];
+  const empty = mode === 'all' ? null : EMPTY_BY_MODE[mode];
+
+  // Favoritos sin sesión: la tarjeta CTA reemplaza buscador y resultados
+  // (sin fetch). Con la sesión pendiente se espera: nunca un CTA falso.
+  const showLoginCta = mode === 'favorites' && !sessionPending && !hasSession;
+
+  // Vacío propio del modo solo sin criterios en la URL: con texto o filtros
+  // activos manda el estado genérico de JobListings ("Limpiar búsqueda").
+  const hasCriteria =
+    textToFilter !== '' ||
+    filters.technology !== '' ||
+    filters.location !== '' ||
+    filters.experienceLevel !== '';
+  const showModeEmpty =
+    empty !== null && !loading && !error && !hasCriteria && total === 0;
+
+  const title =
+    loading && !showLoginCta
+      ? 'Cargando... - laburoDev'
+      : `${TITLE_LABEL[mode]}: ${total}, Página ${currentPage} - laburoDev`;
 
   return (
     <main>
       <title>{title}</title>
-      <meta
-        name="description"
-        content="Explora miles de oportunidades laborales en el sector tecnológico. Encontrá tu próximo empleo en laburoDev."
-      />
+      {mode === 'all' && (
+        <meta
+          name="description"
+          content="Explora miles de oportunidades laborales en el sector tecnológico. Encontrá tu próximo empleo en laburoDev."
+        />
+      )}
 
-      <SearchFormSection
-        initialText={textToFilter}
-        initialFilters={filters}
-        onSearch={handleSearch}
-        onTextFilter={handleTextFilter}
-      />
-
-      <section className={styles.searchResults}>
-        {loading ? (
-          <>
-            <Skeleton
-              style={{
-                width: '12rem',
-                height: '1rem',
-                marginBottom: 'var(--space-4)',
-              }}
-            />
-            <SearchResultsSkeleton count={RESULTS_PER_PAGE} />
-          </>
-        ) : error ? (
-          <p className="error-text">{error}</p>
-        ) : (
-          <>
-            <p className={styles.resultCount}>
-              {total} resultado{total === 1 ? '' : 's'} encontrado
-              {total === 1 ? '' : 's'}
-            </p>
-            <JobListings jobs={jobs} onClear={handleClearSearch} />
-          </>
-        )}
-        {totalPages > 1 && (
-          <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={handlePageChange}
+      {showLoginCta ? (
+        <div className="empty-state">
+          <p>Guarda tus favoritos en tu cuenta</p>
+          <Link to="/register" className="btn btn-primary">
+            Crear cuenta gratis
+          </Link>
+          <p>
+            ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link>
+          </p>
+        </div>
+      ) : (
+        <>
+          <SearchFormSection
+            initialText={textToFilter}
+            initialFilters={filters}
+            onSearch={handleSearch}
+            onTextFilter={handleTextFilter}
+            title={headings?.title}
+            subtitle={headings?.subtitle}
           />
-        )}
-      </section>
+
+          <section className={styles.searchResults}>
+            {loading ? (
+              <>
+                <Skeleton
+                  style={{
+                    width: '12rem',
+                    height: '1rem',
+                    marginBottom: 'var(--space-4)',
+                  }}
+                />
+                <SearchResultsSkeleton count={RESULTS_PER_PAGE} />
+              </>
+            ) : error ? (
+              <p className="error-text">{error}</p>
+            ) : showModeEmpty && empty ? (
+              <div className="empty-state">
+                <p>{empty.message}</p>
+                <Link to={empty.to} className="btn btn-primary">
+                  {empty.cta}
+                </Link>
+              </div>
+            ) : (
+              <>
+                <p className={styles.resultCount}>
+                  {total} resultado{total === 1 ? '' : 's'} encontrado
+                  {total === 1 ? '' : 's'}
+                </p>
+                <JobListings jobs={jobs} onClear={handleClearSearch} />
+              </>
+            )}
+            {totalPages > 1 && (
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
+            )}
+          </section>
+        </>
+      )}
     </main>
   );
 }

@@ -38,14 +38,14 @@ aiRouter.get(
       if (parseResult.error.issues.length > 0) {
         msg = parseResult.error.issues[0].message;
       }
-      return res.status(400).json({ error: msg });
+      return res.status(400).json({ message: msg });
     }
 
     const { id } = parseResult.data;
     const job = await JobModel.getById(id);
 
     if (!job) {
-      return res.status(404).json({ error: "Empleo no encontrado" });
+      return res.status(404).json({ message: "Empleo no encontrado" });
     }
 
     const techList = job.data?.technology?.length
@@ -83,7 +83,7 @@ aiRouter.get(
       // Guard tipado antes de tocar headers: sin aserción `!` sobre body.
       const body = webResponse.body;
       if (!body) {
-        return res.status(502).json({ error: "Respuesta vacía del modelo" });
+        return res.status(502).json({ message: "Respuesta vacía del modelo" });
       }
 
       webResponse.headers.forEach((value, key) => {
@@ -110,7 +110,7 @@ aiRouter.get(
       console.error("Error generando resumen:", error);
       if (!res.headersSent) {
         res.setHeader("Content-Type", "application/json");
-        return res.status(500).json({ error: "Error generando el resumen" });
+        return res.status(500).json({ message: "Error generando el resumen" });
       }
       res.end();
     }

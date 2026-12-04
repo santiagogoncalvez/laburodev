@@ -30,7 +30,18 @@ function App() {
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/search" element={<SearchPage />} />
+          <Route path="/search" element={<SearchPage mode="all" />} />
+          {/* T-006: favoritos siempre accesibles (sin sesión → CTA). */}
+          <Route path="/favorites" element={<SearchPage mode="favorites" />} />
+          {/* T-006: Publicaciones es solo recruiter (mismo patrón que /jobs/new). */}
+          <Route
+            path="/my-jobs"
+            element={
+              <ProtectedRoute redirectTo="/login" requiredRole="recruiter">
+                <SearchPage mode="mine" />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/jobs/:jobId" element={<JobDetail />} />
           {/* CRUD por propietario (Etapa B) + rol recruiter (Etapa C). */}
           <Route

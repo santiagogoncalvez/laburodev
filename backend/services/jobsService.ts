@@ -59,7 +59,7 @@ export class JobService {
       limit < 1 ||
       offset < 0
     ) {
-      return invalidInput("limit and offset must be valid numbers");
+      return invalidInput("Los parámetros limit y offset no son válidos");
     }
 
     const data = await JobModel.getAll({
@@ -149,7 +149,7 @@ export class JobService {
       data === undefined &&
       content === undefined
     ) {
-      return invalidInput("nothing to update");
+      return invalidInput("No hay nada para actualizar");
     }
 
     const parsed = validatePartialJob(record);

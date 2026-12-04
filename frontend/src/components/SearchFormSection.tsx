@@ -114,13 +114,24 @@ interface SearchFormSectionProps {
   onTextFilter: (text: string) => void;
   onSearch: (filters: JobFilters) => void;
   initialText: string;
+  /** T-006: título por modo (sin prop = Empleos, igual que siempre). */
+  title?: string;
+  /** T-006: subtítulo por modo (sin prop = el actual). */
+  subtitle?: string;
 }
+
+// Defaults = textos históricos de /search: sin props, nada cambia.
+const DEFAULT_TITLE = 'Encuentra tu próximo trabajo';
+const DEFAULT_SUBTITLE =
+  'Explora miles de oportunidades en el sector tecnológico.';
 
 export function SearchFormSection({
   initialFilters,
   onTextFilter,
   onSearch,
   initialText,
+  title,
+  subtitle,
 }: SearchFormSectionProps) {
   const idText = useId();
   const idTechnology = useId();
@@ -186,8 +197,8 @@ export function SearchFormSection({
 
   return (
     <section className="jobs-search">
-      <h1>Encuentra tu próximo trabajo</h1>
-      <p>Explora miles de oportunidades en el sector tecnológico.</p>
+      <h1>{title ?? DEFAULT_TITLE}</h1>
+      <p>{subtitle ?? DEFAULT_SUBTITLE}</p>
 
       {/* biome-ignore-start lint/a11y/useSemanticElements: role=search en <form> es el patron ARIA vigente */}
       <form

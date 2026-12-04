@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { API_URL } from '@/config';
+import { apiErrorMessage } from '@/lib/apiError';
 
 export function useAISummary(jobId: string) {
   const [summary, setSummary] = useState('');
@@ -43,14 +44,7 @@ export function useAISummary(jobId: string) {
       if (!response.ok) {
         // errData como unknown + narrowing explícito (sin `as`, sin any).
         const errData: unknown = await response.json().catch(() => undefined);
-        const apiMessage =
-          typeof errData === 'object' &&
-          errData !== null &&
-          'error' in errData &&
-          typeof errData.error === 'string'
-            ? errData.error
-            : undefined;
-        throw new Error(apiMessage ?? 'Error generando el resumen');
+        throw new Error(apiErrorMessage(response.status, errData));
       }
 
       // body es ReadableStream | null en los tipos: guard explícito (sin `!`).

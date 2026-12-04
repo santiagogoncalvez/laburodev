@@ -135,7 +135,7 @@ describe("GET /jobs/:id", () => {
       assert.strictEqual(response.status, 404);
 
       const json = await response.json();
-      assert.strictEqual(json.message, "Job not found");
+      assert.strictEqual(json.message, "Empleo no encontrado");
    });
 });
 
@@ -577,7 +577,7 @@ describe("GET /ai/summary/:id - [AI]", () => {
       const response = await fetch(`${BASE_URL}/ai/summary/no-existe`);
       assert.strictEqual(response.status, 400); // Zod validation UUID
       const json = await response.json();
-      assert.ok(json.error);
+      assert.ok(json.message);
    });
 
    test("debe responder 404 con UUID válido pero trabajo no existe", async () => {
@@ -585,7 +585,7 @@ describe("GET /ai/summary/:id - [AI]", () => {
       const response = await fetch(`${BASE_URL}/ai/summary/${fakeUuid}`);
       assert.strictEqual(response.status, 404);
       const json = await response.json();
-      assert.strictEqual(json.error, "Empleo no encontrado");
+      assert.strictEqual(json.message, "Empleo no encontrado");
    });
 
    test("debe incluir headers de rate limit", async () => {
@@ -979,3 +979,287 @@ describe("Perfil: candidate puede pasar a recruiter (Etapa C)", () => {
       assert.match((await published.json()).message, /recruiter/);
    });
 });
+
+// ---------------------------------------------------------------------------
+// T-006 — Vistas propias: Publicaciones (mine) y Favoritos (ids)
+// Escenarios Gherkin de la Sección 2 de memory/T-006-vistas-publicaciones-
+// y-favoritos.md (contrato aprobado por Santiago).
+// Nota: el setup de empleos se hace por DB (no por POST) para no gastar
+// requests del rate limit general (100 req/15 min) que comparte toda la
+// suite en un mismo proceso. La creación por API ya está cubierta arriba.
+// ---------------------------------------------------------------------------
+
+async function userIdByEmail(email) {
+   const result = await db.execute({
+      sql: 'SELECT id FROM "user" WHERE email = ?',
+      args: [email],
+   });
+   return result.rows[0].id;
+}
+
+// Empleo con dueño listo para los escenarios de mine/ids (mismas columnas
+// que inserta db/seed.ts).
+async function insertJobAs(userId, title, technology) {
+   const id = crypto.randomUUID();
+   await db.execute({
+      sql: `INSERT INTO jobs (id, title, company, location, level, modality, technology, description, responsibilities, requirements, about, user_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      args: [
+         id,
+         title,
+         "T006 Corp",
+         "Remoto",
+         "senior",
+         "remoto",
+         JSON.stringify(technology),
+         "Empleo de test T-006",
+         "[]",
+         "[]",
+         "",
+         userId,
+      ],
+   });
+   return id;
+}
+
+// Borra todos los empleos de un usuario de test (conteos deterministas).
+async function deleteJobsOf(email) {
+   const byEmail = 'SELECT id FROM "user" WHERE email = ?';
+   await db.execute({
+      sql: "DELETE FROM jobs WHERE user_id IN (" + byEmail + ")",
+      args: [email],
+   });
+}
+
+describe("GET /jobs?mine=true (T-006 Publicaciones)", () => {
+   let ownerId;
+   let mineReactId;
+   let mineQaId;
+   let ajenoId;
+
+   before(async () => {
+      // Estado determinístico: los empleos que hayan quedado de los
+      // describes anteriores de esta corrida no deben entrar en los conteos.
+      for (const email of [OWNER_EMAIL, OTHER_EMAIL, CANDIDATE_EMAIL]) {
+         await deleteJobsOf(email);
+      }
+
+      ownerId = await userIdByEmail(OWNER_EMAIL);
+      const otherId = await userIdByEmail(OTHER_EMAIL);
+
+      // Dado: publiqué 2 empleos (1 react, 1 qa) + 1 ajeno de otro recruiter.
+      mineReactId = await insertJobAs(ownerId, "T006 mine react", ["react"]);
+      mineQaId = await insertJobAs(ownerId, "T006 mine qa", ["qa"]);
+      ajenoId = await insertJobAs(otherId, "T006 ajeno react", ["react"]);
+   });
+
+   after(async () => {
+      // Limpieza: no dejar filas de test en la DB local
+      for (const id of [mineReactId, mineQaId, ajenoId]) {
+         if (typeof id === "string") {
+            await db.execute({
+               sql: "DELETE FROM jobs WHERE id = ?",
+               args: [id],
+            });
+         }
+      }
+   });
+
+   test("recruiter con sesión ve solo sus 2 empleos (sin ajenos ni del seed)", async () => {
+      const response = await fetch(`${BASE_URL}/jobs?mine=true`, {
+         headers: ownerHeaders,
+      });
+      assert.strictEqual(response.status, 200);
+
+      const json = await response.json();
+      assert.strictEqual(json.total, 2, "Solo sus 2 empleos, ni seed ni ajenos");
+      assert.deepStrictEqual(
+         json.data.map((job) => job.id).sort(),
+         [mineReactId, mineQaId].sort(),
+      );
+      assert.ok(
+         json.data.every((job) => job.userId === ownerId),
+         "Todos los resultados deben ser suyos",
+      );
+      assert.ok(
+         !json.data.some((job) => job.id === ajenoId),
+         "El empleo del otro recruiter no debe aparecer",
+      );
+   });
+
+   test("mine=true sin sesión responde 401 con Sesión requerida", async () => {
+      const response = await fetch(`${BASE_URL}/jobs?mine=true`);
+      assert.strictEqual(response.status, 401);
+
+      const json = await response.json();
+      assert.strictEqual(json.message, "Sesión requerida");
+   });
+
+   test("GET /jobs sin mine ni ids sigue devolviendo todos los empleos (incluye seed)", async () => {
+      // Invariante del contrato: sin mine ni ids el endpoint es idéntico al
+      // actual (público, todos los empleos).
+      const response = await fetch(`${BASE_URL}/jobs?limit=50`);
+      assert.strictEqual(response.status, 200);
+
+      const json = await response.json();
+      assert.ok(json.total > 2, "No debe estar filtrado a los míos");
+      assert.ok(
+         json.data.some((job) => job.userId === null),
+         "Debe incluir los empleos del seed",
+      );
+   });
+
+   test("mine=true aplica limit, offset y filtro sobre sus propios empleos", async () => {
+      const response = await fetch(
+         `${BASE_URL}/jobs?mine=true&technology=react&limit=1&offset=0`,
+         { headers: ownerHeaders },
+      );
+      assert.strictEqual(response.status, 200);
+
+      const json = await response.json();
+      assert.strictEqual(
+         json.total,
+         1,
+         "El total es solo de sus empleos react (el seed tiene 9)",
+      );
+      assert.strictEqual(json.data.length, 1);
+      assert.strictEqual(json.data[0].id, mineReactId);
+      assert.strictEqual(json.limit, 1);
+      assert.strictEqual(json.offset, 0);
+
+      const page2 = await fetch(
+         `${BASE_URL}/jobs?mine=true&technology=react&limit=1&offset=1`,
+         { headers: ownerHeaders },
+      );
+      assert.strictEqual(page2.status, 200);
+
+      const json2 = await page2.json();
+      assert.strictEqual(json2.total, 1, "El total se mantiene en la página 2");
+      assert.deepStrictEqual(json2.data, []);
+   });
+
+   test("mine=true combinado con ids responde 400", async () => {
+      const response = await fetch(
+         `${BASE_URL}/jobs?mine=true&ids=${mineReactId},${mineQaId}`,
+         { headers: ownerHeaders },
+      );
+      assert.strictEqual(response.status, 400);
+
+      const json = await response.json();
+      assert.strictEqual(json.message, "No se pueden combinar mine e ids");
+   });
+
+   test("candidate con mine=true solo ve los suyos (hoy: ninguno)", async () => {
+      // El rol no se exige en el backend: el candidate solo vería los suyos
+      // y hoy no publicó ninguno.
+      const response = await fetch(`${BASE_URL}/jobs?mine=true`, {
+         headers: candidateHeaders,
+      });
+      assert.strictEqual(response.status, 200);
+
+      const json = await response.json();
+      assert.strictEqual(json.total, 0, "El candidate no publicó empleos");
+      assert.deepStrictEqual(json.data, []);
+   });
+
+   test("mine con valor distinto de true se ignora (comportamiento intacto)", async () => {
+      const response = await fetch(`${BASE_URL}/jobs?mine=false`, {
+         headers: ownerHeaders,
+      });
+      assert.strictEqual(response.status, 200);
+
+      const json = await response.json();
+      assert.ok(json.total > 2, "Sin mine=true no se filtra por dueño");
+      assert.ok(
+         json.data.some((job) => job.userId === null),
+         "Debe incluir los empleos del seed",
+      );
+   });
+});
+
+describe("GET /jobs?ids= (T-006 Favoritos)", () => {
+   let favIds; // [reactA, reactB, qa] — los 3 empleos marcados como favoritos
+
+   before(async () => {
+      const ownerId = await userIdByEmail(OWNER_EMAIL);
+
+      // Dado: 3 empleos (2 react, 1 qa) para marcar como favoritos.
+      const reactA = await insertJobAs(ownerId, "T006 fav react a", ["react"]);
+      const reactB = await insertJobAs(ownerId, "T006 fav react b", ["react"]);
+      const qa = await insertJobAs(ownerId, "T006 fav qa", ["qa"]);
+      favIds = [reactA, reactB, qa];
+
+      // Dado: marqué los 3 como favoritos con la sesión del usuario.
+      for (const jobId of favIds) {
+         const response = await fetch(`${BASE_URL}/api/favorites`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...ownerHeaders },
+            body: JSON.stringify({ jobId }),
+         });
+         const text = await response.text();
+         assert.strictEqual(response.status, 201, text);
+      }
+   });
+
+   after(async () => {
+      // Limpieza: empleos de test (los favoritos los limpia cleanTestUsers)
+      for (const jobId of favIds ?? []) {
+         if (typeof jobId === "string") {
+            await db.execute({
+               sql: "DELETE FROM jobs WHERE id = ?",
+               args: [jobId],
+            });
+         }
+      }
+   });
+
+   // Las consultas de ids van SIN cookie a propósito: el endpoint no
+   // requiere sesión (los empleos son públicos; el filtrado lo hace el
+   // cliente con sus ids).
+
+   test("ids de 3 favoritos con filtro que descarta 1 → 200, total 2 y solo esos 2", async () => {
+      const response = await fetch(
+         `${BASE_URL}/jobs?ids=${favIds.join(",")}&technology=react`,
+      );
+      assert.strictEqual(response.status, 200);
+
+      const json = await response.json();
+      assert.strictEqual(json.total, 2);
+      assert.deepStrictEqual(
+         json.data.map((job) => job.id).sort(),
+         [favIds[0], favIds[1]].sort(),
+      );
+   });
+
+   test("ids vacío → 200 con página vacía (data [] y total 0)", async () => {
+      const response = await fetch(`${BASE_URL}/jobs?ids=`);
+      assert.strictEqual(response.status, 200);
+
+      const json = await response.json();
+      assert.deepStrictEqual(json.data, []);
+      assert.strictEqual(json.total, 0);
+      assert.strictEqual(typeof json.limit, "number");
+      assert.strictEqual(typeof json.offset, "number");
+   });
+
+   test("id que no es UUID → 400 con el mensaje de Zod", async () => {
+      const response = await fetch(`${BASE_URL}/jobs?ids=no-es-uuid`);
+      assert.strictEqual(response.status, 400);
+
+      const json = await response.json();
+      assert.strictEqual(json.message, "ID de empleo inválido");
+   });
+
+   test("más de 100 ids → 400 con el mensaje de Zod", async () => {
+      const manyIds = Array.from(
+         { length: 101 },
+         () => crypto.randomUUID(),
+      ).join(",");
+      const response = await fetch(`${BASE_URL}/jobs?ids=${manyIds}`);
+      assert.strictEqual(response.status, 400);
+
+      const json = await response.json();
+      assert.strictEqual(json.message, "Máximo 100 ids");
+   });
+});
+

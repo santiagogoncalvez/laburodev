@@ -2,9 +2,9 @@ import rateLimit from "express-rate-limit";
 
 const generalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutos
-  limit: 100, // 100 peticiones por IP cada 15 min
+  limit: 300, // 300 peticiones por IP cada 15 min (holgado para uso normal)
   message: {
-    error: "Demasiadas peticiones, por favor intenta de nuevo más tarde.",
+    message: "Demasiadas peticiones, por favor intenta de nuevo más tarde.",
   },
   legacyHeaders: false,
   standardHeaders: "draft-8",
@@ -22,7 +22,7 @@ const createSpecificLimiter = ({
   rateLimit({
     windowMs,
     limit,
-    message: { error: message },
+    message: { message },
     legacyHeaders: false,
     standardHeaders: "draft-8",
   });

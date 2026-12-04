@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { DEFAULTS } from "@/config.js";
 import { getSessionIdentity } from "@/middlewares/session.js";
+import { idsArraySchema } from "@/schemas/jobs.js";
 import { JobService, type ServiceError } from "@/services/jobsService.js";
 import type { UserRole } from "@/types/index.js";
 
@@ -13,7 +14,7 @@ const single = (v: unknown): string | undefined =>
 // El servicio devuelve códigos de dominio; acá se traducen a HTTP.
 function sendServiceError(res: Response, error: ServiceError): Response {
   if (error.code === "not_found") {
-    return res.status(404).json({ message: "Job not found" });
+    return res.status(404).json({ message: "Empleo no encontrado" });
   }
   if (error.code === "forbidden") {
     return res.status(403).json({ message: error.message });
@@ -34,6 +35,45 @@ async function requireWriter(
   return identity;
 }
 
+// T-006: params propios de la lista (mine / ids). Devuelve null cuando ya
+// se respondió el error (401/400); si no, los params a fusionar en getAll.
+async function resolveListFilters(
+  req: Request,
+  res: Response,
+): Promise<{ userId?: string; ids?: string[] } | null> {
+  // mine solo se activa con el valor exacto "true"; el resto se ignora.
+  const mineActive = single(req.query.mine) === "true";
+  const idsRaw = single(req.query.ids);
+
+  if (mineActive && idsRaw !== undefined) {
+    res.status(400).json({ message: "No se pueden combinar mine e ids" });
+    return null;
+  }
+
+  if (mineActive) {
+    const identity = await getSessionIdentity(req);
+    if (!identity) {
+      res.status(401).json({ message: "Sesión requerida" });
+      return null;
+    }
+    return { userId: identity.userId };
+  }
+
+  if (idsRaw !== undefined) {
+    // ?ids= (vacío) → lista vacía válida → el model devuelve página vacía.
+    const parsed = idsArraySchema.safeParse(
+      idsRaw === "" ? [] : idsRaw.split(","),
+    );
+    if (!parsed.success) {
+      res.status(400).json({ message: parsed.error.issues[0].message });
+      return null;
+    }
+    return { ids: parsed.data };
+  }
+
+  return {};
+}
+
 // Controller delgado: parsea la petición HTTP, delega la lógica de negocio
 // (Zod, reglas de paginación, DB) en JobService y traduce su resultado a HTTP.
 export class JobController {
@@ -48,7 +88,11 @@ export class JobController {
       location,
     } = req.query;
 
+    const listFilters = await resolveListFilters(req, res);
+    if (!listFilters) return; // ya respondió 401/400
+
     const result = await JobService.getAll({
+      ...listFilters,
       search: single(text),
       level: single(level),
       technology: single(technology),

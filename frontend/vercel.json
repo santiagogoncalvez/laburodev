@@ -4,6 +4,8 @@
       { "source": "/api/:path*", "destination": "https://laburodev-api.santiagogoncalvez.com/api/:path*" },
       { "source": "/", "destination": "/" },
       { "source": "/search", "destination": "/" },
+      { "source": "/favorites", "destination": "/" },
+      { "source": "/my-jobs", "destination": "/" },
       { "source": "/login", "destination": "/" },
       { "source": "/register", "destination": "/" },
       { "source": "/profile", "destination": "/" },

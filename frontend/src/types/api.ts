@@ -65,4 +65,8 @@ export interface JobsQueryParams {
   level?: string;
   technology?: string;
   modality?: string;
+  /** T-006: solo los empleos del dueño (el backend exige sesión). */
+  mine?: boolean;
+  /** T-006: lista blanca de ids (favoritos; viaja como csv en la URL). */
+  ids?: string[];
 }

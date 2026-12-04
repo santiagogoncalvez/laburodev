@@ -1,9 +1,17 @@
 import { NavLink } from 'react-router';
+import { useSession } from '@/lib/auth-client';
+import { getUserRole } from '@/types/api';
 import { Link } from './Link';
 import { ThemeToggle } from './ThemeToggle';
 import { UserMenu } from './UserMenu';
 
 export function Header() {
+  const { data, isPending } = useSession();
+
+  // T-006: Publicaciones solo para recruiter; con la sesión pendiente no se
+  // muestra (evita el flash de link que luego desaparece).
+  const showMyJobs = !isPending && getUserRole(data?.user) === 'recruiter';
+
   return (
     <header>
       <div className="header-inner">
@@ -18,6 +26,22 @@ export function Header() {
               to="/search"
             >
               Empleos
+            </NavLink>
+            {showMyJobs && (
+              <NavLink
+                className={({ isActive }) =>
+                  isActive ? 'nav-link-active' : ''
+                }
+                to="/my-jobs"
+              >
+                Publicaciones
+              </NavLink>
+            )}
+            <NavLink
+              className={({ isActive }) => (isActive ? 'nav-link-active' : '')}
+              to="/favorites"
+            >
+              Favoritos
             </NavLink>
           </nav>
         </div>
