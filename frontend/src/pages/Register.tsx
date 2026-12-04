@@ -1,11 +1,15 @@
+import { Briefcase, Check, User } from 'lucide-react';
 import { type FormEvent, useId, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { authClient } from '@/lib/auth-client';
+import type { UserRole } from '@/types/api';
 import styles from './Auth.module.css';
 
 // Códigos de Better Auth → mensajes en español
 const ERROR_MESSAGES: Record<string, string> = {
+  // Better Auth usa el código largo; se deja el corto por compatibilidad.
   USER_ALREADY_EXISTS: 'Ya existe una cuenta con ese email',
+  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: 'Ya existe una cuenta con ese email',
   INVALID_EMAIL: 'Email inválido',
   WEAK_PASSWORD: 'La contraseña debe tener al menos 8 caracteres',
 };
@@ -13,11 +17,14 @@ const ERROR_MESSAGES: Record<string, string> = {
 export default function Register() {
   const emailId = useId();
   const passwordId = useId();
-  const roleId = useId();
 
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  // Registro con selección de rol en dos tarjetas: candidate viene
+  // preseleccionado (como el default del checkbox anterior) y el rol
+  // viaja en el payload; quien quiera publicar cambia a recruiter.
+  const [selectedRole, setSelectedRole] = useState<UserRole>('candidate');
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -26,7 +33,6 @@ export default function Register() {
     const formData = new FormData(e.currentTarget);
     const email = String(formData.get(emailId) ?? '');
     const password = String(formData.get(passwordId) ?? '');
-    const role = formData.get(roleId) === 'on' ? 'recruiter' : 'candidate';
 
     // Se arma el payload como variable: el cliente no conoce los
     // additionalFields del servidor y el literal directo daría error de TS.
@@ -36,7 +42,7 @@ export default function Register() {
       name: email.split('@')[0],
       email,
       password,
-      role,
+      role: selectedRole,
     };
 
     setSubmitting(true);
@@ -62,6 +68,51 @@ export default function Register() {
         </p>
 
         <form onSubmit={handleSubmit} className={styles.form}>
+          {/* Rol deliberado con dos tarjetas (antes, un checkbox fácil de
+              pasar por alto): Candidato a la izquierda (más frecuente) y
+              Reclutador a la derecha; mismo formulario, cambia solo el
+              role del payload. */}
+          <div className={styles.roleGroup}>
+            <button
+              type="button"
+              className={`${styles.roleCard} ${
+                selectedRole === 'candidate' ? styles.roleCardSelected : ''
+              }`}
+              aria-pressed={selectedRole === 'candidate'}
+              onClick={() => setSelectedRole('candidate')}
+            >
+              <User size={20} aria-hidden="true" />
+              <span className={styles.roleCardTitle}>
+                Candidato
+                {selectedRole === 'candidate' && (
+                  <Check size={16} aria-hidden="true" />
+                )}
+              </span>
+              <span className={styles.roleCardHint}>
+                Buscá empleos y guardá favoritos
+              </span>
+            </button>
+            <button
+              type="button"
+              className={`${styles.roleCard} ${
+                selectedRole === 'recruiter' ? styles.roleCardSelected : ''
+              }`}
+              aria-pressed={selectedRole === 'recruiter'}
+              onClick={() => setSelectedRole('recruiter')}
+            >
+              <Briefcase size={20} aria-hidden="true" />
+              <span className={styles.roleCardTitle}>
+                Reclutador
+                {selectedRole === 'recruiter' && (
+                  <Check size={16} aria-hidden="true" />
+                )}
+              </span>
+              <span className={styles.roleCardHint}>
+                Publicá y administrá tus empleos
+              </span>
+            </button>
+          </div>
+
           <div className={styles.formGroup}>
             <label htmlFor={emailId} className={styles.label}>
               Email
@@ -89,18 +140,6 @@ export default function Register() {
               minLength={8}
               required
             />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label className={styles.checkboxLabel} htmlFor={roleId}>
-              <input
-                id={roleId}
-                name={roleId}
-                type="checkbox"
-                className={styles.checkbox}
-              />
-              Quiero publicar empleos
-            </label>
           </div>
 
           {error && (

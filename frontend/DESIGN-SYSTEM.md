@@ -47,6 +47,7 @@ Layout: `--page 70rem` + `--gutter 1.25rem` compartidos por header, footer, home
 
 - Botones: `btn` + `btn-primary` / `btn-ghost` / `btn-sm`. Icon-buttons circulares ghost (transparentes, fondo suave en hover) de 2.5rem (`icon-btn`, activo en acento). Sin transforms en hover.
 - Cards: fondo sólido sutil, sin bordes, radius `--r-lg`. Card de empleo entera link (stretched-link en el título, fav por encima con `z-index`, sin anidado).
+- Tarjetas de rol en el registro: dos toggle cards en fila (Candidato izq / Reclutador der), `roleCard` + `roleCardSelected` en `Auth.module.css`; estado con `aria-pressed` + borde 1px de acento + icono Check (borde transparente en todas para que no haya shift); candidate preseleccionado por defecto.
 - Separador de meta: `·` en card y detalle.
 - Paginación circular, activa en acento sólido.
 - Theme: `useTheme` + `ThemeToggle`, default del sistema, persiste `laburodev-theme`, script anti-flash en `index.html`.
@@ -55,7 +56,7 @@ Layout: `--page 70rem` + `--gutter 1.25rem` compartidos por header, footer, home
 
 ## Íconos
 
-Solo **lucide-react** (Search, ChevronLeft/Right, Sun, Moon, User, Heart, X, Building2, MapPin, Signal). Cero emojis y cero SVG manuales en `src`. Los íconos heredan `currentColor`.
+Solo **lucide-react** (Search, ChevronLeft/Right, Sun, Moon, User, Heart, X, Building2, MapPin, Signal, Briefcase, Check). Cero emojis y cero SVG manuales en `src`. Los íconos heredan `currentColor`.
 
 ## Textos
 
