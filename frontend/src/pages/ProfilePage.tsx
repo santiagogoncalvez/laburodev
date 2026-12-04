@@ -48,15 +48,11 @@ export default function Profile() {
   };
 
   return (
-    <div
-      style={{
-        maxWidth: '44rem',
-        margin: '0 auto',
-        padding: 'var(--space-5) var(--gutter)',
-      }}
-    >
+    <div className={styles.wrapper}>
       <title>Perfil · laburoDev</title>
       <div className={styles.container}>
+        <h1 className={styles.title}>Perfil</h1>
+        <p className={styles.subtitle}>Gestioná tu cuenta y tu rol</p>
         <div className={styles.section}>
           <h2 className={styles.sectionTitle}>Cuenta</h2>
           <div className={styles.infoGrid}>

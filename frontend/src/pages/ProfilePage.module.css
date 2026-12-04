@@ -1,10 +1,23 @@
+/* Wrapper de página: ancho completo (fix del bug: el margin auto en un
+   flex column anulaba el stretch y el mensaje de rol ensanchaba la
+   tarjeta) + mismo padding que el contenedor de auth. */
+.wrapper {
+	width: 100%;
+	padding: var(--space-6) var(--gutter);
+}
+
+/* Tarjeta/título/descripción compartidos (index.css .view-*): mismo
+   ancho (28rem) y estilo que Login/Registro. */
 .container {
-	background-color: var(--surface);
-	box-shadow: var(--card-shadow);
-	border-radius: var(--r-lg);
-	padding: var(--space-6);
-	max-width: 44rem;
-	margin: 0 auto;
+	composes: view-card from global;
+}
+
+.title {
+	composes: view-title from global;
+}
+
+.subtitle {
+	composes: view-subtitle from global;
 }
 
 .section {

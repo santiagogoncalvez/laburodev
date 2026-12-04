@@ -6,24 +6,18 @@
 	padding: var(--space-6) var(--gutter);
 }
 
+/* Tarjeta/título/descripción compartidos (index.css .view-*): las tres
+   vistas Login/Registro/Perfil componen el mismo estilo base. */
 .card {
-	background-color: var(--surface);
-	box-shadow: var(--card-shadow);
-	border-radius: var(--r-lg);
-	padding: var(--space-6);
-	width: 100%;
-	max-width: 28rem;
+	composes: view-card from global;
 }
 
 .title {
-	font-size: var(--fs-h1);
-	font-weight: 500;
-	margin-bottom: var(--space-2);
+	composes: view-title from global;
 }
 
 .subtitle {
-	color: var(--text-2);
-	margin-bottom: var(--space-5);
+	composes: view-subtitle from global;
 }
 
 .form {

@@ -47,6 +47,7 @@ Layout: `--page 70rem` + `--gutter 1.25rem` compartidos por header, footer, home
 
 - Botones: `btn` + `btn-primary` / `btn-ghost` / `btn-sm`. Icon-buttons circulares ghost (transparentes, fondo suave en hover) de 2.5rem (`icon-btn`, activo en acento). Sin transforms en hover.
 - Cards: fondo sólido sutil, sin bordes, radius `--r-lg`. Card de empleo entera link (stretched-link en el título, fav por encima con `z-index`, sin anidado).
+- Tarjeta de vista (Login / Registro / Perfil): `.view-card` + `.view-title` + `.view-subtitle` en `index.css` (global); los módulos (`Auth.module.css`, `ProfilePage.module.css`) componen desde global. Ancho único **28rem** con `width: 100%`, padding `--space-6`, título `fs-h1`/500, descripción `--text-2`. El wrapper va con ancho completo y **sin `margin: 0 auto`** (en flex column los márgenes auto anulan el stretch y el contenido ensancha la tarjeta).
 - Tarjetas de rol: dos toggle cards en fila (Candidato izq / Reclutador der), `roleCard` + `roleCardSelected` en `Auth.module.css`; estado con `aria-pressed` + borde 1px de acento + icono Check (borde transparente en todas para que no haya shift); candidate preseleccionado por defecto. Mismo patrón en el Perfil (selector de rol `roleOption` simétrico candidato ↔ reclutador, con aviso al bajar).
 - Separador de meta: `·` en card y detalle.
 - Paginación circular, activa en acento sólido.

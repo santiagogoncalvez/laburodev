@@ -580,6 +580,30 @@ footer {
 }
 
 /* Carga: skeleton + spinner */
+/* Tarjeta de vista compartida (Login / Registro / Perfil): una sola
+   referencia de ancho, padding y estilo — las vistas componen desde
+   acá (patrón shadcn-like, ver DESIGN-SYSTEM). */
+.view-card {
+	background-color: var(--surface);
+	box-shadow: var(--card-shadow);
+	border-radius: var(--r-lg);
+	padding: var(--space-6);
+	width: 100%;
+	max-width: 28rem;
+	margin-inline: auto;
+}
+
+.view-title {
+	font-size: var(--fs-h1);
+	font-weight: 500;
+	margin-bottom: var(--space-2);
+}
+
+.view-subtitle {
+	color: var(--text-2);
+	margin-bottom: var(--space-5);
+}
+
 .page {
 	max-width: var(--page);
 	margin: 0 auto;
