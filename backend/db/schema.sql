@@ -15,6 +15,14 @@ CREATE TABLE IF NOT EXISTS jobs (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Países en español para el selector de ubicación (T-007).
+-- Fuente: dataset commiteado db/countries.json (ISO3166-1 alfa-2, sin FK).
+-- code PK = código ISO (evita duplicados) + name UNIQUE (evita nombres repetidos).
+CREATE TABLE IF NOT EXISTS countries (
+  code TEXT PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE
+);
+
 -- Better Auth (Fase 1): schema compilado por better-auth (getMigrations).
 -- Identificadores en camelCase y entre comillas tal cual los valida en runtime.
 CREATE TABLE IF NOT EXISTS "user" (

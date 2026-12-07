@@ -307,6 +307,264 @@ select {
 	background-position: right 0.9rem center;
 }
 
+/* Select propio de filtros (FilterSelect): el popup nativo lo controla el
+   SO y con listas largas (tecnologías) se re-pliega hacia arriba; este
+   panel SIEMPRE abre hacia abajo (top: 100%) con scroll interno. */
+.filter-select {
+	position: relative;
+	display: inline-block;
+}
+
+.filter-select-btn {
+	font-family: inherit;
+	font-weight: 500;
+	font-size: var(--fs-small);
+	color: var(--text);
+	background-color: var(--bg-soft);
+	border: none;
+	border-radius: var(--r-full);
+	padding: 0.6rem 2.4rem 0.6rem 1.1rem;
+	cursor: pointer;
+	white-space: nowrap;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b948c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 0.9rem center;
+}
+
+.filter-select-btn:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+/* Mismo patrón de cierre que el menú de usuario: backdrop transparente. */
+.filter-select-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 40;
+}
+
+.filter-select-panel {
+	position: absolute;
+	top: calc(100% + 0.35rem);
+	left: 0;
+	z-index: 50;
+	display: flex;
+	flex-direction: column;
+	min-width: 100%;
+	/* Tope de altura + scroll: la lista crece para abajo y nunca re-pliega. */
+	max-height: 15rem;
+	overflow-y: auto;
+	padding: var(--space-2);
+	background-color: var(--bg);
+	border: 1px solid var(--border, var(--bg-soft));
+	border-radius: var(--r-md);
+}
+
+.filter-select-panel button {
+	font-family: inherit;
+	font-weight: 500;
+	font-size: var(--fs-small);
+	color: var(--text);
+	text-align: left;
+	background-color: transparent;
+	border: none;
+	border-radius: var(--r-sm);
+	padding: 0.55rem 0.8rem;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background-color 0.15s;
+}
+
+.filter-select-panel button:hover {
+	background-color: var(--bg-soft);
+}
+
+.filter-select-panel button[aria-selected="true"] {
+	color: var(--accent);
+}
+
+/* T-007: variante de ancho completo para formularios. */
+.filter-select--block {
+	display: block;
+	width: 100%;
+}
+
+.filter-select--block .filter-select-btn {
+	width: 100%;
+	text-align: left;
+}
+
+/* T-007: modo searchable — el input reemplaza al botón. Hereda el look de
+   input[type=text] (global); z-index sobre el backdrop para que clickear
+   el campo (o la ✕) no cierre el panel, patrón combobox. */
+.filter-select-input {
+	position: relative;
+	z-index: 45;
+	border-radius: var(--r-md);
+	/* Reserva de lugar para la ✕ de limpiar. */
+	padding-right: 2.4rem;
+}
+
+.filter-select-clear {
+	position: absolute;
+	top: 50%;
+	right: 0.8rem;
+	transform: translateY(-50%);
+	z-index: 45;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.25rem;
+	background: none;
+	border: none;
+	border-radius: var(--r-full);
+	color: var(--text-2);
+	cursor: pointer;
+}
+
+.filter-select-clear:hover {
+	color: var(--text);
+}
+
+.filter-select-empty {
+	margin: 0;
+	padding: 0.55rem 0.8rem;
+	font-size: var(--fs-small);
+	color: var(--text-2);
+}
+
+/* T-007: campos con botón "+" (TagInput/ItemInput) — el campo queda fijo
+   arriba y la lista de chips/filas crece hacia abajo. Hereda el look de
+   input[type=text] (global); el panel de sugerencias se ancla acá. */
+.entry-field {
+	position: relative;
+	display: flex;
+	align-items: stretch;
+	gap: 0.4rem;
+}
+
+.entry-field input {
+	flex: 1 1 0;
+	min-width: 0;
+	border-radius: var(--r-md);
+}
+
+.entry-add {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 2.75rem;
+	background-color: var(--bg-soft);
+	border: none;
+	border-radius: var(--r-md);
+	color: var(--accent);
+	cursor: pointer;
+}
+
+.entry-add:hover:not(:disabled) {
+	background-color: var(--accent);
+	color: var(--accent-ink);
+}
+
+.entry-add:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+/* T-007: chips de tecnologías (TagInput) — campo arriba, chips abajo. */
+.tag-input-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+
+.tag-list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tag-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	font-size: var(--fs-small);
+	font-weight: 500;
+	padding: 0.25rem 0.5rem 0.25rem 0.8rem;
+	border-radius: var(--r-full);
+	background-color: var(--bg-soft);
+	color: var(--text-2);
+}
+
+.tag-chip button {
+	display: inline-flex;
+	align-items: center;
+	padding: 0;
+	background: none;
+	border: none;
+	border-radius: var(--r-full);
+	color: var(--text-2);
+	cursor: pointer;
+}
+
+.tag-chip button:hover {
+	color: var(--text);
+}
+
+/* T-007: filas de responsabilidades/requisitos (ItemInput) — campo
+   arriba, filas abajo (mismo patrón y gap que TagInput). */
+.item-input {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+
+.item-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.item-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+	padding: 0.5rem 0.9rem;
+	background-color: var(--bg-soft);
+	border-radius: var(--r-md);
+	font-size: var(--fs-small);
+	color: var(--text);
+}
+
+.item-row span {
+	overflow-wrap: anywhere;
+}
+
+.item-row button {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	padding: 0;
+	background: none;
+	border: none;
+	border-radius: var(--r-full);
+	color: var(--text-2);
+	cursor: pointer;
+}
+
+.item-row button:hover {
+	color: var(--text);
+}
+
 label {
 	font-size: var(--fs-small);
 	color: var(--text-2);

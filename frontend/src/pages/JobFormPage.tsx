@@ -1,6 +1,9 @@
 import { type ChangeEvent, type FormEvent, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
+import { FilterSelect } from '@/components/FilterSelect';
+import { ItemInput } from '@/components/ItemInput';
 import { Link } from '@/components/Link';
+import { TagInput } from '@/components/TagInput';
 import { JOB_LEVELS } from '@/constants/levels';
 import { useSession } from '@/lib/auth-client';
 import { createJob, type JobFormInput, updateJob } from '@/lib/jobsApi';
@@ -8,15 +11,17 @@ import type { Job } from '@/types/api';
 import styles from './Auth.module.css';
 
 // Estado inicial del formulario (fuente de verdad en React).
+// T-007: responsibilities, requirements y technology son arrays directos
+// (chips/filas) — se eliminan toList/toText.
 interface JobFormState {
   title: string;
   company: string;
   location: string;
   description: string;
-  responsibilities: string;
-  requirements: string;
+  responsibilities: string[];
+  requirements: string[];
   about: string;
-  technology: string; // lista separada por comas
+  technology: string[];
   level: string;
   modality: string;
 }
@@ -26,26 +31,13 @@ const INITIAL_STATE: JobFormState = {
   company: '',
   location: '',
   description: '',
-  responsibilities: '',
-  requirements: '',
+  responsibilities: [],
+  requirements: [],
   about: '',
-  technology: '',
+  technology: [],
   level: 'junior',
   modality: 'remoto',
 };
-
-// Convierte "react, node, typescript" → ["react", "node", "typescript"].
-function toList(value: string): string[] {
-  return value
-    .split(',')
-    .map((item) => item.trim())
-    .filter(Boolean);
-}
-
-// Convierte ["react", "node"] → "react, node" (para precargar el input).
-function toText(value: string[] | undefined): string {
-  return (value ?? []).join(', ');
-}
 
 // Formulario único para /jobs/new (crear) y /jobs/:jobId/edit (editar).
 // Controlado por estado: en edición, el GET del empleo setea el estado y
@@ -62,6 +54,38 @@ export default function JobFormPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(isEdit);
   const [submitting, setSubmitting] = useState(false);
+
+  // Opciones del form (T-007): países + tecnologías sugeridas. Una sola
+  // petición para ambas, idéntica en create y edit; fallo silencioso →
+  // los campos quedan sin opciones y el form sigue funcionando porque
+  // location es opcional.
+  const [countries, setCountries] = useState<string[]>([]);
+  const [techSuggestions, setTechSuggestions] = useState<string[]>([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadFormOptions() {
+      try {
+        const [countriesResponse, optionsResponse] = await Promise.all([
+          fetch('/api/jobs/countries', { signal: controller.signal }),
+          fetch('/api/jobs/options', { signal: controller.signal }),
+        ]);
+        if (countriesResponse.ok) {
+          setCountries(await countriesResponse.json());
+        }
+        if (optionsResponse.ok) {
+          const options = await optionsResponse.json();
+          setTechSuggestions(options.technologies);
+        }
+      } catch {
+        // Red caída o desmontaje: los selects quedan con el placeholder
+      }
+    }
+
+    loadFormOptions();
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     if (!isEdit) return;
@@ -93,15 +117,16 @@ export default function JobFormPage() {
           return;
         }
 
+        // Precarga directa de arrays (T-007): sin toText/toList.
         setForm({
           title: job.title,
           company: job.company,
           location: job.location,
           description: job.content.description,
-          responsibilities: toText(job.content.responsibilities),
-          requirements: toText(job.content.requirements),
+          responsibilities: job.content.responsibilities,
+          requirements: job.content.requirements,
           about: job.content.about,
-          technology: toText(job.data.technology),
+          technology: job.data.technology,
           level: job.data.level,
           modality: job.data.modality,
         });
@@ -118,10 +143,10 @@ export default function JobFormPage() {
     return () => controller.abort();
   }, [jobId, isEdit, session, navigate]);
 
+  // Solo campos de texto: los selects (FilterSelect) y las listas
+  // (TagInput/ItemInput) escriben el estado con su propio onChange.
   const handleChange = (
-    event: ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -131,9 +156,8 @@ export default function JobFormPage() {
     e.preventDefault();
     setError(null);
 
-    const technologies = toList(form.technology);
-    if (technologies.length === 0) {
-      setError('Agregá al menos una tecnología (separadas por coma)');
+    if (form.technology.length === 0) {
+      setError('Agregá al menos una tecnología');
       return;
     }
 
@@ -142,14 +166,14 @@ export default function JobFormPage() {
       company: form.company,
       location: form.location,
       data: {
-        technology: technologies,
+        technology: form.technology,
         mode: form.modality,
         level: form.level,
       },
       content: {
         description: form.description,
-        responsibilities: toList(form.responsibilities),
-        requirements: toList(form.requirements),
+        responsibilities: form.responsibilities,
+        requirements: form.requirements,
         about: form.about,
       },
     };
@@ -230,14 +254,19 @@ export default function JobFormPage() {
             <label htmlFor="job-location" className={styles.label}>
               Ubicación
             </label>
-            <input
+            <FilterSelect
               id="job-location"
-              name="location"
-              type="text"
-              className={styles.input}
-              placeholder="Argentina"
+              searchable
+              block
               value={form.location}
-              onChange={handleChange}
+              options={countries.map((country) => ({
+                value: country,
+                label: country,
+              }))}
+              placeholder="Seleccioná un país"
+              onChange={(location) =>
+                setForm((prev) => ({ ...prev, location }))
+              }
             />
           </div>
 
@@ -258,31 +287,29 @@ export default function JobFormPage() {
 
           <div className={styles.formGroup}>
             <label htmlFor="job-responsibilities" className={styles.label}>
-              Responsabilidades (separadas por coma)
+              Responsabilidades
             </label>
-            <textarea
+            <ItemInput
               id="job-responsibilities"
-              name="responsibilities"
-              className={`${styles.input} ${styles.textarea}`}
-              placeholder="Desarrollar features, revisar código, mentorear…"
-              rows={3}
-              value={form.responsibilities}
-              onChange={handleChange}
+              values={form.responsibilities}
+              placeholder="Escribí un ítem y presioná Enter"
+              onChange={(responsibilities) =>
+                setForm((prev) => ({ ...prev, responsibilities }))
+              }
             />
           </div>
 
           <div className={styles.formGroup}>
             <label htmlFor="job-requirements" className={styles.label}>
-              Requisitos (separados por coma)
+              Requisitos
             </label>
-            <textarea
+            <ItemInput
               id="job-requirements"
-              name="requirements"
-              className={`${styles.input} ${styles.textarea}`}
-              placeholder="3 años de experiencia con React, inglés avanzado…"
-              rows={3}
-              value={form.requirements}
-              onChange={handleChange}
+              values={form.requirements}
+              placeholder="Escribí un ítem y presioná Enter"
+              onChange={(requirements) =>
+                setForm((prev) => ({ ...prev, requirements }))
+              }
             />
           </div>
 
@@ -303,17 +330,16 @@ export default function JobFormPage() {
 
           <div className={styles.formGroup}>
             <label htmlFor="job-technology" className={styles.label}>
-              Tecnologías (separadas por coma)
+              Tecnologías
             </label>
-            <input
+            <TagInput
               id="job-technology"
-              name="technology"
-              type="text"
-              className={styles.input}
-              placeholder="react, node, typescript"
-              required
-              value={form.technology}
-              onChange={handleChange}
+              values={form.technology}
+              suggestions={techSuggestions}
+              placeholder="Escribí una tecnología y presioná Enter"
+              onChange={(technology) =>
+                setForm((prev) => ({ ...prev, technology }))
+              }
             />
           </div>
 
@@ -321,36 +347,37 @@ export default function JobFormPage() {
             <label htmlFor="job-level" className={styles.label}>
               Nivel
             </label>
-            <select
+            <FilterSelect
               id="job-level"
-              name="level"
-              className={styles.input}
+              block
               value={form.level}
-              onChange={handleChange}
-            >
-              {Object.entries(JOB_LEVELS).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
+              options={Object.entries(JOB_LEVELS).map(([value, label]) => ({
+                value,
+                label,
+              }))}
+              placeholder="Nivel"
+              onChange={(level) => setForm((prev) => ({ ...prev, level }))}
+            />
           </div>
 
           <div className={styles.formGroup}>
             <label htmlFor="job-modality" className={styles.label}>
               Modalidad
             </label>
-            <select
+            <FilterSelect
               id="job-modality"
-              name="modality"
-              className={styles.input}
+              block
               value={form.modality}
-              onChange={handleChange}
-            >
-              <option value="remoto">Remoto</option>
-              <option value="presencial">Presencial</option>
-              <option value="hibrido">Híbrido</option>
-            </select>
+              options={[
+                { value: 'remoto', label: 'Remoto' },
+                { value: 'presencial', label: 'Presencial' },
+                { value: 'hibrido', label: 'Híbrido' },
+              ]}
+              placeholder="Modalidad"
+              onChange={(modality) =>
+                setForm((prev) => ({ ...prev, modality }))
+              }
+            />
           </div>
 
           {error && (

@@ -29,6 +29,26 @@ interface JobSectionProps {
   content: string;
 }
 
+// Modalidad: el form y el seed guardan "hibrido"; antes solo se distinguía
+// remoto y todo lo demás caía en "Presencial". Valor desconocido → tal cual.
+const MODALITY_LABELS: Record<string, string> = {
+  remoto: 'Remoto',
+  presencial: 'Presencial',
+  hibrido: 'Híbrido',
+};
+
+// Snarkdown solo arma <ul> si CADA línea arranca con viñeta: el seed
+// guarda los ítems con "- " (un string multilínea) y el form sin prefijo,
+// así que se normaliza a "- ítem" para que ambos rendericen igual.
+function toBulletList(items: string[]): string {
+  return items
+    .flatMap((item) => item.split('\n'))
+    .map((line) => line.replace(/^\s*[-*+]\s+/, '').trim())
+    .filter((line) => line !== '')
+    .map((line) => `- ${line}`)
+    .join('\n');
+}
+
 function JobSection({ title, content }: JobSectionProps) {
   // XSS (auditoría 2026-11-11): snarkdown deja pasar HTML crudo → DOMPurify
   // sanea el markdown renderizado antes de inyectarlo al DOM.
@@ -150,7 +170,7 @@ function DetailPageHeader({ job }: DetailPageHeaderProps) {
           ) : (
             <Home size={14} aria-hidden="true" />
           )}
-          {job.data.modality === 'remoto' ? 'Remoto' : 'Presencial'}
+          {MODALITY_LABELS[job.data.modality] ?? job.data.modality}
         </span>
         <span className="meta-item">
           <Signal size={14} aria-hidden="true" />
@@ -313,15 +333,15 @@ export default function JobDetail() {
         title="Descripción del puesto"
         content={job.content.description}
       />
-      {/* La API devuelve string[] (join → markdown líneas); ver PENDING_FIXES.md
-          sobre el origen de datos (seed → parseJsonArray → [] siempre). */}
+      {/* toBulletList (T-007): normaliza los ítems para que seed (con "- ")
+          y form (sin prefijo) rendericen siempre como lista con viñetas. */}
       <JobSection
         title="Responsabilidades"
-        content={job.content.responsibilities.join('\n')}
+        content={toBulletList(job.content.responsibilities)}
       />
       <JobSection
         title="Requisitos"
-        content={job.content.requirements.join('\n')}
+        content={toBulletList(job.content.requirements)}
       />
       <JobSection title="Acerca de la empresa" content={job.content.about} />
     </div>

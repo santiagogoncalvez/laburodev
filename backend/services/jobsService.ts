@@ -80,6 +80,11 @@ export class JobService {
     return JobModel.options();
   }
 
+  // T-007: delegación pura, igual que options().
+  static async countries(): Promise<string[]> {
+    return JobModel.countries();
+  }
+
   static async create(
     body: unknown,
     userId: string,

@@ -9,6 +9,53 @@ import { db } from "./index.js";
 const toArray = (value: unknown): unknown[] =>
   value == null ? [] : Array.isArray(value) ? value : [value];
 
+// Forma esperada de cada fila de db/countries.json (T-007).
+function isCountryRow(value: unknown): value is { code: string; name: string } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "code" in value &&
+    typeof value.code === "string" &&
+    "name" in value &&
+    typeof value.name === "string"
+  );
+}
+
+// T-007: countries se siembra con delete + insert (patrón jobs): idempotente
+// y autossanitante (si cambia el JSON, la DB queda idéntica al dataset).
+// NO corre en --schema-only: migrate sigue siendo "solo esquema".
+async function seedCountries() {
+  console.log("⏳ Importando países desde db/countries.json...");
+  const countriesPath = path.resolve("db/countries.json");
+
+  // Dataset commiteado: su ausencia es error de repo, no un seed "a medias".
+  if (!fs.existsSync(countriesPath)) {
+    console.error(
+      "❌ No se encontró db/countries.json (dataset commiteado obligatorio).",
+    );
+    process.exit(1);
+  }
+
+  const dataset: unknown = JSON.parse(fs.readFileSync(countriesPath, "utf-8"));
+  if (!Array.isArray(dataset) || !dataset.every(isCountryRow)) {
+    console.error("❌ db/countries.json debe ser un array de { code, name }.");
+    process.exit(1);
+  }
+
+  await db.execute("DELETE FROM countries");
+
+  let countryCount = 0;
+  for (const country of dataset) {
+    await db.execute({
+      sql: "INSERT INTO countries (code, name) VALUES (?, ?)",
+      args: [country.code, country.name],
+    });
+    countryCount++;
+  }
+
+  console.log(`✅ Seed de countries: ${countryCount} países importados.`);
+}
+
 async function seed() {
   try {
     const schemaOnly = process.argv.includes("--schema-only");
@@ -85,6 +132,8 @@ async function seed() {
       );
       return;
     }
+
+    await seedCountries();
 
     console.log("⏳ Importando datos desde jobs.json...");
     const jsonPath = path.resolve("jobs.json");

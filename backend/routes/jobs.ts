@@ -8,6 +8,8 @@ export const jobsRouter = Router();
 // middlewares/writeGuard.ts queda archivado para la Fase 3 con roles).
 jobsRouter.get("/", JobController.getAll);
 jobsRouter.get("/options", JobController.getOptions);
+// T-007: ANTES de "/:id", si no "countries" se toma como id → 404.
+jobsRouter.get("/countries", JobController.getCountries);
 jobsRouter.get("/:id", JobController.getId);
 jobsRouter.post("/", JobController.create);
 jobsRouter.put("/:id", JobController.update);

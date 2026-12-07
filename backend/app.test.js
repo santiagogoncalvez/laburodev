@@ -1,7 +1,14 @@
 import { test, describe, before, after } from "node:test";
 import assert from "node:assert";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import app from "./app.js";
 import { db } from "./db/index.js";
+
+// Directorio backend/ (para restaurar db/countries.json en el test T-007
+// de la tabla vacía, sin pasar por un seed completo que borre empleos).
+const BACKEND_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 let server;
 const PORT = 3001;
@@ -1260,6 +1267,153 @@ describe("GET /jobs?ids= (T-006 Favoritos)", () => {
 
       const json = await response.json();
       assert.strictEqual(json.message, "Máximo 100 ids");
+   });
+});
+
+// ---------------------------------------------------------------------------
+// T-007 — GET /jobs/countries: países en español para el form de publicación.
+// Escenarios Gherkin de la Sección 2 de memory/T-007-publicar-empleo-
+// seleccionables-chips-items.md (contrato aprobado por Santiago).
+// Nota de rate limit: la suite ya gasta ~93/100 requests por corrida, así que
+// hay UNA sola petición en el before() compartida por la mayoría de los tests
+// (más 2 puntuales) → ~96/100. El estado de la tabla se restaura al final
+// desde db/countries.json (sin tocar jobs) para no romper el resto de la suite.
+// ---------------------------------------------------------------------------
+
+describe("GET /jobs/countries (T-007)", () => {
+   // Los 6 países que ya usan los empleos de jobs.json (siguen seleccionables).
+   const PAISES_DEL_SEED = [
+      "Argentina",
+      "Chile",
+      "Colombia",
+      "España",
+      "México",
+      "Perú",
+   ];
+
+   let response;
+   let rawBody;
+   let body;
+
+   before(async () => {
+      // Sin cookie de sesión a propósito: el endpoint debe ser público
+      // (lectura abierta, igual que GET /jobs/options).
+      response = await fetch(`${BASE_URL}/jobs/countries`);
+      rawBody = await response.text();
+      try {
+         body = JSON.parse(rawBody);
+      } catch {
+         body = undefined;
+      }
+   });
+
+   test("responde 200 con un array bare de strings (sin sesión)", async () => {
+      assert.strictEqual(
+         response.status,
+         200,
+         `Status ${response.status}: ${rawBody}`,
+      );
+      assert.ok(
+         Array.isArray(body),
+         `Debe ser un array bare, no un objeto Job ni { data: … } (recibido: ${rawBody})`,
+      );
+      assert.ok(
+         body.every((nombre) => typeof nombre === "string"),
+         "Todos los elementos deben ser strings",
+      );
+      assert.ok(!("data" in body), "No debe envolver la respuesta en { data: … }");
+      assert.ok(!("id" in body), "No debe parecer un objeto Job");
+   });
+
+   test("está ordenado alfabéticamente (localeCompare es), sin duplicados y con al menos 190 países", async () => {
+      assert.ok(Array.isArray(body), `Recibido: ${rawBody}`);
+      // Si ordenara por codepoint, "Túnez" iría después de "Turquía" y
+      // "México" después de "Micronesia": el sort con localeCompare("es")
+      // es el que el contrato exige.
+      assert.deepStrictEqual(
+         body,
+         [...body].sort((a, b) => a.localeCompare(b, "es")),
+         "Debe estar ordenado con localeCompare(b, \"es\")",
+      );
+      assert.strictEqual(
+         new Set(body).size,
+         body.length,
+         "Sin duplicados",
+      );
+      assert.ok(
+         body.length >= 190,
+         `Debe traer al menos 190 países (trajo ${body.length})`,
+      );
+   });
+
+   test("incluye los 6 países que ya usan los empleos existentes", async () => {
+      assert.ok(Array.isArray(body), `Recibido: ${rawBody}`);
+      for (const pais of PAISES_DEL_SEED) {
+         assert.ok(body.includes(pais), `Falta "${pais}" en la lista`);
+      }
+   });
+
+   test("tiene Cache-Control: public, max-age=3600", async () => {
+      assert.strictEqual(
+         response.headers.get("cache-control"),
+         "public, max-age=3600",
+      );
+   });
+
+   test("alias same-origin /api/jobs/countries responde igual", async () => {
+      const alias = await fetch(`${BASE_URL}/api/jobs/countries`);
+      assert.strictEqual(alias.status, 200);
+      assert.strictEqual(
+         alias.headers.get("cache-control"),
+         "public, max-age=3600",
+      );
+      const json = await alias.json();
+      assert.deepStrictEqual(
+         json,
+         body,
+         "El alias /api/jobs/countries debe devolver exactamente el mismo array",
+      );
+   });
+
+   test("regresión: la ruta /countries no cae en GET /jobs/:id (404 'Empleo no encontrado')", async () => {
+      // Sin la ruta registrada ANTES de /:id, "countries" se toma como id.
+      const es404DeId =
+         response.status === 404 &&
+         body?.message === "Empleo no encontrado";
+      assert.ok(
+         !es404DeId,
+         "GET /jobs/countries debe estar registrada antes de /:id (hoy responde 404 'Empleo no encontrado')",
+      );
+   });
+
+   test("200 con [] si la tabla countries está vacía (migrate sin seed)", async () => {
+      const datasetPath = path.join(BACKEND_DIR, "db", "countries.json");
+      try {
+         // Dado: la tabla existe pero sin filas (solo esquema, sin seed).
+         await db.execute("DELETE FROM countries");
+
+         const vacia = await fetch(`${BASE_URL}/jobs/countries`);
+         const texto = await vacia.text();
+         assert.strictEqual(vacia.status, 200, texto);
+         assert.deepStrictEqual(
+            JSON.parse(texto),
+            [],
+            "Con la tabla vacía debe responder 200 con []",
+         );
+      } finally {
+         // Restaura el dataset completo sin tocar jobs. Solo existe en GREEN:
+         // si falta countries.json se conserva el error original del test
+         // (sin return dentro del finally, que lo tragaria).
+         if (fs.existsSync(datasetPath)) {
+            const dataset = JSON.parse(fs.readFileSync(datasetPath, "utf-8"));
+            for (const pais of dataset) {
+               await db.execute({
+                  sql: "INSERT OR REPLACE INTO countries (code, name) VALUES (?, ?)",
+                  args: [pais.code, pais.name],
+               });
+            }
+         }
+      }
    });
 });
 

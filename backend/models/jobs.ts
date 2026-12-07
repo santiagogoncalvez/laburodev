@@ -167,6 +167,16 @@ export class JobModel {
     };
   }
 
+  // T-007: países en español para el selector de ubicación del form.
+  // localeCompare("es") en JS: SQLite ordenaría mal las tildes.
+  static async countries(): Promise<string[]> {
+    const result = await db.execute("SELECT name FROM countries");
+    return result.rows
+      .map((row) => asString(row.name))
+      .filter((name) => name !== "")
+      .sort((a, b) => a.localeCompare(b, "es"));
+  }
+
   static async getById(id: string): Promise<Job | null> {
     const result = await db.execute({
       sql: "SELECT * FROM jobs WHERE id = ?",

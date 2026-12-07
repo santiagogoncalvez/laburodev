@@ -111,6 +111,13 @@ export class JobController {
     return res.json(await JobService.options());
   }
 
+  // T-007: países para el form de publicación. Cache corto: los países
+  // no cambian (helmet no pisa Cache-Control que seteamos acá).
+  static async getCountries(_req: Request, res: Response) {
+    res.set("Cache-Control", "public, max-age=3600");
+    return res.json(await JobService.countries());
+  }
+
   static async getId(req: Request<{ id: string }>, res: Response) {
     const result = await JobService.getById(req.params.id);
 

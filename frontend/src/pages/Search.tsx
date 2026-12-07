@@ -233,6 +233,19 @@ const useFilters = (mode: SearchMode) => {
     handleTextFilter('');
   };
 
+  // Botón "Restablecer": misma escritura de URL que los demás filtros, pero
+  // con todo vacío — writeParams omite los vacíos, así que la query queda
+  // limpia y la URL (que manda) resetea texto, selects y página a cero.
+  const handleReset = () => {
+    setSearchParams(
+      writeParams({
+        text: '',
+        filters: { technology: '', location: '', experienceLevel: '' },
+        page: 1,
+      }),
+    );
+  };
+
   return {
     filters,
     loading,
@@ -248,6 +261,7 @@ const useFilters = (mode: SearchMode) => {
     handleSearch,
     handleTextFilter,
     handleClearSearch,
+    handleReset,
   };
 };
 
@@ -273,6 +287,7 @@ export default function SearchPage({ mode = 'all' }: SearchPageProps) {
     handleSearch,
     handleTextFilter,
     handleClearSearch,
+    handleReset,
   } = useFilters(mode);
 
   // En `all` mandan los defaults de SearchFormSection (nada cambia en /search).
@@ -325,6 +340,7 @@ export default function SearchPage({ mode = 'all' }: SearchPageProps) {
             initialFilters={filters}
             onSearch={handleSearch}
             onTextFilter={handleTextFilter}
+            onReset={handleReset}
             title={headings?.title}
             subtitle={headings?.subtitle}
           />

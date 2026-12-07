@@ -270,3 +270,156 @@ test("T-005: el migrate agrega role a user sin borrar datos y es idempotente", a
       "Los usuarios existentes reciben el default candidate",
    );
 });
+
+// ---------------------------------------------------------------------------
+// T-007 — Seed/migrate de la tabla countries (escenarios de la Sección 2 de
+// memory/T-007-publicar-empleo-seleccionables-chips-items.md, contrato
+// aprobado por Santiago). Cero requests HTTP: todo vía runSeed, para no
+// tocar el rate limit que gasta app.test.js.
+// ---------------------------------------------------------------------------
+
+async function countCountries() {
+   const result = await db.execute(
+      "SELECT count(*) AS total FROM countries",
+   );
+   return Number(result.rows[0].total);
+}
+
+async function countriesDupes() {
+   const result = await db.execute(
+      "SELECT count(*) AS total, count(DISTINCT code) AS codigos, count(DISTINCT name) AS nombres FROM countries",
+   );
+   return {
+      total: Number(result.rows[0].total),
+      codigos: Number(result.rows[0].codigos),
+      nombres: Number(result.rows[0].nombres),
+   };
+}
+
+test("T-007: db:seed dos veces deja countries con el mismo conteo (idempotente, sin duplicados)", async () => {
+   // Dado: el seed completo corre una vez y puebla countries.
+   const primera = await runSeed();
+   assert.strictEqual(
+      primera.code,
+      0,
+      `db:seed debe salir con código 0:\n${primera.output}`,
+   );
+
+   // Hoy la tabla countries no existe → "no such table" = RED esperado.
+   const despuesDeUna = await countCountries();
+   assert.ok(
+      despuesDeUna >= 190,
+      `El seed debe importar al menos 190 países (importó ${despuesDeUna})`,
+   );
+
+   // Cuando: una segunda corrida seguida.
+   const segunda = await runSeed();
+   assert.strictEqual(
+      segunda.code,
+      0,
+      `2a corrida de db:seed debe salir con código 0:\n${segunda.output}`,
+   );
+
+   // Entonces: mismo conteo tras dos corridas y cero duplicados.
+   const despuesDeDos = await countCountries();
+   assert.strictEqual(
+      despuesDeDos,
+      despuesDeUna,
+      "Dos corridas de db:seed deben dejar el mismo conteo en countries",
+   );
+
+   const dupes = await countriesDupes();
+   assert.strictEqual(
+      dupes.codigos,
+      dupes.total,
+      "Sin códigos repetidos (code es la PK)",
+   );
+   assert.strictEqual(
+      dupes.nombres,
+      dupes.total,
+      "Sin nombres repetidos (name UNIQUE)",
+   );
+});
+
+test("T-007: --schema-only conserva las filas de countries y no altera jobs/user", async () => {
+   // Dado: la tabla está sembrada.
+   const semilla = await runSeed();
+   assert.strictEqual(
+      semilla.code,
+      0,
+      `db:seed debe salir con código 0:\n${semilla.output}`,
+   );
+
+   const countriesAntes = await countCountries();
+   assert.ok(
+      countriesAntes >= 190,
+      `Dado: la tabla debía estar sembrada (filas: ${countriesAntes})`,
+   );
+   const jobsAntes = await countJobs();
+   const usersAntes = await userCount();
+   const columnasAntes = (await userColumns()).sort();
+
+   // Cuando: corro el migrate (solo esquema).
+   const { code, output } = await runSeed(["--schema-only"]);
+
+   // Entonces: exit 0 y ningún dato alterado.
+   assert.strictEqual(
+      code,
+      0,
+      `--schema-only debe salir con código 0:\n${output}`,
+   );
+   assert.strictEqual(
+      await countCountries(),
+      countriesAntes,
+      "--schema-only no debe tocar filas de countries (migrate = solo esquema)",
+   );
+   assert.strictEqual(
+      await countJobs(),
+      jobsAntes,
+      "--schema-only no debe alterar jobs",
+   );
+   assert.strictEqual(
+      await userCount(),
+      usersAntes,
+      "--schema-only no debe alterar user",
+   );
+   assert.deepStrictEqual(
+      (await userColumns()).sort(),
+      columnasAntes,
+      "--schema-only no debe alterar columnas de user",
+   );
+});
+
+test("T-007: --schema-only crea la tabla countries sin insertar filas", async () => {
+   // Dado: una base sin la tabla countries.
+   await db.execute("DROP TABLE IF EXISTS countries");
+
+   // Cuando: corro el migrate.
+   const { code, output } = await runSeed(["--schema-only"]);
+
+   // Entonces: exit 0, tabla creada por schema.sql y sin filas.
+   assert.strictEqual(
+      code,
+      0,
+      `--schema-only debe salir con código 0:\n${output}`,
+   );
+   const columnas = await db.execute("PRAGMA table_info(countries)");
+   assert.ok(
+      columnas.rows.length > 0,
+      "La tabla countries debe existir tras --schema-only (la crea schema.sql)",
+   );
+   assert.strictEqual(
+      await countCountries(),
+      0,
+      "--schema-only no debe insertar filas en countries",
+   );
+
+   // Restauración: el seed completo vuelve a poblar countries y jobs
+   // (el after() del archivo también re-seedea, por si esto falla).
+   const restauracion = await runSeed();
+   assert.strictEqual(
+      restauracion.code,
+      0,
+      `La restauración con db:seed falló (exit ${restauracion.code}):\n${restauracion.output}`,
+   );
+});
