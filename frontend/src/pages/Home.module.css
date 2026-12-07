@@ -33,3 +33,21 @@
 	color: var(--text-2);
 	max-width: 40rem;
 }
+
+/* Fila de título de sección: h2 a la izquierda, acción a la derecha */
+.sectionHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-bottom: var(--space-5);
+}
+
+.sectionHead h2 {
+	margin-bottom: 0;
+}
+
+/* CTA de cierre: separa el botón del párrafo de la sección */
+.cta {
+	margin-top: var(--space-4);
+}

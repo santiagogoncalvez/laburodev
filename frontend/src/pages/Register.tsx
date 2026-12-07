@@ -1,7 +1,8 @@
 import { Briefcase, Check, User } from 'lucide-react';
 import { type FormEvent, useId, useState } from 'react';
-import { useNavigate } from 'react-router';
-import { authClient } from '@/lib/auth-client';
+import { Navigate, useNavigate, useSearchParams } from 'react-router';
+import { authClient, useSession } from '@/lib/auth-client';
+import { safeRedirect } from '@/lib/safeRedirect';
 import type { UserRole } from '@/types/api';
 import styles from './Auth.module.css';
 
@@ -19,6 +20,8 @@ export default function Register() {
   const passwordId = useId();
 
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const { data: session, isPending, refetch } = useSession();
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   // Registro con selección de rol en dos tarjetas: candidate viene
@@ -55,8 +58,18 @@ export default function Register() {
       return;
     }
 
-    navigate('/search');
+    // Confirma la sesión ANTES de navegar: si se navega antes, ProtectedRoute
+    // todavía ve "sin sesión" y rebota de vuelta al login (bug del redirect).
+    await refetch();
+    // Vuelve a la página que pidió el registro (?redirect=, ej: /jobs/new);
+    // sin redirect válido, /search como hasta ahora.
+    navigate(safeRedirect(searchParams.get('redirect')));
   };
+
+  // Con sesión abierta el registro no tiene sentido: al destino o /search.
+  if (!isPending && session) {
+    return <Navigate to={safeRedirect(searchParams.get('redirect'))} replace />;
+  }
 
   return (
     <div className={styles.container}>

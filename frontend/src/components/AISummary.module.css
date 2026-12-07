@@ -44,12 +44,7 @@
 	font-size: var(--fs-body);
 	font-weight: 500;
 	cursor: pointer;
-	transition: filter 0.15s;
 	white-space: nowrap;
-}
-
-.generate:hover:not(:disabled) {
-	filter: brightness(1.07);
 }
 
 .generate:disabled {

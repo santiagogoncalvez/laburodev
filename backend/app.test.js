@@ -1417,3 +1417,48 @@ describe("GET /jobs/countries (T-007)", () => {
    });
 });
 
+describe("GET /jobs?sort=recent (Home últimos)", () => {
+   let recentId;
+
+   before(async () => {
+      const body = {
+         title: "Sort Recent Probe",
+         company: "Sort Corp",
+         data: { technology: ["sort"], mode: "remoto", level: "junior" },
+      };
+      const response = await fetch(`${BASE_URL}/jobs`, {
+         method: "POST",
+         headers: { "Content-Type": "application/json", ...ownerHeaders },
+         body: JSON.stringify(body),
+      });
+      assert.strictEqual(response.status, 201);
+      recentId = (await response.json()).id;
+   });
+
+   after(async () => {
+      if (!recentId) return;
+      await fetch(`${BASE_URL}/jobs/${recentId}`, {
+         method: "DELETE",
+         headers: ownerHeaders,
+      });
+   });
+
+   test("?limit=1&sort=recent devuelve el empleo recién creado primero", async () => {
+      const list = await (
+         await fetch(`${BASE_URL}/jobs?limit=1&sort=recent`)
+      ).json();
+      // El creado ahora tiene created_at mayor que el del seed: con el orden
+      // nuevo tiene que ser el primero de la página.
+      assert.strictEqual(
+         list.data[0]?.id,
+         recentId,
+         "El empleo recién creado debe ser el primero con sort=recent",
+      );
+   });
+
+   test("sort desconocido se ignora (200, sin error)", async () => {
+      const response = await fetch(`${BASE_URL}/jobs?limit=1&sort=bogus`);
+      assert.strictEqual(response.status, 200);
+   });
+});
+

@@ -12,6 +12,11 @@ export function Header() {
   // muestra (evita el flash de link que luego desaparece).
   const showMyJobs = !isPending && getUserRole(data?.user) === 'recruiter';
 
+  // CTA de publicación (opción C): sin sesión va ghost (funnel de recruiter,
+  // el sólido es "Iniciar sesión"), para recruiter va sólido y para
+  // candidato no se muestra (el rol se elige desde el perfil).
+  const showPublish = !isPending && (!data || showMyJobs);
+
   return (
     <header>
       <div className="header-inner">
@@ -47,6 +52,14 @@ export function Header() {
         </div>
 
         <div className="header-actions">
+          {showPublish && (
+            <Link
+              href="/jobs/new"
+              className={`btn btn-sm ${data ? 'btn-primary' : 'btn-ghost'}`}
+            >
+              Publicar empleo
+            </Link>
+          )}
           <ThemeToggle />
           <UserMenu />
         </div>

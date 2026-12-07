@@ -88,6 +88,10 @@ export class JobController {
       location,
     } = req.query;
 
+    // Home "Últimos empleos": solo el valor exacto "recent" activa el orden;
+    // cualquier otro valor se ignora (mismo criterio que ?mine=true).
+    const sortRaw = single(req.query.sort);
+
     const listFilters = await resolveListFilters(req, res);
     if (!listFilters) return; // ya respondió 401/400
 
@@ -98,6 +102,7 @@ export class JobController {
       technology: single(technology),
       modality: single(modality),
       location: single(location),
+      sort: sortRaw === "recent" ? "recent" : undefined,
       limit: Number(limit),
       offset: Number(offset),
     });

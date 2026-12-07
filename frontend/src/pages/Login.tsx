@@ -1,6 +1,7 @@
 import { type FormEvent, useId, useState } from 'react';
-import { useNavigate } from 'react-router';
-import { authClient } from '@/lib/auth-client';
+import { Navigate, useNavigate, useSearchParams } from 'react-router';
+import { authClient, useSession } from '@/lib/auth-client';
+import { safeRedirect } from '@/lib/safeRedirect';
 import styles from './Auth.module.css';
 
 // Códigos de Better Auth → mensajes en español
@@ -12,6 +13,8 @@ const ERROR_MESSAGES: Record<string, string> = {
 
 export default function Login() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const { data: session, isPending, refetch } = useSession();
   const passwordId = useId();
   const emailId = useId();
   const [error, setError] = useState<string | null>(null);
@@ -38,8 +41,18 @@ export default function Login() {
       return;
     }
 
-    navigate('/search');
+    // Confirma la sesión ANTES de navegar: si se navega antes, ProtectedRoute
+    // todavía ve "sin sesión" y rebota de vuelta al login (bug del redirect).
+    await refetch();
+    // Vuelve a la página que pidió el acceso (?redirect=, ej: /jobs/new);
+    // sin redirect válido, /search como hasta ahora.
+    navigate(safeRedirect(searchParams.get('redirect')));
   };
+
+  // Con sesión abierta el login no tiene sentido: al destino pedido o /search.
+  if (!isPending && session) {
+    return <Navigate to={safeRedirect(searchParams.get('redirect'))} replace />;
+  }
 
   return (
     <div className={styles.container}>

@@ -53,6 +53,8 @@ export interface GetAllParams {
   userId?: string;
   /** Lista blanca de ids (T-006, GET /jobs?ids=...). */
   ids?: string[];
+  /** Orden opcional: "recent" = más recientes primero (Home, ?sort=recent). */
+  sort?: "recent";
 }
 
 /** Valores distintos que alimentan los selects de filtros (GET /jobs/options). */

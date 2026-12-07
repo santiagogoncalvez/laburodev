@@ -66,6 +66,7 @@ export class JobModel {
     location,
     userId,
     ids,
+    sort,
   }: GetAllParams = {}): Promise<PaginatedJobsResponse> {
     // T-006: ?ids= (lista vacía) → página vacía SIN consultar la DB:
     // nunca error y nunca "cae hacia atrás" devolviendo todos los empleos.
@@ -127,6 +128,13 @@ export class JobModel {
     // los filtros y devolvía total=0 con cualquier consulta filtrada).
     const countResult = await db.execute({ sql: countSql, args: params });
     const total = Number(countResult.rows[0].count);
+
+    // Home "Últimos empleos" (?sort=recent): más recientes primero. El rowid
+    // desempata porque los empleos del seed comparten created_at. Va DESPUÉS
+    // del COUNT para no ensuciar el countSql (que se deriva de este sql).
+    if (sort === "recent") {
+      sql += " ORDER BY created_at DESC, rowid DESC";
+    }
 
     sql += " LIMIT ? OFFSET ?";
     params.push(Number(limit ?? 10), Number(offset ?? 0));

@@ -1,5 +1,6 @@
 import { Building2, Heart, Home, MapPin, Signal, Wifi } from 'lucide-react';
 import { formatJobLevel } from '@/constants/levels';
+import { formatModality } from '@/constants/modality';
 import { formatTechnology } from '@/constants/technologies';
 import { useFavoritesStore } from '@/store/favoritesStore';
 import type { Job } from '@/types/api';
@@ -39,6 +40,8 @@ interface JobCardProps {
 }
 
 export function JobCard({ job }: JobCardProps) {
+  const modalityLabel = formatModality(job.data?.modality);
+
   return (
     <article className="job-listing-card">
       <div>
@@ -56,14 +59,16 @@ export function JobCard({ job }: JobCardProps) {
             <MapPin size={14} aria-hidden="true" />
             {job.location}
           </span>
-          <span className="meta-item">
-            {job.data?.modality === 'remoto' ? (
-              <Wifi size={14} aria-hidden="true" />
-            ) : (
-              <Home size={14} aria-hidden="true" />
-            )}
-            {job.data?.modality === 'remoto' ? 'Remoto' : 'Presencial'}
-          </span>
+          {modalityLabel && (
+            <span className="meta-item">
+              {job.data?.modality === 'remoto' ? (
+                <Wifi size={14} aria-hidden="true" />
+              ) : (
+                <Home size={14} aria-hidden="true" />
+              )}
+              {modalityLabel}
+            </span>
+          )}
           <span className="meta-item">
             <Signal size={14} aria-hidden="true" />
             {formatJobLevel(job.data.level)}

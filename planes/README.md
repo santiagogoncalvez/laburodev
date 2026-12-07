@@ -33,3 +33,4 @@ Pasos numerados de prueba (manual o test).
 ## Planes
 
 - `guard-edit-ownership.md` — bloquear la carga del formulario de edición cuando el empleo no es del usuario.
+- `home-landing-plus.md` — copy honesto de la Home, sección de últimos empleos (`?sort=recent`) y CTA de publicación.

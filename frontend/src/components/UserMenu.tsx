@@ -27,10 +27,10 @@ export function UserMenu() {
   // Sin sesión definida aún: no mostramos el botón (evita el parpadeo).
   if (isPending) return null;
 
-  // Sin sesión confirmada: acceso a login como hasta ahora.
+  // Sin sesión confirmada: acceso a login como CTA sólido a la derecha.
   if (!session) {
     return (
-      <Link href="/login" className="btn btn-ghost btn-sm">
+      <Link href="/login" className="btn btn-primary btn-sm">
         Iniciar sesión
       </Link>
     );

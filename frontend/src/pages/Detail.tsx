@@ -17,6 +17,7 @@ import { JobDetailSkeleton } from '@/components/JobDetailSkeleton';
 import { Link } from '@/components/Link';
 import { API_URL } from '@/config';
 import { formatJobLevel } from '@/constants/levels';
+import { formatModality } from '@/constants/modality';
 import { formatTechnology } from '@/constants/technologies';
 import { useSession } from '@/lib/auth-client';
 import { deleteJob } from '@/lib/jobsApi';
@@ -28,14 +29,6 @@ interface JobSectionProps {
   title: string;
   content: string;
 }
-
-// Modalidad: el form y el seed guardan "hibrido"; antes solo se distinguía
-// remoto y todo lo demás caía en "Presencial". Valor desconocido → tal cual.
-const MODALITY_LABELS: Record<string, string> = {
-  remoto: 'Remoto',
-  presencial: 'Presencial',
-  hibrido: 'Híbrido',
-};
 
 // Snarkdown solo arma <ul> si CADA línea arranca con viñeta: el seed
 // guarda los ítems con "- " (un string multilínea) y el form sin prefijo,
@@ -170,7 +163,7 @@ function DetailPageHeader({ job }: DetailPageHeaderProps) {
           ) : (
             <Home size={14} aria-hidden="true" />
           )}
-          {MODALITY_LABELS[job.data.modality] ?? job.data.modality}
+          {formatModality(job.data.modality)}
         </span>
         <span className="meta-item">
           <Signal size={14} aria-hidden="true" />

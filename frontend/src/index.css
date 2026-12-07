@@ -121,18 +121,19 @@ button {
 	align-items: center;
 	justify-content: center;
 	gap: var(--space-2);
-	padding: 0.7rem 1.4rem;
+	/* Altura única de todos los botones del sitio: 40px (2.5rem). */
+	height: 2.5rem;
+	padding: 0 1.4rem;
 	border-radius: var(--r-full);
 	font-size: var(--fs-body);
 	font-weight: 500;
 	border: none;
-	transition: filter 0.15s;
 	white-space: nowrap;
 	text-decoration: none;
 }
 
+/* Sin animación en hover: el botón no cambia de tamaño, peso ni color. */
 .btn:hover {
-	filter: brightness(1.07);
 	text-decoration: none;
 }
 
@@ -151,13 +152,9 @@ button {
 	color: var(--text);
 }
 
-.btn-ghost:hover {
-	background-color: var(--bg-soft);
-	filter: none;
-}
-
+/* Misma altura (40px) que .btn: solo cambia el padding y el texto. */
 .btn-sm {
-	padding: 0.45rem 0.95rem;
+	padding: 0 0.95rem;
 	font-size: var(--fs-small);
 }
 
@@ -680,8 +677,8 @@ footer {
 	padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
 	/* Altura definida única (la del buscador de inicio): los dos buscadores
 	   miden lo mismo aunque la de empleos no lleve el botón "Buscar".
-	   3.5rem = 2×--space-1 + 48px (altura del .btn) */
-	height: 3.5rem;
+	   3rem = 2×--space-1 + 40px (altura del .btn) */
+	height: 3rem;
 }
 
 .search-bar svg {
