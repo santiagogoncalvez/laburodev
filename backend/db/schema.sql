@@ -10,6 +10,17 @@ CREATE TABLE IF NOT EXISTS jobs (
   responsibilities TEXT NOT NULL,
   requirements TEXT NOT NULL,
   about TEXT NOT NULL,
+  -- Vías de postulación (la API exige al menos una no vacía).
+  apply_url TEXT NULL,
+  apply_whatsapp TEXT NULL,
+  apply_email TEXT NULL,
+  -- Salario opcional: sin currency = no se muestra.
+  salary_currency TEXT NULL,
+  salary_from REAL NULL,
+  salary_to REAL NULL,
+  -- Sitio web de la empresa (opcional: logo = favicon) y tipo de contrato.
+  company_url TEXT NULL,
+  employment_type TEXT NULL,
   -- Dueño (Etapa B): NULL = empleo del seed, solo lectura para todos.
   user_id TEXT NULL,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP

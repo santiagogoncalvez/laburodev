@@ -60,7 +60,7 @@
 
 .titleRow {
 	display: flex;
-	align-items: flex-start;
+	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-4);
 }
@@ -71,7 +71,44 @@
 	margin-bottom: var(--space-2);
 }
 
-/* Acciones del dueño (Etapa B) */
+/* Logo + título como una sola unidad (el space-between del titleRow
+   reparte entre el grupo y las acciones). */
+.titleGroup {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	flex: 1;
+	min-width: 0;
+}
+
+.titleGroup .title {
+	margin-bottom: 0;
+}
+
+/* Favicon del sitio de la empresa (opcional): caja de respaldo con bg-soft
+   si la imagen no carga. */
+.logo {
+	width: 44px;
+	height: 44px;
+	flex-shrink: 0;
+	border-radius: var(--r-md);
+	object-fit: cover;
+	background-color: var(--bg-soft);
+	border: 1px solid var(--bg-soft);
+}
+
+/* Empresa como link a su sitio (si hay companyUrl). */
+.companyLink {
+	color: inherit;
+	text-decoration: none;
+}
+
+.companyLink:hover {
+	color: var(--text);
+}
+
+/* Acciones del dueño (Etapa B): menú ⋯ para que la fila quede igual para
+   todos (favorito + secundaria + Postular). */
 .titleActions {
 	display: flex;
 	align-items: center;
@@ -79,28 +116,71 @@
 	flex-shrink: 0;
 }
 
-.ownerActions {
+.ownerMenu {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.ownerMenuBackdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 40;
+}
+
+.ownerMenuPanel {
+	position: absolute;
+	top: calc(100% + 0.5rem);
+	right: 0;
+	z-index: 50;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 10rem;
+	padding: var(--space-2);
+	background-color: var(--bg);
+	border: 1px solid var(--border, var(--bg-soft));
+	border-radius: var(--r-md);
+}
+
+.ownerMenuPanel button {
 	display: flex;
 	align-items: center;
 	gap: var(--space-2);
-}
-
-.ownerButton {
-	composes: btn from global;
-	display: inline-flex;
-	align-items: center;
-	gap: var(--space-1);
+	font-family: inherit;
+	font-weight: 500;
 	font-size: var(--fs-small);
-	padding: var(--space-1) var(--space-3);
+	color: var(--text);
+	text-align: left;
+	background-color: transparent;
+	border: none;
+	border-radius: var(--r-sm);
+	padding: 0.55rem 0.8rem;
+	/* Misma altura que el resto de los botones (40px). */
+	min-height: 2.5rem;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background-color 0.15s;
 }
 
-.ownerButtonDanger {
+.ownerMenuPanel button:hover:not(:disabled) {
+	background-color: var(--bg-soft);
+}
+
+.ownerMenuPanel button:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+/* Eliminar: mismo ítem del menú con color de peligro. */
+.ownerMenuItemDanger {
 	color: var(--danger);
 }
 
 .ownerError {
 	color: var(--danger);
 	font-size: var(--fs-small);
+	padding: 0 var(--space-2);
 }
 
 .section {

@@ -26,6 +26,22 @@ export interface JobData {
   level: string;
   modality: string;
   technology: string[];
+  /** Tipo de contrato (full-time, part-time, freelance, contract). null = sin especificar. */
+  employmentType: string | null;
+}
+
+/** Vías de postulación: al menos una no vacía en escrituras vía API. */
+export interface JobApply {
+  url: string | null;
+  whatsapp: string | null;
+  email: string | null;
+}
+
+/** Salario opcional: null = no se muestra. */
+export interface JobSalary {
+  currency: string;
+  from: number;
+  to: number | null;
 }
 
 /** Sección `content` de un empleo en la respuesta de la API. */
@@ -45,6 +61,10 @@ export interface Job {
   createdAt: string | null;
   /** Dueño (Etapa B). null = empleo del seed, solo lectura. */
   userId: string | null;
+  apply: JobApply;
+  salary: JobSalary | null;
+  /** Sitio web de la empresa por URL (opcional): el logo del detalle es su favicon. null = sin sitio. */
+  companyUrl: string | null;
   data: JobData;
   content: JobContent;
 }

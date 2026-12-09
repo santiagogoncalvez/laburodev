@@ -32,6 +32,11 @@ function parseJsonArray(v: unknown): string[] {
   }
 }
 
+// "" o NULL de la DB → null en la API (campos opcionales nuevos).
+function nullableString(v: unknown): string | null {
+  return typeof v === "string" && v !== "" ? v : null;
+}
+
 function mapRow(row: Row): Job {
   return {
     id: asString(row.id),
@@ -41,10 +46,28 @@ function mapRow(row: Row): Job {
     createdAt: typeof row.created_at === "string" ? row.created_at : null,
     // Dueño (Etapa B): null = empleo del seed (solo lectura).
     userId: typeof row.user_id === "string" ? row.user_id : null,
+    apply: {
+      url: nullableString(row.apply_url),
+      whatsapp: nullableString(row.apply_whatsapp),
+      email: nullableString(row.apply_email),
+    },
+    salary:
+      typeof row.salary_currency === "string" && row.salary_currency !== ""
+        ? {
+            currency: row.salary_currency,
+            from: Number(row.salary_from ?? 0),
+            to:
+              row.salary_to === null || row.salary_to === undefined
+                ? null
+                : Number(row.salary_to),
+          }
+        : null,
+    companyUrl: nullableString(row.company_url),
     data: {
       level: asString(row.level),
       modality: asString(row.modality),
       technology: parseJsonArray(row.technology),
+      employmentType: nullableString(row.employment_type),
     },
     content: {
       description: asString(row.description),
@@ -203,8 +226,17 @@ export class JobModel {
   ): Promise<Job | null> {
     const id = crypto.randomUUID();
 
-    const { title, company, location, data, content } = inputData;
-    const { technology, mode, level } = data;
+    const {
+      title,
+      company,
+      location,
+      data,
+      content,
+      apply,
+      salary,
+      companyUrl,
+    } = inputData;
+    const { technology, mode, level, employmentType } = data;
     const contentData: Partial<JobContentInput> = content ?? {};
     const { description, responsibilities, requirements, about } = contentData;
 
@@ -221,8 +253,8 @@ export class JobModel {
 
     await db.execute({
       sql: `
-            INSERT INTO jobs (id, title, company, location, level, modality, technology, description, responsibilities, requirements, about, user_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO jobs (id, title, company, location, level, modality, technology, description, responsibilities, requirements, about, apply_url, apply_whatsapp, apply_email, salary_currency, salary_from, salary_to, company_url, employment_type, user_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          `,
       args: [
         id,
@@ -236,6 +268,15 @@ export class JobModel {
         respStr,
         reqStr,
         about ?? "",
+        // Vacío → null: la API distingue "sin completar" de un valor real.
+        (apply?.url ?? "").trim() || null,
+        (apply?.whatsapp ?? "").trim() || null,
+        (apply?.email ?? "").trim() || null,
+        salary?.currency ?? null,
+        salary ? salary.from : null,
+        salary ? (salary.to ?? null) : null,
+        (companyUrl ?? "").trim() || null,
+        (employmentType ?? "").trim() || null,
         userId,
       ],
     });
@@ -250,9 +291,18 @@ export class JobModel {
     const existing = await JobModel.getById(id);
     if (!existing) return null;
 
-    const { title, company, location, data, content } = inputData;
+    const {
+      title,
+      company,
+      location,
+      data,
+      content,
+      apply,
+      salary,
+      companyUrl,
+    } = inputData;
     const dataInput: Partial<JobDataInput> = data ?? {};
-    const { technology, mode, level } = dataInput;
+    const { technology, mode, level, employmentType } = dataInput;
     const contentData: Partial<JobContentInput> = content ?? {};
     const { description, responsibilities, requirements, about } = contentData;
 
@@ -272,8 +322,7 @@ export class JobModel {
         )
       : null;
 
-    await db.execute({
-      sql: `
+    let sql = `
             UPDATE jobs
             SET title = COALESCE(?, title), 
                 company = COALESCE(?, company), 
@@ -285,22 +334,58 @@ export class JobModel {
                 responsibilities = COALESCE(?, responsibilities),
                 requirements = COALESCE(?, requirements), 
                 about = COALESCE(?, about)
+    `;
+    const args: (string | number | null)[] = [
+      title ?? null,
+      company ?? null,
+      location ?? null,
+      level ?? null,
+      mode ?? null,
+      techStr,
+      description ?? null,
+      respStr,
+      reqStr,
+      about ?? null,
+    ];
+
+    // Campos nuevos con SET directo (no COALESCE): permiten vaciarlos.
+    // Solo se agregan si vienen en el input — un PATCH sin la clave los
+    // conserva, y un PUT completo (frontend) siempre los envía.
+    if (apply !== undefined) {
+      sql += `,
+                apply_url = ?, apply_whatsapp = ?, apply_email = ?`;
+      args.push(
+        apply.url.trim() || null,
+        apply.whatsapp.trim() || null,
+        apply.email.trim() || null,
+      );
+    }
+    if (salary !== undefined) {
+      sql += `,
+                salary_currency = ?, salary_from = ?, salary_to = ?`;
+      args.push(
+        salary?.currency ?? null,
+        salary ? salary.from : null,
+        salary ? (salary.to ?? null) : null,
+      );
+    }
+    if (companyUrl !== undefined) {
+      sql += `,
+                company_url = ?`;
+      args.push(companyUrl.trim() || null);
+    }
+    if (employmentType !== undefined) {
+      sql += `,
+                employment_type = ?`;
+      args.push(employmentType.trim() || null);
+    }
+
+    sql += `
             WHERE id = ?
-         `,
-      args: [
-        title ?? null,
-        company ?? null,
-        location ?? null,
-        level ?? null,
-        mode ?? null,
-        techStr,
-        description ?? null,
-        respStr,
-        reqStr,
-        about ?? null,
-        String(id),
-      ],
-    });
+         `;
+    args.push(String(id));
+
+    await db.execute({ sql, args });
 
     return JobModel.getById(id);
   }

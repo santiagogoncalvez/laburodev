@@ -8,14 +8,12 @@ import { UserMenu } from './UserMenu';
 export function Header() {
   const { data, isPending } = useSession();
 
-  // T-006: Publicaciones solo para recruiter; con la sesión pendiente no se
-  // muestra (evita el flash de link que luego desaparece).
-  const showMyJobs = !isPending && getUserRole(data?.user) === 'recruiter';
-
-  // CTA de publicación (opción C): sin sesión va ghost (funnel de recruiter,
-  // el sólido es "Iniciar sesión"), para recruiter va sólido y para
-  // candidato no se muestra (el rol se elige desde el perfil).
-  const showPublish = !isPending && (!data || showMyJobs);
+  // T-006 + header: Publicaciones y "Publicar empleo" solo para recruiter (con
+  // la sesión pendiente no se muestran, evita el flash). El header es chrome:
+  // una sola acción por estado, ghost y en la esquina derecha — invitado:
+  // Iniciar sesión; recruiter: Publicar empleo; candidato: ninguna. El
+  // sólido naranja lo tiene siempre la página, nunca el header.
+  const isRecruiter = !isPending && getUserRole(data?.user) === 'recruiter';
 
   return (
     <header>
@@ -32,7 +30,7 @@ export function Header() {
             >
               Empleos
             </NavLink>
-            {showMyJobs && (
+            {isRecruiter && (
               <NavLink
                 className={({ isActive }) =>
                   isActive ? 'nav-link-active' : ''
@@ -52,16 +50,13 @@ export function Header() {
         </div>
 
         <div className="header-actions">
-          {showPublish && (
-            <Link
-              href="/jobs/new"
-              className={`btn btn-sm ${data ? 'btn-primary' : 'btn-ghost'}`}
-            >
+          <ThemeToggle />
+          <UserMenu />
+          {isRecruiter && (
+            <Link href="/jobs/new" className="btn btn-sm btn-ghost">
               Publicar empleo
             </Link>
           )}
-          <ThemeToggle />
-          <UserMenu />
         </div>
       </div>
     </header>

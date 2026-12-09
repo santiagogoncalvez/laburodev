@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { useCloseOnScroll } from '@/hooks/useCloseOnScroll';
 import { normalizeForSearch } from '@/lib/text';
 
 export interface FilterSelectOption {
@@ -42,6 +43,7 @@ export function FilterSelect({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const panelId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
   const selected = options.find((option) => option.value === value);
 
   const normalizedQuery = normalizeForSearch(query);
@@ -53,6 +55,10 @@ export function FilterSelect({
     setOpen(false);
     setQuery('');
   };
+
+  // Al scrollear, el panel (absoluto) termina flotando sobre el header
+  // sticky: se cierra, patrón estándar de dropdown.
+  useCloseOnScroll(open, close, panelRef);
 
   const openPanel = () => {
     if (open) return;
@@ -143,25 +149,28 @@ export function FilterSelect({
           <div
             className="filter-select-panel"
             id={panelId}
+            ref={panelRef}
             role={
               searchable && visibleOptions.length === 0 ? undefined : 'listbox'
             }
           >
-            {searchable && visibleOptions.length === 0 ? (
-              <p className="filter-select-empty">Sin resultados</p>
-            ) : (
-              visibleOptions.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  role="option"
-                  aria-selected={option.value === value}
-                  onClick={() => selectOption(option.value)}
-                >
-                  {option.label}
-                </button>
-              ))
-            )}
+            <div className="filter-select-scroll" role="presentation">
+              {searchable && visibleOptions.length === 0 ? (
+                <p className="filter-select-empty">Sin resultados</p>
+              ) : (
+                visibleOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    role="option"
+                    aria-selected={option.value === value}
+                    onClick={() => selectOption(option.value)}
+                  >
+                    {option.label}
+                  </button>
+                ))
+              )}
+            </div>
           </div>
         </>
       )}

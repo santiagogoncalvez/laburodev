@@ -260,6 +260,7 @@ describe("POST /jobs", () => {
       const body = {
          title: "QA Manual Tester",
          company: "ACME Corp",
+         apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
          location: "Remoto",
          data: { technology: ["qa"], mode: "remoto", level: "junior" },
          content: { description: "Testing web apps", responsibilities: ["Test"], requirements: ["JS"], about: "Good company" }
@@ -294,6 +295,7 @@ describe("PUT /jobs/:id", () => {
       const body = {
          title: "Test Job for PUT",
          company: "Test Corp",
+         apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
          data: { technology: ["qa"], mode: "remoto", level: "junior" },
          content: { description: "Desc", responsibilities: ["A"], requirements: ["B"], about: "C" }
       };
@@ -318,6 +320,7 @@ describe("PUT /jobs/:id", () => {
       const body = {
          title: "QA Automatizador Senior",
          company: "ACME Corp",
+         apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
          location: "Remoto",
          data: { technology: ["qa", "selenium"], mode: "remoto", level: "senior" },
          content: { description: "Automated testing", responsibilities: ["Write tests"], requirements: ["Python"], about: "Great place" }
@@ -366,6 +369,7 @@ describe("PATCH /jobs/:id", () => {
       const body = {
          title: "Test Job for PATCH",
          company: "Test Corp",
+         apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
          data: { technology: ["react"], mode: "remoto", level: "junior" },
          content: { description: "Desc", responsibilities: ["A"], requirements: ["B"], about: "C" }
       };
@@ -477,6 +481,7 @@ describe("validaciones zod", () => {
          body: JSON.stringify({
             title: "QA Manual Tester",
             company: "ACME",
+            apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
             location: "Remoto",
             data: { technology: ["qa"], modality: "remoto", level: "junior" },
             content: { description: "Desc", responsibilities: ["A"], requirements: ["B"], about: "C" },
@@ -497,6 +502,7 @@ describe("validaciones zod", () => {
          body: JSON.stringify({
             title: "QA Manual Updated",
             company: "ACME",
+            apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
             data: { technology: ["qa"], modality: "remoto", level: "junior" },
             content: { description: "Desc", responsibilities: ["A"], requirements: ["B"], about: "C" }
          }),
@@ -532,6 +538,141 @@ describe("validaciones zod", () => {
          headers: { ...ownerHeaders },
       });
       assert.strictEqual(response.status, 204);
+   });
+});
+
+describe("Campos nuevos: apply, salary, logo y tipo de contrato", () => {
+   let jobId;
+
+   after(async () => {
+      if (!jobId) return;
+      await fetch(`${BASE_URL}/jobs/${jobId}`, {
+         method: "DELETE",
+         headers: ownerHeaders,
+      });
+   });
+
+   test("POST responde 400 sin ninguna vía de postulación", async () => {
+      const response = await fetch(`${BASE_URL}/jobs`, {
+         method: "POST",
+         headers: { "Content-Type": "application/json", ...ownerHeaders },
+         body: JSON.stringify({
+            title: "Sin vías",
+            company: "ACME",
+            data: { technology: ["qa"], mode: "remoto", level: "junior" },
+         }),
+      });
+      assert.strictEqual(response.status, 400);
+      const json = await response.json();
+      assert.strictEqual(
+         json.message,
+         "Completá al menos una vía de postulación: link, WhatsApp o email",
+      );
+   });
+
+   test("POST responde 400 con un link inválido", async () => {
+      const response = await fetch(`${BASE_URL}/jobs`, {
+         method: "POST",
+         headers: { "Content-Type": "application/json", ...ownerHeaders },
+         body: JSON.stringify({
+            title: "Link raro",
+            company: "ACME",
+            apply: { url: "no-es-url", whatsapp: "", email: "" },
+            data: { technology: ["qa"], mode: "remoto", level: "junior" },
+         }),
+      });
+      assert.strictEqual(response.status, 400);
+      const json = await response.json();
+      assert.strictEqual(
+         json.message,
+         "El link de postulación debe ser una URL válida (http/https)",
+      );
+   });
+
+   test("POST crea con WhatsApp como única vía y responde los campos nuevos", async () => {
+      const response = await fetch(`${BASE_URL}/jobs`, {
+         method: "POST",
+         headers: { "Content-Type": "application/json", ...ownerHeaders },
+         body: JSON.stringify({
+            title: "Empleo con WhatsApp",
+            company: "ACME",
+            apply: { url: "", whatsapp: "+54 9 11 5555-5555", email: "" },
+            companyUrl: "https://example.com",
+            salary: { currency: "USD", from: 2500, to: 3500 },
+            data: {
+               technology: ["qa"],
+               mode: "remoto",
+               level: "senior",
+               employmentType: "full-time",
+            },
+         }),
+      });
+      const text = await response.text();
+      assert.strictEqual(response.status, 201, text);
+      const job = JSON.parse(text);
+      jobId = job.id;
+
+      assert.strictEqual(job.apply.whatsapp, "+54 9 11 5555-5555");
+      assert.strictEqual(job.apply.url, null);
+      assert.strictEqual(job.companyUrl, "https://example.com");
+      assert.deepStrictEqual(job.salary, {
+         currency: "USD",
+         from: 2500,
+         to: 3500,
+      });
+      assert.strictEqual(job.data.employmentType, "full-time");
+   });
+
+   test("GET devuelve los campos nuevos y PUT permite vaciarlos", async () => {
+      const get = await (await fetch(`${BASE_URL}/jobs/${jobId}`)).json();
+      assert.strictEqual(get.apply.whatsapp, "+54 9 11 5555-5555");
+
+      const put = await fetch(`${BASE_URL}/jobs/${jobId}`, {
+         method: "PUT",
+         headers: { "Content-Type": "application/json", ...ownerHeaders },
+         body: JSON.stringify({
+            title: "Empleo con email",
+            company: "ACME",
+            apply: { url: "", whatsapp: "", email: "rrhh@example.com" },
+            salary: null,
+            companyUrl: "",
+            data: {
+               technology: ["qa"],
+               mode: "remoto",
+               level: "senior",
+               employmentType: "",
+            },
+         }),
+      });
+      const putText = await put.text();
+      assert.strictEqual(put.status, 200, putText);
+      const job = JSON.parse(putText);
+
+      assert.strictEqual(job.apply.email, "rrhh@example.com", "nueva vía");
+      assert.strictEqual(job.apply.whatsapp, null, "vía anterior vaciada");
+      assert.strictEqual(job.salary, null, "salario vaciado");
+      assert.strictEqual(job.companyUrl, null, "sitio web vaciado");
+      assert.strictEqual(job.data.employmentType, null, "tipo vaciado");
+   });
+
+   test("POST responde 400 con un rango salarial invertido", async () => {
+      const response = await fetch(`${BASE_URL}/jobs`, {
+         method: "POST",
+         headers: { "Content-Type": "application/json", ...ownerHeaders },
+         body: JSON.stringify({
+            title: "Rango raro",
+            company: "ACME",
+            apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
+            salary: { currency: "USD", from: 3000, to: 2000 },
+            data: { technology: ["qa"], mode: "remoto", level: "junior" },
+         }),
+      });
+      assert.strictEqual(response.status, 400);
+      const json = await response.json();
+      assert.strictEqual(
+         json.message,
+         "El salario máximo debe ser mayor o igual al mínimo",
+      );
    });
 });
 
@@ -654,6 +795,7 @@ describe("Autorización por sesión (Etapa B)", () => {
          body: JSON.stringify({
             title: "Job con dueño",
             company: "ACME",
+            apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
             data: { technology: ["qa"], mode: "remoto", level: "junior" },
          }),
       });
@@ -683,6 +825,7 @@ describe("Ownership: solo el dueño edita/borra (Etapa B)", () => {
          body: JSON.stringify({
             title: "Empleo del dueño",
             company: "Owner Corp",
+            apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
             data: { technology: ["react"], mode: "remoto", level: "senior" },
          }),
       });
@@ -798,6 +941,7 @@ describe("Roles: solo recruiter publica y administra (Etapa C)", () => {
          body: JSON.stringify({
             title,
             company: "Owner Corp",
+            apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
             data: { technology: ["react"], mode: "remoto", level: "senior" },
          }),
       });
@@ -938,6 +1082,7 @@ describe("Perfil: candidate puede pasar a recruiter (Etapa C)", () => {
          body: JSON.stringify({
             title: "T005 candidate ascendido",
             company: "New Recruiter Corp",
+            apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
             data: { technology: ["qa"], mode: "remoto", level: "junior" },
          }),
       });
@@ -1424,6 +1569,7 @@ describe("GET /jobs?sort=recent (Home últimos)", () => {
       const body = {
          title: "Sort Recent Probe",
          company: "Sort Corp",
+         apply: { url: "https://example.com/oferta", whatsapp: "", email: "" },
          data: { technology: ["sort"], mode: "remoto", level: "junior" },
       };
       const response = await fetch(`${BASE_URL}/jobs`, {

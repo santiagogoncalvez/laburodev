@@ -8,10 +8,22 @@ export interface JobFormInput {
   title: string;
   company: string;
   location?: string;
+  /** Vías de postulación: strings vacíos = sin completar (el backend exige al menos una). */
+  apply: {
+    url: string;
+    whatsapp: string;
+    email: string;
+  };
+  /** Sitio web de la empresa. "" = sin sitio (el detalle no muestra logo ni link). */
+  companyUrl: string;
+  /** null = sin salario (no se muestra). */
+  salary: { currency: string; from: number; to: number | null } | null;
   data: {
     technology: string[];
     mode?: string;
     level?: string;
+    /** "" = sin especificar. */
+    employmentType: string;
   };
   // Todo el texto vive en content (el backend persiste content.*, no campos
   // top-level — ver backend/models/jobs.ts create/update).

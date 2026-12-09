@@ -42,6 +42,96 @@
 	border-radius: var(--r-md);
 }
 
+/* Fila de campos cortos juntos (salario: moneda + desde + hasta). */
+.formRow {
+	display: flex;
+	gap: var(--space-2);
+}
+
+.formRow > * {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Título de grupo del form de publicación (ej. "Cómo postular"):
+   mismo color y tamaño que los labels de campo. */
+.groupTitle {
+	margin: 0;
+	padding: 0;
+	font-size: var(--fs-small);
+	font-weight: 500;
+	color: var(--text-2);
+}
+
+.groupHint {
+	color: var(--text-2);
+	font-weight: 400;
+}
+
+/* Cómo postular: elegir la vía (una sola) y completar su dato.
+   Fieldset sin cromo; el ritmo vertical vive en .channelBody para que el
+   legend no rompa el gap (los legends no participan del flex gap). */
+.channelFieldset {
+	margin: 0;
+	padding: 0;
+	border: none;
+	min-width: 0;
+}
+
+.channelBody {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin-top: var(--space-2);
+}
+
+.channelGroup {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+.channelOption {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	font-family: inherit;
+	font-size: var(--fs-small);
+	font-weight: 500;
+	color: var(--text);
+	background-color: var(--bg-soft);
+	border: 1px solid transparent;
+	border-radius: var(--r-full);
+	padding: 0.5rem 1.1rem;
+	cursor: pointer;
+}
+
+.channelOption:hover {
+	opacity: 0.9;
+}
+
+/* Radio nativo oculto: el chip entero es el control. */
+.channelInput {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.channelOption:has(.channelInput:focus-visible) {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.channelOptionSelected {
+	color: var(--accent);
+	border-color: var(--accent);
+}
+
+.channelOptionSelected:hover {
+	opacity: 1;
+}
+
 /* Registro: elección de rol con dos tarjetas (reemplaza al checkbox).
    Estado seleccionado con acento + icono Check, sin bordes: separación
    por fondo sólido sutil (DESIGN-SYSTEM / diseno-no-ia). */
@@ -133,6 +223,12 @@
 	margin-top: var(--space-5);
 	color: var(--text-2);
 	font-size: var(--fs-small);
+}
+
+/* Cancelar del form de publicación: ghost de ancho completo, debajo del
+   submit primario (también full width). */
+.cancelButton {
+	width: 100%;
 }
 
 .link {

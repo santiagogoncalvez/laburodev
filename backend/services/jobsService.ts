@@ -144,7 +144,17 @@ export class JobService {
     if (!ownership.ok) return ownership;
 
     const record = isRecord(body) ? body : {};
-    const { title, company, location, description, data, content } = record;
+    const {
+      title,
+      company,
+      location,
+      description,
+      data,
+      content,
+      apply,
+      salary,
+      companyUrl,
+    } = record;
 
     if (
       title === undefined &&
@@ -152,7 +162,10 @@ export class JobService {
       location === undefined &&
       description === undefined &&
       data === undefined &&
-      content === undefined
+      content === undefined &&
+      apply === undefined &&
+      salary === undefined &&
+      companyUrl === undefined
     ) {
       return invalidInput("No hay nada para actualizar");
     }

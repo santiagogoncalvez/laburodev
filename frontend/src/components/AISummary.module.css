@@ -24,33 +24,8 @@
 	color: var(--accent);
 }
 
-/* Icono dentro de botón hereda color del botón */
-.generate .icon {
-	color: currentColor;
-}
-
-.generate {
-	/* Ancho adaptativo al contenido (icono + label), no al contenedor */
-	width: fit-content;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: var(--space-2);
-	padding: 0.7rem 1.4rem;
-	background: var(--accent);
-	color: var(--accent-ink);
-	border: none;
-	border-radius: var(--r-full);
-	font-size: var(--fs-body);
-	font-weight: 500;
-	cursor: pointer;
-	white-space: nowrap;
-}
-
-.generate:disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
-}
+/* Icono del botón IA: conserva el acento naranja aunque el botón sea
+   ghost — la identidad "IA" vive en el icono, no en el relleno. */
 
 .spinner {
 	width: 16px;
@@ -140,22 +115,8 @@
 	color: var(--danger);
 }
 
+/* Reintentar: botón global .btn con color de peligro (mismo patrón que
+   .ownerButtonDanger de Detail). Tamaño y disabled los da .btn. */
 .retry {
-	padding: var(--space-2) var(--space-4);
-	background: var(--danger);
-	color: var(--bg);
-	border: none;
-	border-radius: var(--r-full);
-	font-size: var(--fs-small);
-	font-weight: 500;
-	cursor: pointer;
-}
-
-.retry:hover:not(:disabled) {
-	filter: brightness(1.07);
-}
-
-.retry:disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
+	color: var(--danger);
 }

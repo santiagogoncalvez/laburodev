@@ -9,6 +9,8 @@ interface TagInputProps {
   /** options.technologies de GET /jobs/options (atajos clickeables). */
   suggestions?: string[];
   placeholder?: string;
+  /** Error de validación: anillo rojo en el input (aria-invalid). */
+  invalid?: boolean;
 }
 
 const MAX_SUGGESTIONS = 8;
@@ -27,8 +29,12 @@ export function TagInput({
   onChange,
   suggestions,
   placeholder,
+  invalid = false,
 }: TagInputProps) {
   const [query, setQuery] = useState('');
+  // Panel abierto apenas se enfoca/clickea (mismo comportamiento que
+  // FilterSelect searchable), filtrado mientras se escribe.
+  const [focused, setFocused] = useState(false);
   const listId = useId();
 
   const normalizedQuery = normalizeForSearch(query);
@@ -41,7 +47,7 @@ export function TagInput({
         ) && normalizeForSearch(suggestion).includes(normalizedQuery),
     )
     .slice(0, MAX_SUGGESTIONS);
-  const showPanel = query.trim() !== '' && available.length > 0;
+  const showPanel = focused && available.length > 0;
 
   const addValue = (raw: string) => {
     const next = raw.trim().toLowerCase();
@@ -77,11 +83,16 @@ export function TagInput({
           id={id}
           type="text"
           autoComplete="off"
+          aria-invalid={invalid || undefined}
           placeholder={placeholder}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           // Al perder foco el borrador se limpia y el panel se cierra.
-          onBlur={() => setQuery('')}
+          onFocus={() => setFocused(true)}
+          onBlur={() => {
+            setFocused(false);
+            setQuery('');
+          }}
           onKeyDown={handleKeyDown}
         />
         <button
@@ -99,19 +110,21 @@ export function TagInput({
 
         {showPanel && (
           <div className="filter-select-panel" id={listId} role="listbox">
-            {available.map((suggestion) => (
-              <button
-                key={suggestion}
-                type="button"
-                role="option"
-                // Sin esto, el blur (que limpia el query) desmonta el panel
-                // antes de que el click llegue.
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={() => addValue(suggestion)}
-              >
-                {suggestion}
-              </button>
-            ))}
+            <div className="filter-select-scroll" role="presentation">
+              {available.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  role="option"
+                  // Sin esto, el blur (que limpia el query) desmonta el panel
+                  // antes de que el click llegue.
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => addValue(suggestion)}
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>

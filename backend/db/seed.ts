@@ -102,6 +102,33 @@ async function seed() {
       await db.execute("ALTER TABLE jobs ADD COLUMN user_id TEXT NULL");
       console.log("  ➕ Columna 'user_id' agregada.");
     }
+    // Vías de postulación + salario + logo + tipo de contrato (opcionales
+    // en lectura; la API exige al menos una vía al escribir).
+    const newJobColumns: Array<[string, string]> = [
+      ["apply_url", "ALTER TABLE jobs ADD COLUMN apply_url TEXT NULL"],
+      [
+        "apply_whatsapp",
+        "ALTER TABLE jobs ADD COLUMN apply_whatsapp TEXT NULL",
+      ],
+      ["apply_email", "ALTER TABLE jobs ADD COLUMN apply_email TEXT NULL"],
+      [
+        "salary_currency",
+        "ALTER TABLE jobs ADD COLUMN salary_currency TEXT NULL",
+      ],
+      ["salary_from", "ALTER TABLE jobs ADD COLUMN salary_from REAL NULL"],
+      ["salary_to", "ALTER TABLE jobs ADD COLUMN salary_to REAL NULL"],
+      ["company_url", "ALTER TABLE jobs ADD COLUMN company_url TEXT NULL"],
+      [
+        "employment_type",
+        "ALTER TABLE jobs ADD COLUMN employment_type TEXT NULL",
+      ],
+    ];
+    for (const [column, alter] of newJobColumns) {
+      if (!columns.includes(column)) {
+        await db.execute(alter);
+        console.log(`  ➕ Columna '${column}' agregada.`);
+      }
+    }
     // Etapa C: los usuarios ya existentes reciben 'candidate' por defecto.
     const userTableInfo = await db.execute('PRAGMA table_info("user")');
     const userColumns = userTableInfo.rows.map((r) => r.name);

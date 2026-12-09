@@ -26,6 +26,95 @@ import { z } from "zod";
 */
 
 const LEVELS = ["junior", "mid-level", "senior", "lead"] as const;
+const CURRENCIES = ["USD", "ARS", "EUR"] as const;
+const EMPLOYMENT_TYPES = [
+  "full-time",
+  "part-time",
+  "freelance",
+  "contract",
+] as const;
+
+// Vías de postulación: string vacío = sin completar. El formato se valida
+// cuando viene algo; el superRefine del schema exige al menos una no vacía.
+const isHttpUrl = (v: string) =>
+  v.trim() === "" || /^https?:\/\/\S+$/.test(v.trim());
+const isPhone = (v: string) =>
+  v.trim() === "" || /^\+?[\d\s()-]{6,20}$/.test(v.trim());
+const isEmail = (v: string) =>
+  v.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+const applySchema = z.object({
+  url: z.string().refine(isHttpUrl, {
+    error: "El link de postulación debe ser una URL válida (http/https)",
+  }),
+  whatsapp: z.string().refine(isPhone, {
+    error:
+      "El WhatsApp debe ser un número con código de país (ej. +54 9 11 5555 5555)",
+  }),
+  email: z
+    .string()
+    .refine(isEmail, { error: "El email de postulación no es válido" }),
+});
+
+const salarySchema = z.object({
+  currency: z.enum(CURRENCIES, { error: "La moneda del salario no es válida" }),
+  from: z
+    .number({ error: "El salario mínimo debe ser un número" })
+    .nonnegative("El salario no puede ser negativo"),
+  to: z
+    .number({ error: "El salario máximo debe ser un número" })
+    .nonnegative("El salario no puede ser negativo")
+    .nullable()
+    .optional(),
+});
+
+const companyUrlSchema = z.string().refine(isHttpUrl, {
+  error: "El sitio web de la empresa debe ser una URL válida (http/https)",
+});
+
+const employmentTypeSchema = z
+  .string()
+  .refine(
+    (v) => v === "" || (EMPLOYMENT_TYPES as readonly string[]).includes(v),
+    { error: "El tipo de contrato no es válido" },
+  );
+
+// "Al menos una vía" + coherencia del rango salarial: chequeos compartidos
+// por el schema completo (POST/PUT) y el parcial (PATCH, solo si viene algo).
+// "Al menos una vía" + coherencia del rango salarial: chequeos compartidos
+// por el schema completo (POST/PUT, requireApply=true) y el parcial (PATCH:
+// solo exige la vía si viene apply — sin la clave se conserva lo guardado).
+function refineApplyAndSalary(
+  job: {
+    apply?: { url: string; whatsapp: string; email: string };
+    salary?: { currency: string; from: number; to?: number | null } | null;
+  },
+  ctx: z.RefinementCtx,
+  requireApply: boolean,
+) {
+  if (requireApply || job.apply !== undefined) {
+    // Sin clave o con las tres vacías = sin vía de postulación.
+    const channels = job.apply ?? { url: "", whatsapp: "", email: "" };
+    const hasChannel = [channels.url, channels.whatsapp, channels.email].some(
+      (v) => v.trim() !== "",
+    );
+    if (!hasChannel) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["apply"],
+        message:
+          "Completá al menos una vía de postulación: link, WhatsApp o email",
+      });
+    }
+  }
+  if (job.salary?.to != null && job.salary.to < job.salary.from) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["salary", "to"],
+      message: "El salario máximo debe ser mayor o igual al mínimo",
+    });
+  }
+}
 
 const dataSchema = z.object({
   technology: z
@@ -33,6 +122,7 @@ const dataSchema = z.object({
     .min(1, "Debe haber al menos una tecnología"),
   mode: z.string().optional(),
   level: z.enum(LEVELS, { error: "El nivel no es válido" }).optional(),
+  employmentType: employmentTypeSchema.optional(),
 });
 
 const contentSchema = z.object({
@@ -42,7 +132,7 @@ const contentSchema = z.object({
   about: z.string().optional(),
 });
 
-const jobSchema = z.object({
+const jobBase = z.object({
   title: z
     .string({
       error: "El título es obligatorio",
@@ -56,18 +146,32 @@ const jobSchema = z.object({
     .min(1, "La empresa es obligatoria"),
   location: z.string().optional(),
   description: z.string().optional(),
+  // Opcional en la forma: si falta o viene vacío, el superRefine de abajo
+  // responde con el mensaje amigable (no el default de Zod).
+  apply: applySchema.optional(),
+  salary: salarySchema.nullish(),
+  companyUrl: companyUrlSchema.optional(),
   data: dataSchema,
   content: contentSchema.optional(),
 });
 
-const partialJobSchema = z.object({
-  title: jobSchema.shape.title.optional(),
-  company: jobSchema.shape.company.optional(),
-  location: jobSchema.shape.location,
-  description: jobSchema.shape.description,
-  data: dataSchema.partial().optional(),
-  content: contentSchema.partial().optional(),
-});
+const jobSchema = jobBase.superRefine((job, ctx) =>
+  refineApplyAndSalary(job, ctx, true),
+);
+
+const partialJobSchema = z
+  .object({
+    title: jobBase.shape.title.optional(),
+    company: jobBase.shape.company.optional(),
+    location: jobBase.shape.location,
+    description: jobBase.shape.description,
+    apply: applySchema.optional(),
+    salary: salarySchema.nullish(),
+    companyUrl: companyUrlSchema.optional(),
+    data: dataSchema.partial().optional(),
+    content: contentSchema.partial().optional(),
+  })
+  .superRefine((job, ctx) => refineApplyAndSalary(job, ctx, false));
 
 // Lista de ids para GET /jobs?ids=... (T-006): UUIDs reales, tope 100 y
 // la lista vacía es VÁLIDA (?ids= → página vacía, nunca error).
@@ -80,6 +184,8 @@ export type JobInput = z.infer<typeof jobSchema>;
 export type JobUpdateInput = z.infer<typeof partialJobSchema>;
 export type JobDataInput = z.infer<typeof dataSchema>;
 export type JobContentInput = z.infer<typeof contentSchema>;
+export type JobApplyInput = z.infer<typeof applySchema>;
+export type JobSalaryInput = z.infer<typeof salarySchema>;
 
 export function validateJob(job: unknown) {
   return jobSchema.safeParse(job);

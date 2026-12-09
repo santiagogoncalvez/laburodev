@@ -58,11 +58,15 @@ export default function Profile() {
           <div className={styles.infoGrid}>
             <div className={styles.infoItem}>
               <span className={styles.infoLabel}>Nombre completo</span>
-              <span className={styles.infoValue}>{user?.name ?? '—'}</span>
+              <span className={styles.infoValue}>
+                {user?.name ?? 'Sin nombre'}
+              </span>
             </div>
             <div className={styles.infoItem}>
               <span className={styles.infoLabel}>Email</span>
-              <span className={styles.infoValue}>{user?.email ?? '—'}</span>
+              <span className={styles.infoValue}>
+                {user?.email ?? 'Sin email'}
+              </span>
             </div>
           </div>
         </div>

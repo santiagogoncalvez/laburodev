@@ -23,7 +23,7 @@ function AISummary({ jobId }: AISummaryProps) {
             type="button"
             onClick={generateSummary}
             disabled={loading}
-            className={styles.retry}
+            className={`btn btn-sm ${styles.retry}`}
           >
             {loading ? 'Reintentando...' : 'Reintentar'}
           </button>
@@ -55,7 +55,7 @@ function AISummary({ jobId }: AISummaryProps) {
         type="button"
         onClick={generateSummary}
         disabled={loading}
-        className={styles.generate}
+        className="btn btn-ghost"
       >
         {loading ? (
           <>
