@@ -310,11 +310,34 @@ input::placeholder {
 	color: var(--text-2);
 }
 
-/* Error de campo: anillo rojo sobre el input (aria-invalid lo setea el form). */
+/* El header es sticky: al enfocar un campo con error, el scroll del
+   navegador lo dejaría debajo. El margen deja el campo a la vista. */
+input,
+textarea,
+select,
+button.filter-select-btn,
+.filter-select,
+.entry-field,
+.item-input,
+fieldset {
+	scroll-margin-top: 5.5rem;
+}
+
+/* Error de campo: anillo rojo + fondo rojizo translúcido + placeholder en
+   rojo (aria-invalid lo setea el form). El foco visible sigue pintando el
+   anillo naranja por encima (patrón sanity.io): al salir del foco se ve
+   el rojo de nuevo. */
 input[aria-invalid="true"],
-textarea[aria-invalid="true"] {
+textarea[aria-invalid="true"],
+button[aria-invalid="true"] {
 	outline: 2px solid var(--danger);
 	outline-offset: 0;
+	background-color: color-mix(in srgb, var(--danger) 14%, var(--bg-soft));
+}
+
+input[aria-invalid="true"]::placeholder,
+textarea[aria-invalid="true"]::placeholder {
+	color: color-mix(in srgb, var(--danger) 65%, var(--text-2));
 }
 
 select {
@@ -364,18 +387,21 @@ select {
 	outline-offset: 2px;
 }
 
-/* Mismo patrón de cierre que el menú de usuario: backdrop transparente. */
+/* Mismo patrón de cierre que el menú de usuario: backdrop transparente.
+   z 8/9: el chrome de los paneles queda al NIVEL del form y POR DEBAJO
+   del header sticky (z 10). El menú de usuario vive dentro del <header>
+   (stacking context propio) y no entra acá. */
 .filter-select-backdrop {
 	position: fixed;
 	inset: 0;
-	z-index: 40;
+	z-index: 8;
 }
 
 .filter-select-panel {
 	position: absolute;
 	top: calc(100% + 0.35rem);
 	left: 0;
-	z-index: 50;
+	z-index: 9;
 	display: flex;
 	flex-direction: column;
 	min-width: 100%;
@@ -437,6 +463,15 @@ select {
 	color: var(--accent);
 }
 
+/* Preselección unificada por FONDO en todos los paneles: hover, flechas
+   (data-active en buscadores) y opción elegida comparten el mismo
+   estilo. El foco real (modo botón) se resuelve junto al anillo global,
+   al final del archivo. */
+.filter-select-panel button[data-active="true"],
+.filter-select-panel button[aria-selected="true"] {
+	background-color: var(--bg-soft);
+}
+
 /* T-007: variante de ancho completo para formularios. */
 .filter-select--block {
 	display: block;
@@ -458,9 +493,9 @@ select {
 }
 
 /* Solo con el panel abierto: sobre el backdrop para que clickear el campo
-   (o la ✕) no cierre el panel, patrón combobox. */
+   (o la ✕) no cierre el panel, patrón combobox. Por debajo del header. */
 .filter-select-input[aria-expanded="true"] {
-	z-index: 45;
+	z-index: 9;
 }
 
 .filter-select-clear {
@@ -486,7 +521,7 @@ select {
 /* La ✕ también por encima del backdrop, solo con el panel abierto. */
 .filter-select:has(.filter-select-input[aria-expanded="true"])
 	.filter-select-clear {
-	z-index: 45;
+	z-index: 9;
 }
 
 .filter-select-empty {
@@ -509,6 +544,10 @@ select {
 .entry-field input {
 	flex: 1 1 0;
 	min-width: 0;
+	/* Alto fijo igual al botón "+": la fila queda cuadrada (44px). */
+	height: 2.75rem;
+	padding-top: 0;
+	padding-bottom: 0;
 	/* Mismo redondeado que el resto de entradas simples (pill). */
 	border-radius: var(--r-full);
 }
@@ -518,7 +557,9 @@ select {
 	align-items: center;
 	justify-content: center;
 	flex-shrink: 0;
+	/* Cuadrado exacto: mismo ancho y alto que el input de la fila. */
 	width: 2.75rem;
+	height: 2.75rem;
 	background-color: var(--bg-soft);
 	border: none;
 	border-radius: var(--r-full);
@@ -997,4 +1038,12 @@ input:focus-visible,
 select:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
+}
+
+/* Opciones de los paneles: el foco real (modo botón) se ve por FONDO,
+   igual que el hover, sin anillo. Especificidad (0,2,1) > anillo global
+   (0,1,1); el anillo naranja queda en el trigger del campo. */
+.filter-select-panel button:focus-visible {
+	background-color: var(--bg-soft);
+	outline: none;
 }

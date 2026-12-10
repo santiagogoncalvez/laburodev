@@ -6,6 +6,8 @@ interface ItemInputProps {
   values: string[];
   onChange: (values: string[]) => void;
   placeholder?: string;
+  /** Error de validación: anillo rojo en el input (aria-invalid). */
+  invalid?: boolean;
 }
 
 /**
@@ -13,13 +15,14 @@ interface ItemInputProps {
  * el campo queda FIJO arriba (input + botón "+") y las filas crecen
  * hacia abajo. Enter o "+" agregan el ítem (trim, sin dedupe — a
  * diferencia de los chips), ✕ borra la fila y Backspace con el input
- * vacío borra la última. Al perder foco el borrador se limpia.
+ * vacío borra la última. El borrador queda al perder el foco.
  */
 export function ItemInput({
   id,
   values,
   onChange,
   placeholder,
+  invalid = false,
 }: ItemInputProps) {
   const [query, setQuery] = useState('');
 
@@ -56,18 +59,17 @@ export function ItemInput({
           id={id}
           type="text"
           autoComplete="off"
+          aria-invalid={invalid || undefined}
           placeholder={placeholder}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          onBlur={() => setQuery('')}
           onKeyDown={handleKeyDown}
         />
         <button
           type="button"
           className="entry-add"
           aria-label="Agregar ítem"
-          // Sin esto, el blur (que limpia el query) deshabilita el botón
-          // antes de que el click llegue.
+          // Sin esto, el click en + sacaría el foco del input.
           onMouseDown={(event) => event.preventDefault()}
           onClick={addItem}
           disabled={query.trim() === ''}

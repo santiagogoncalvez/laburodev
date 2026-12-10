@@ -120,16 +120,22 @@ const dataSchema = z.object({
   technology: z
     .array(z.string().min(1, "Las tecnologías no pueden estar vacías"))
     .min(1, "Debe haber al menos una tecnología"),
-  mode: z.string().optional(),
-  level: z.enum(LEVELS, { error: "El nivel no es válido" }).optional(),
+  mode: z.string().min(1, "La modalidad es obligatoria"),
+  level: z.enum(LEVELS, { error: "El nivel no es válido" }),
+  // El form siempre manda la preselección; la clave sigue siendo opcional
+  // para PATCH. Cuando viene, el formato se valida (y "" permite vaciarlo).
   employmentType: employmentTypeSchema.optional(),
 });
 
 const contentSchema = z.object({
-  description: z.string().optional(),
-  responsibilities: z.array(z.string()).optional(),
-  requirements: z.array(z.string()).optional(),
-  about: z.string().optional(),
+  description: z.string().min(1, "La descripción es obligatoria"),
+  responsibilities: z
+    .array(z.string().min(1, "Las responsabilidades no pueden estar vacías"))
+    .min(1, "Debe haber al menos una responsabilidad"),
+  requirements: z
+    .array(z.string().min(1, "Los requisitos no pueden estar vacíos"))
+    .min(1, "Debe haber al menos un requisito"),
+  about: z.string().min(1, "La sección acerca de la empresa es obligatoria"),
 });
 
 const jobBase = z.object({
@@ -144,7 +150,7 @@ const jobBase = z.object({
       error: "La empresa es obligatoria",
     })
     .min(1, "La empresa es obligatoria"),
-  location: z.string().optional(),
+  location: z.string().min(1, "La ubicación es obligatoria"),
   description: z.string().optional(),
   // Opcional en la forma: si falta o viene vacío, el superRefine de abajo
   // responde con el mensaje amigable (no el default de Zod).
@@ -152,7 +158,7 @@ const jobBase = z.object({
   salary: salarySchema.nullish(),
   companyUrl: companyUrlSchema.optional(),
   data: dataSchema,
-  content: contentSchema.optional(),
+  content: contentSchema,
 });
 
 const jobSchema = jobBase.superRefine((job, ctx) =>
@@ -163,7 +169,7 @@ const partialJobSchema = z
   .object({
     title: jobBase.shape.title.optional(),
     company: jobBase.shape.company.optional(),
-    location: jobBase.shape.location,
+    location: jobBase.shape.location.optional(),
     description: jobBase.shape.description,
     apply: applySchema.optional(),
     salary: salarySchema.nullish(),

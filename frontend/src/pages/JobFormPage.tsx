@@ -48,7 +48,32 @@ const APPLY_CHANNELS = [
 type ApplyChannel = (typeof APPLY_CHANNELS)[number]['value'];
 
 // Campos que validan en el cliente antes de enviar.
-type FieldErrorKey = 'technology' | 'apply' | 'salaryFrom' | 'salaryTo';
+type FieldErrorKey =
+  | 'title'
+  | 'company'
+  | 'location'
+  | 'description'
+  | 'responsibilities'
+  | 'requirements'
+  | 'about'
+  | 'technology'
+  | 'apply'
+  | 'salaryFrom'
+  | 'salaryTo';
+
+// Orden del form: el primer error se enfoca siguiendo este orden.
+const FIELD_ORDER: [FieldErrorKey, string][] = [
+  ['title', 'job-title'],
+  ['company', 'job-company'],
+  ['location', 'job-location'],
+  ['description', 'job-description'],
+  ['responsibilities', 'job-responsibilities'],
+  ['requirements', 'job-requirements'],
+  ['about', 'job-about'],
+  ['technology', 'job-technology'],
+  ['salaryFrom', 'job-salary-from'],
+  ['salaryTo', 'job-salary-to'],
+];
 
 const INITIAL_STATE: JobFormState = {
   title: '',
@@ -62,7 +87,8 @@ const INITIAL_STATE: JobFormState = {
   technology: [],
   level: 'junior',
   modality: 'remoto',
-  employmentType: '',
+  // Preselección como el resto (nivel/modalidad): la más común.
+  employmentType: 'full-time',
   salaryCurrency: 'USD',
   salaryFrom: '',
   salaryTo: '',
@@ -96,8 +122,7 @@ export default function JobFormPage() {
 
   // Opciones del form (T-007): países + tecnologías sugeridas. Una sola
   // petición para ambas, idéntica en create y edit; fallo silencioso →
-  // los campos quedan sin opciones y el form sigue funcionando porque
-  // location es opcional.
+  // los campos quedan sin opciones y el form valida la ubicación vacía.
   const [countries, setCountries] = useState<string[]>([]);
   const [techSuggestions, setTechSuggestions] = useState<string[]>([]);
 
@@ -169,7 +194,7 @@ export default function JobFormPage() {
           technology: job.data.technology,
           level: job.data.level,
           modality: job.data.modality,
-          employmentType: job.data.employmentType ?? '',
+          employmentType: job.data.employmentType || 'full-time',
           salaryCurrency: job.salary?.currency ?? 'USD',
           salaryFrom: job.salary ? String(job.salary.from) : '',
           salaryTo: job.salary?.to != null ? String(job.salary.to) : '',
@@ -214,9 +239,31 @@ export default function JobFormPage() {
 
     // Validación por campo: cada error marca SU sección en rojo además
     // del mensaje (patrón de los forms del proyecto resu: aria-invalid +
-    // mensaje con role="alert" debajo del campo).
+    // mensaje con role="alert" debajo del campo). Todo en español: el
+    // form es noValidate, no se usan las burbujas nativas del browser.
     const errors: Partial<Record<FieldErrorKey, string>> = {};
 
+    if (form.title.trim().length < 3) {
+      errors.title = 'El título debe tener al menos 3 caracteres';
+    }
+    if (!form.company.trim()) {
+      errors.company = 'Completá el nombre de la empresa';
+    }
+    if (!form.location) {
+      errors.location = 'Seleccioná la ubicación';
+    }
+    if (!form.description.trim()) {
+      errors.description = 'Completá la descripción del puesto';
+    }
+    if (form.responsibilities.length === 0) {
+      errors.responsibilities = 'Agregá al menos una responsabilidad';
+    }
+    if (form.requirements.length === 0) {
+      errors.requirements = 'Agregá al menos un requisito';
+    }
+    if (!form.about.trim()) {
+      errors.about = 'Completá la sección acerca de la empresa';
+    }
     if (form.technology.length === 0) {
       errors.technology = 'Agregá al menos una tecnología';
     }
@@ -248,17 +295,17 @@ export default function JobFormPage() {
 
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
-      // Foco al primer campo con error (el browser lo scrollea a la vista).
-      const firstId = errors.technology
-        ? 'job-technology'
-        : errors.apply
+      // Foco al primer campo con error siguiendo el orden del form (el
+      // scroll-margin-top del CSS deja el campo debajo del header).
+      const first = FIELD_ORDER.find(([key]) => errors[key]);
+      const firstId =
+        first?.[1] ??
+        (errors.apply
           ? form.applyChannel
             ? `job-apply-${form.applyChannel}`
             : 'job-apply-channel-url'
-          : errors.salaryFrom
-            ? 'job-salary-from'
-            : 'job-salary-to';
-      document.getElementById(firstId)?.focus();
+          : undefined);
+      document.getElementById(firstId ?? '')?.focus();
       return;
     }
 
@@ -332,7 +379,7 @@ export default function JobFormPage() {
             : 'Completá los datos de la oferta laboral'}
         </p>
 
-        <form onSubmit={handleSubmit} className={styles.form}>
+        <form onSubmit={handleSubmit} className={styles.form} noValidate>
           <div className={styles.formGroup}>
             <label htmlFor="job-title" className={styles.label}>
               Título
@@ -341,14 +388,23 @@ export default function JobFormPage() {
               id="job-title"
               name="title"
               type="text"
+              autoComplete="organization-title"
               className={styles.input}
               placeholder="Desarrollador Full Stack"
-              minLength={3}
               maxLength={100}
               required
+              aria-invalid={fieldErrors.title ? true : undefined}
+              aria-describedby={
+                fieldErrors.title ? 'job-title-error' : undefined
+              }
               value={form.title}
               onChange={handleChange}
             />
+            {fieldErrors.title && (
+              <p id="job-title-error" className={styles.error} role="alert">
+                {fieldErrors.title}
+              </p>
+            )}
           </div>
 
           <div className={styles.formGroup}>
@@ -359,12 +415,22 @@ export default function JobFormPage() {
               id="job-company"
               name="company"
               type="text"
+              autoComplete="organization"
               className={styles.input}
               placeholder="ACME Corp"
               required
+              aria-invalid={fieldErrors.company ? true : undefined}
+              aria-describedby={
+                fieldErrors.company ? 'job-company-error' : undefined
+              }
               value={form.company}
               onChange={handleChange}
             />
+            {fieldErrors.company && (
+              <p id="job-company-error" className={styles.error} role="alert">
+                {fieldErrors.company}
+              </p>
+            )}
           </div>
 
           <div className={styles.formGroup}>
@@ -390,6 +456,7 @@ export default function JobFormPage() {
               id="job-location"
               searchable
               block
+              invalid={Boolean(fieldErrors.location)}
               value={form.location}
               options={countries.map((country) => ({
                 value: country,
@@ -400,6 +467,11 @@ export default function JobFormPage() {
                 setForm((prev) => ({ ...prev, location }))
               }
             />
+            {fieldErrors.location && (
+              <p id="job-location-error" className={styles.error} role="alert">
+                {fieldErrors.location}
+              </p>
+            )}
           </div>
 
           <div className={styles.formGroup}>
@@ -412,9 +484,22 @@ export default function JobFormPage() {
               className={`${styles.input} ${styles.textarea}`}
               placeholder="Buscamos…"
               rows={4}
+              aria-invalid={fieldErrors.description ? true : undefined}
+              aria-describedby={
+                fieldErrors.description ? 'job-description-error' : undefined
+              }
               value={form.description}
               onChange={handleChange}
             />
+            {fieldErrors.description && (
+              <p
+                id="job-description-error"
+                className={styles.error}
+                role="alert"
+              >
+                {fieldErrors.description}
+              </p>
+            )}
           </div>
 
           <div className={styles.formGroup}>
@@ -425,10 +510,20 @@ export default function JobFormPage() {
               id="job-responsibilities"
               values={form.responsibilities}
               placeholder="Escribí un ítem y presioná Enter"
+              invalid={Boolean(fieldErrors.responsibilities)}
               onChange={(responsibilities) =>
                 setForm((prev) => ({ ...prev, responsibilities }))
               }
             />
+            {fieldErrors.responsibilities && (
+              <p
+                id="job-responsibilities-error"
+                className={styles.error}
+                role="alert"
+              >
+                {fieldErrors.responsibilities}
+              </p>
+            )}
           </div>
 
           <div className={styles.formGroup}>
@@ -439,10 +534,20 @@ export default function JobFormPage() {
               id="job-requirements"
               values={form.requirements}
               placeholder="Escribí un ítem y presioná Enter"
+              invalid={Boolean(fieldErrors.requirements)}
               onChange={(requirements) =>
                 setForm((prev) => ({ ...prev, requirements }))
               }
             />
+            {fieldErrors.requirements && (
+              <p
+                id="job-requirements-error"
+                className={styles.error}
+                role="alert"
+              >
+                {fieldErrors.requirements}
+              </p>
+            )}
           </div>
 
           <div className={styles.formGroup}>
@@ -455,9 +560,18 @@ export default function JobFormPage() {
               className={`${styles.input} ${styles.textarea}`}
               placeholder="Somos una empresa…"
               rows={4}
+              aria-invalid={fieldErrors.about ? true : undefined}
+              aria-describedby={
+                fieldErrors.about ? 'job-about-error' : undefined
+              }
               value={form.about}
               onChange={handleChange}
             />
+            {fieldErrors.about && (
+              <p id="job-about-error" className={styles.error} role="alert">
+                {fieldErrors.about}
+              </p>
+            )}
           </div>
 
           <div className={styles.formGroup}>
