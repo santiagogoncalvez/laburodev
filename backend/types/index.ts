@@ -61,8 +61,29 @@ export interface GetAllParams {
   userId?: string;
   /** Lista blanca de ids (T-006, GET /jobs?ids=...). */
   ids?: string[];
-  /** Orden opcional: "recent" = más recientes primero (Home, ?sort=recent). */
-  sort?: "recent";
+    /** Tipo de contrato: GET /jobs?employmentType=full-time. */
+  employmentType?: string;
+  /** Ventana de publicaciA3n del filtro de fecha: GET /jobs?postedWithin=24h. */
+  postedWithin?: PostedWithin;
+  /** Filtro de salario: moneda y monto mAnimo (salary_from >= min). */
+  salaryCurrency?: string;
+  salaryMin?: number;
+}
+
+/** Ventanas vA?lidas del filtro de fecha de publicaciA3n. */
+const POSTED_WITHIN_VALUES: readonly string[] = [
+  "24h",
+  "3d",
+  "7d",
+  "14d",
+  "30d",
+];
+
+export type PostedWithin = "24h" | "3d" | "7d" | "14d" | "30d";
+
+/** Valida postedWithin en el borde (controller: 400 si el valor no estA? en la lista). */
+export function isPostedWithin(value: string): value is PostedWithin {
+  return POSTED_WITHIN_VALUES.includes(value);
 }
 
 /** Valores distintos que alimentan los selects de filtros (GET /jobs/options). */

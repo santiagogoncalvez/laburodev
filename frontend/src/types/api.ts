@@ -85,6 +85,13 @@ export interface JobsQueryParams {
   level?: string;
   technology?: string;
   modality?: string;
+  /** Tipo de contrato (full-time, part-time, ...). */
+  employmentType?: string;
+  /** Ventana de publicación del filtro de fecha (24h | 3d | 7d | 14d | 30d). */
+  postedWithin?: '24h' | '3d' | '7d' | '14d' | '30d';
+  /** Filtro de salario: moneda y monto mínimo del tramo elegido. */
+  salaryCurrency?: string;
+  salaryMin?: number;
   /** T-006: solo los empleos del dueño (el backend exige sesión). */
   mine?: boolean;
   /** T-006: lista blanca de ids (favoritos; viaja como csv en la URL). */

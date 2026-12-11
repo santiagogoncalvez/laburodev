@@ -7,7 +7,10 @@ import {
   useState,
 } from 'react';
 import { API_URL } from '@/config';
+import { EMPLOYMENT_OPTIONS } from '@/constants/employment';
 import { JOB_LEVELS } from '@/constants/levels';
+import { MODALITY_OPTIONS } from '@/constants/modality';
+import { SALARY_FILTER_OPTIONS } from '@/constants/salary';
 import { formatTechnology } from '@/constants/technologies';
 import { FilterSelect } from './FilterSelect';
 
@@ -22,6 +25,10 @@ export interface JobFilters {
   technology: string;
   location: string;
   experienceLevel: string;
+  modality: string;
+  employmentType: string;
+  postedWithin: string;
+  salary: string;
 }
 
 interface UseSearchFormParams {
@@ -82,6 +89,15 @@ interface SearchFormSectionProps {
 const DEFAULT_TITLE = 'Encuentra tu próximo trabajo';
 const DEFAULT_SUBTITLE =
   'Explora miles de oportunidades en el sector tecnológico.';
+
+/** Ventanas del filtro de fecha de publicación (primero en la barra). */
+const POSTED_WITHIN_OPTIONS = [
+  { value: '24h', label: 'Últimas 24 horas' },
+  { value: '3d', label: 'Últimos 3 días' },
+  { value: '7d', label: 'Últimos 7 días' },
+  { value: '14d', label: 'Últimos 14 días' },
+  { value: '30d', label: 'Últimos 30 días' },
+];
 
 export function SearchFormSection({
   initialFilters,
@@ -148,7 +164,11 @@ export function SearchFormSection({
     (initialText ?? '') !== '' ||
     initialFilters.technology !== '' ||
     initialFilters.location !== '' ||
-    initialFilters.experienceLevel !== '';
+    initialFilters.experienceLevel !== '' ||
+    initialFilters.modality !== '' ||
+    initialFilters.employmentType !== '' ||
+    initialFilters.postedWithin !== '' ||
+    initialFilters.salary !== '';
 
   return (
     <section className="jobs-search">
@@ -186,15 +206,17 @@ export function SearchFormSection({
         </div>
 
         <div className="search-filters">
+          {/* Orden de la barra = orden de la metadata de las tarjetas:
+              fecha primero (lo más importante), después ubicación ·
+              modalidad · nivel · contrato y tecnología al final (en la
+              tarjeta viene como badges, debajo de la metadata). */}
           <FilterSelect
-            value={initialFilters.technology}
-            placeholder="Tecnología"
-            options={filterOptions.technologies.map((technology) => ({
-              value: technology,
-              label: formatTechnology(technology),
-            }))}
-            onChange={(technology) =>
-              onSearch({ ...initialFilters, technology })
+            value={initialFilters.postedWithin}
+            placeholder="Fecha de publicación"
+            options={POSTED_WITHIN_OPTIONS}
+            activeIndicator
+            onChange={(postedWithin) =>
+              onSearch({ ...initialFilters, postedWithin })
             }
           />
 
@@ -205,7 +227,16 @@ export function SearchFormSection({
               value: location,
               label: location,
             }))}
+            activeIndicator
             onChange={(location) => onSearch({ ...initialFilters, location })}
+          />
+
+          <FilterSelect
+            value={initialFilters.modality}
+            placeholder="Modalidad"
+            options={MODALITY_OPTIONS}
+            activeIndicator
+            onChange={(modality) => onSearch({ ...initialFilters, modality })}
           />
 
           <FilterSelect
@@ -215,8 +246,40 @@ export function SearchFormSection({
               value,
               label,
             }))}
+            activeIndicator
             onChange={(experienceLevel) =>
               onSearch({ ...initialFilters, experienceLevel })
+            }
+          />
+
+          <FilterSelect
+            value={initialFilters.employmentType}
+            placeholder="Tipo de contrato"
+            options={EMPLOYMENT_OPTIONS}
+            activeIndicator
+            onChange={(employmentType) =>
+              onSearch({ ...initialFilters, employmentType })
+            }
+          />
+
+          <FilterSelect
+            value={initialFilters.salary}
+            placeholder="Salario"
+            options={SALARY_FILTER_OPTIONS}
+            activeIndicator
+            onChange={(salary) => onSearch({ ...initialFilters, salary })}
+          />
+
+          <FilterSelect
+            value={initialFilters.technology}
+            placeholder="Tecnología"
+            options={filterOptions.technologies.map((technology) => ({
+              value: technology,
+              label: formatTechnology(technology),
+            }))}
+            activeIndicator
+            onChange={(technology) =>
+              onSearch({ ...initialFilters, technology })
             }
           />
 

@@ -5,10 +5,15 @@ export function JobCardSkeleton() {
     <div className="job-listing-card" aria-hidden="true">
       <div style={{ flex: 1 }}>
         <Skeleton style={{ width: '55%', height: '1.4rem' }} />
+        {/* Misma fila que JobMeta: empresa · ubicación · modalidad · nivel ·
+            contrato · sueldo */}
         <div className="meta-row">
           <Skeleton style={{ width: '7rem', height: '0.875rem' }} />
           <Skeleton style={{ width: '5rem', height: '0.875rem' }} />
-          <Skeleton style={{ width: '4rem', height: '0.875rem' }} />
+          <Skeleton style={{ width: '4.5rem', height: '0.875rem' }} />
+          <Skeleton style={{ width: '5rem', height: '0.875rem' }} />
+          <Skeleton style={{ width: '6rem', height: '0.875rem' }} />
+          <Skeleton style={{ width: '5.5rem', height: '0.875rem' }} />
         </div>
         <Skeleton
           style={{
@@ -47,6 +52,13 @@ export function JobCardSkeleton() {
             }}
           />
         </div>
+        <Skeleton
+          style={{
+            width: '4.5rem',
+            height: '0.75rem',
+            marginTop: 'var(--space-2)',
+          }}
+        />
       </div>
       <Skeleton
         style={{

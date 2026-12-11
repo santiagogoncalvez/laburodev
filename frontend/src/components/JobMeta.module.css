@@ -1,0 +1,31 @@
+/* Empresa como link a su sitio (si hay companyUrl): mismo color que el resto
+   de la fila; solo cambia en hover. Detalle y tarjeta quedan idénticos. */
+.companyLink {
+	color: inherit;
+	text-decoration: none;
+}
+
+.companyLink:hover {
+	color: var(--text);
+}
+
+/* Logo de la empresa dentro de la fila: favicon del sitio o iniciales.
+   Tamaño fijo para que nunca mueva el resto de la metadata. */
+.companyLogo {
+	width: 1.125rem;
+	height: 1.125rem;
+	flex-shrink: 0;
+	border-radius: var(--r-full);
+	object-fit: cover;
+	background-color: var(--bg-soft);
+}
+
+.companyInitials {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--text-2);
+}

@@ -3,7 +3,7 @@ import { DEFAULTS } from "@/config.js";
 import { getSessionIdentity } from "@/middlewares/session.js";
 import { idsArraySchema } from "@/schemas/jobs.js";
 import { JobService, type ServiceError } from "@/services/jobsService.js";
-import type { UserRole } from "@/types/index.js";
+import { isPostedWithin, type UserRole } from "@/types/index.js";
 
 // Query params de Express llegan como string | string[] | ParsedQs: en el
 // borde solo aceptamos string real. Se verifica con typeof (narrowing), no
@@ -86,11 +86,33 @@ export class JobController {
       technology,
       modality,
       location,
+      employmentType,
+      postedWithin,
+      salaryCurrency,
+      salaryMin,
     } = req.query;
 
-    // Home "Últimos empleos": solo el valor exacto "recent" activa el orden;
-    // cualquier otro valor se ignora (mismo criterio que ?mine=true).
-    const sortRaw = single(req.query.sort);
+    // Ventana cerrada (enum): un valor raro es 400, no "sin filtro" (si no
+    // el usuario pide filtro y ve todo sin aviso).
+    const postedWithinRaw = single(postedWithin);
+    if (postedWithinRaw !== undefined && !isPostedWithin(postedWithinRaw)) {
+      return res
+        .status(400)
+        .json({ message: "El parametro postedWithin no es valido" });
+    }
+
+    // Monto mAnimo del filtro de salario: nAmero no negativo o 400.
+    const salaryMinRaw = single(salaryMin);
+    const salaryMinNumber =
+      salaryMinRaw === undefined ? undefined : Number(salaryMinRaw);
+    if (
+      salaryMinNumber !== undefined &&
+      (!Number.isInteger(salaryMinNumber) || salaryMinNumber < 0)
+    ) {
+      return res
+        .status(400)
+        .json({ message: "El parA?metro salaryMin no es vA?lido" });
+    }
 
     const listFilters = await resolveListFilters(req, res);
     if (!listFilters) return; // ya respondió 401/400
@@ -102,7 +124,10 @@ export class JobController {
       technology: single(technology),
       modality: single(modality),
       location: single(location),
-      sort: sortRaw === "recent" ? "recent" : undefined,
+      employmentType: single(employmentType),
+      postedWithin: postedWithinRaw,
+      salaryCurrency: single(salaryCurrency),
+      salaryMin: salaryMinNumber,
       limit: Number(limit),
       offset: Number(offset),
     });

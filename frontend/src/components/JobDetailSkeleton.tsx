@@ -26,6 +26,32 @@ export function JobDetailSkeleton() {
           }}
         />
       </div>
+      {/* Misma fila que JobMeta (empresa · ubicación · modalidad · nivel ·
+          contrato · sueldo) + badges de tecnologías del header real. */}
+      <div className="meta-row" aria-hidden="true">
+        <Skeleton style={{ width: '7rem', height: '0.875rem' }} />
+        <Skeleton style={{ width: '5rem', height: '0.875rem' }} />
+        <Skeleton style={{ width: '4.5rem', height: '0.875rem' }} />
+        <Skeleton style={{ width: '5rem', height: '0.875rem' }} />
+        <Skeleton style={{ width: '6rem', height: '0.875rem' }} />
+        <Skeleton style={{ width: '5.5rem', height: '0.875rem' }} />
+      </div>
+      <div className="badges" aria-hidden="true">
+        <Skeleton
+          style={{
+            width: '4.5rem',
+            height: '1.5rem',
+            borderRadius: 'var(--r-full)',
+          }}
+        />
+        <Skeleton
+          style={{
+            width: '3.5rem',
+            height: '1.5rem',
+            borderRadius: 'var(--r-full)',
+          }}
+        />
+      </div>
       {SECTIONS.map((i) => (
         <div key={i} style={{ width: '100%' }}>
           <Skeleton

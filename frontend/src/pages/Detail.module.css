@@ -85,18 +85,6 @@
 	margin-bottom: 0;
 }
 
-/* Favicon del sitio de la empresa (opcional): caja de respaldo con bg-soft
-   si la imagen no carga. */
-.logo {
-	width: 44px;
-	height: 44px;
-	flex-shrink: 0;
-	border-radius: var(--r-md);
-	object-fit: cover;
-	background-color: var(--bg-soft);
-	border: 1px solid var(--bg-soft);
-}
-
 /* Empresa como link a su sitio (si hay companyUrl). */
 .companyLink {
 	color: inherit;

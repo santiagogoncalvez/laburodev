@@ -1,10 +1,10 @@
-import { Building2, Heart, Home, MapPin, Signal, Wifi } from 'lucide-react';
-import { formatJobLevel } from '@/constants/levels';
-import { formatModality } from '@/constants/modality';
+import { Heart } from 'lucide-react';
 import { formatTechnology } from '@/constants/technologies';
+import { formatRelativeDate } from '@/lib/relativeDate';
 import { useFavoritesStore } from '@/store/favoritesStore';
 import type { Job } from '@/types/api';
 import styles from './JobCard.module.css';
+import { JobMeta } from './JobMeta';
 import { Link } from './Link';
 
 interface JobCardFavoriteButtonProps {
@@ -40,8 +40,6 @@ interface JobCardProps {
 }
 
 export function JobCard({ job }: JobCardProps) {
-  const modalityLabel = formatModality(job.data?.modality);
-
   return (
     <article className="job-listing-card">
       <div>
@@ -50,30 +48,7 @@ export function JobCard({ job }: JobCardProps) {
             {job.title}
           </Link>
         </h3>
-        <div className="meta-row">
-          <span className="meta-item">
-            <Building2 size={14} aria-hidden="true" />
-            {job.company}
-          </span>
-          <span className="meta-item">
-            <MapPin size={14} aria-hidden="true" />
-            {job.location}
-          </span>
-          {modalityLabel && (
-            <span className="meta-item">
-              {job.data?.modality === 'remoto' ? (
-                <Wifi size={14} aria-hidden="true" />
-              ) : (
-                <Home size={14} aria-hidden="true" />
-              )}
-              {modalityLabel}
-            </span>
-          )}
-          <span className="meta-item">
-            <Signal size={14} aria-hidden="true" />
-            {formatJobLevel(job.data.level)}
-          </span>
-        </div>
+        <JobMeta job={job} />
         <p>{job.content?.description}</p>
         <div className="badges">
           {techList(job).map((t) => (
@@ -83,8 +58,11 @@ export function JobCard({ job }: JobCardProps) {
           ))}
         </div>
         {job.createdAt && (
-          <span className={styles.createdAt}>
-            Publicado: {new Date(job.createdAt).toLocaleDateString('es-AR')}
+          <span
+            className={styles.createdAt}
+            title={new Date(job.createdAt).toLocaleString('es-AR')}
+          >
+            {formatRelativeDate(job.createdAt)}
           </span>
         )}
       </div>

@@ -28,6 +28,8 @@ interface FilterSelectProps {
   id?: string;
   /** Error de validación: anillo rojo + fondo rojizo en el trigger. */
   invalid?: boolean;
+  /** Filtros de búsqueda: borde CTA en el trigger cuando hay valor. */
+  activeIndicator?: boolean;
 }
 
 /** Botones de opción del panel (el estado vacío es un <p>, sin botones). */
@@ -58,6 +60,7 @@ export function FilterSelect({
   block = false,
   id,
   invalid = false,
+  activeIndicator = false,
 }: FilterSelectProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -276,6 +279,7 @@ export function FilterSelect({
           ref={buttonRef}
           type="button"
           className="filter-select-btn"
+          data-active={activeIndicator && value !== '' ? 'true' : undefined}
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-invalid={invalid || undefined}

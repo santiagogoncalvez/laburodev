@@ -1,36 +1,26 @@
 import DOMPurify from 'dompurify';
 import {
-  Banknote,
-  Briefcase,
-  Building2,
   ExternalLink,
   Heart,
-  Home,
   Mail,
-  MapPin,
   MessageCircle,
   MoreHorizontal,
   Pencil,
-  Signal,
   Trash2,
-  Wifi,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import snarkdown from 'snarkdown';
 import { AISummary } from '@/components/AISummary';
 import { JobDetailSkeleton } from '@/components/JobDetailSkeleton';
+import { JobMeta } from '@/components/JobMeta';
 import { Link } from '@/components/Link';
 import { API_URL } from '@/config';
-import { formatEmploymentType } from '@/constants/employment';
-import { formatJobLevel } from '@/constants/levels';
-import { formatModality } from '@/constants/modality';
-import { formatSalary } from '@/constants/salary';
 import { formatTechnology } from '@/constants/technologies';
 import { useCloseOnScroll } from '@/hooks/useCloseOnScroll';
 import { useSession } from '@/lib/auth-client';
-import { companyFavicon } from '@/lib/companyFavicon';
 import { deleteJob } from '@/lib/jobsApi';
+import { formatRelativeDate } from '@/lib/relativeDate';
 import { useFavoritesStore } from '@/store/favoritesStore';
 import { getUserRole, type Job } from '@/types/api';
 import styles from './Detail.module.css';
@@ -234,21 +224,11 @@ function getApplyLink(job: Job): ApplyLink | null {
 
 function DetailPageHeader({ job }: DetailPageHeaderProps) {
   const applyLink = getApplyLink(job);
-  const companyFaviconUrl = companyFavicon(job.companyUrl);
 
   return (
     <header className={styles.header}>
       <div className={styles.titleRow}>
         <div className={styles.titleGroup}>
-          {companyFaviconUrl && (
-            <img
-              className={styles.logo}
-              src={companyFaviconUrl}
-              alt=""
-              width={44}
-              height={44}
-            />
-          )}
           <h1 className={styles.title}>{job.title}</h1>
         </div>
         {/* Patrón de toolbars de producto (Notion, Linear, GitHub, Slack):
@@ -271,52 +251,7 @@ function DetailPageHeader({ job }: DetailPageHeaderProps) {
           <DetailOwnerActions job={job} />
         </div>
       </div>
-      <div className="meta-row">
-        {job.companyUrl ? (
-          <a
-            className={`meta-item ${styles.companyLink}`}
-            href={job.companyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Building2 size={14} aria-hidden="true" />
-            {job.company}
-          </a>
-        ) : (
-          <span className="meta-item">
-            <Building2 size={14} aria-hidden="true" />
-            {job.company}
-          </span>
-        )}
-        <span className="meta-item">
-          <MapPin size={14} aria-hidden="true" />
-          {job.location}
-        </span>
-        <span className="meta-item">
-          {job.data.modality === 'remoto' ? (
-            <Wifi size={14} aria-hidden="true" />
-          ) : (
-            <Home size={14} aria-hidden="true" />
-          )}
-          {formatModality(job.data.modality)}
-        </span>
-        <span className="meta-item">
-          <Signal size={14} aria-hidden="true" />
-          {formatJobLevel(job.data.level)}
-        </span>
-        {job.data.employmentType && (
-          <span className="meta-item">
-            <Briefcase size={14} aria-hidden="true" />
-            {formatEmploymentType(job.data.employmentType)}
-          </span>
-        )}
-        {job.salary && (
-          <span className="meta-item">
-            <Banknote size={14} aria-hidden="true" />
-            {formatSalary(job.salary)}
-          </span>
-        )}
-      </div>
+      <JobMeta job={job} />
       {job.data.technology.length > 0 && (
         <div className="badges">
           {job.data.technology.map((technology) => (
@@ -327,8 +262,11 @@ function DetailPageHeader({ job }: DetailPageHeaderProps) {
         </div>
       )}
       {job.createdAt && (
-        <span className={styles.createdAt}>
-          Publicado: {new Date(job.createdAt).toLocaleDateString('es-AR')}
+        <span
+          className={styles.createdAt}
+          title={new Date(job.createdAt).toLocaleString('es-AR')}
+        >
+          {formatRelativeDate(job.createdAt)}
         </span>
       )}
     </header>

@@ -1,5 +1,6 @@
 import { Plus, X } from 'lucide-react';
 import { type KeyboardEvent, useId, useRef, useState } from 'react';
+import { formatTechnology } from '@/constants/technologies';
 import { useCloseOnScroll } from '@/hooks/useCloseOnScroll';
 import { scrollOptionIntoView } from '@/lib/listbox';
 import { normalizeForSearch } from '@/lib/text';
@@ -197,7 +198,7 @@ export function TagInput({
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => addValue(suggestion)}
                 >
-                  {suggestion}
+                  {formatTechnology(suggestion)}
                 </button>
               ))}
             </div>
@@ -207,10 +208,10 @@ export function TagInput({
       <ul className="tag-list">
         {values.map((value) => (
           <li key={value} className="tag-chip">
-            {value}
+            {formatTechnology(value)}
             <button
               type="button"
-              aria-label={`Quitar ${value}`}
+              aria-label={`Quitar ${formatTechnology(value)}`}
               onClick={() => removeValue(value)}
             >
               <X size={12} aria-hidden="true" />

@@ -62,6 +62,10 @@ const readFromParams = (sp: URLSearchParams) => {
       technology: sp.get('technology') || '',
       location: sp.get('location') || '',
       experienceLevel: sp.get('level') || '',
+      modality: sp.get('modality') || '',
+      employmentType: sp.get('employmentType') || '',
+      postedWithin: sp.get('postedWithin') || '',
+      salary: sp.get('salary') || '',
     },
     text: sp.get('text') || '',
     page: Number.isInteger(page) && page > 0 ? page : 1,
@@ -124,6 +128,19 @@ const useFilters = (mode: SearchMode) => {
         if (filters.location) params.append('location', filters.location);
         if (filters.experienceLevel)
           params.append('level', filters.experienceLevel);
+        if (filters.modality) params.append('modality', filters.modality);
+        if (filters.employmentType)
+          params.append('employmentType', filters.employmentType);
+        if (filters.postedWithin)
+          params.append('postedWithin', filters.postedWithin);
+        // "any" = con salario; "<MONEDA>-<mínimo>" se desdobla en dos params.
+        if (filters.salary === 'any') {
+          params.append('salaryMin', '0');
+        } else if (filters.salary) {
+          const [currency, min] = filters.salary.split('-');
+          params.append('salaryCurrency', currency);
+          params.append('salaryMin', min);
+        }
 
         const offset = (currentPage - 1) * RESULTS_PER_PAGE;
         params.append('limit', String(RESULTS_PER_PAGE));
@@ -178,7 +195,11 @@ const useFilters = (mode: SearchMode) => {
     setFilters((f) =>
       f.technology === next.filters.technology &&
       f.location === next.filters.location &&
-      f.experienceLevel === next.filters.experienceLevel
+      f.experienceLevel === next.filters.experienceLevel &&
+      f.modality === next.filters.modality &&
+      f.employmentType === next.filters.employmentType &&
+      f.postedWithin === next.filters.postedWithin &&
+      f.salary === next.filters.salary
         ? f
         : next.filters,
     );
@@ -201,6 +222,11 @@ const useFilters = (mode: SearchMode) => {
     if (filters.technology) params.set('technology', filters.technology);
     if (filters.location) params.set('location', filters.location);
     if (filters.experienceLevel) params.set('level', filters.experienceLevel);
+    if (filters.modality) params.set('modality', filters.modality);
+    if (filters.employmentType)
+      params.set('employmentType', filters.employmentType);
+    if (filters.postedWithin) params.set('postedWithin', filters.postedWithin);
+    if (filters.salary) params.set('salary', filters.salary);
 
     if (page > 1) params.set('page', String(page));
 
@@ -240,7 +266,15 @@ const useFilters = (mode: SearchMode) => {
     setSearchParams(
       writeParams({
         text: '',
-        filters: { technology: '', location: '', experienceLevel: '' },
+        filters: {
+          technology: '',
+          location: '',
+          experienceLevel: '',
+          modality: '',
+          employmentType: '',
+          postedWithin: '',
+          salary: '',
+        },
         page: 1,
       }),
     );
@@ -304,7 +338,11 @@ export default function SearchPage({ mode = 'all' }: SearchPageProps) {
     textToFilter !== '' ||
     filters.technology !== '' ||
     filters.location !== '' ||
-    filters.experienceLevel !== '';
+    filters.experienceLevel !== '' ||
+    filters.modality !== '' ||
+    filters.employmentType !== '' ||
+    filters.postedWithin !== '' ||
+    filters.salary !== '';
   const showModeEmpty =
     empty !== null && !loading && !error && !hasCriteria && total === 0;
 

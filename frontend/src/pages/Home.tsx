@@ -28,7 +28,7 @@ export default function HomePage() {
 
     async function fetchLatest() {
       try {
-        const response = await fetch(`${API_URL}/jobs?limit=3&sort=recent`, {
+        const response = await fetch(`${API_URL}/jobs?limit=3`, {
           signal: controller.signal,
         });
         const body: PaginatedJobsResponse = await response.json();
@@ -69,8 +69,7 @@ export default function HomePage() {
       <section className="jobs-search">
         <h1>Encontrá el trabajo que buscás</h1>
         <p>
-          Ofertas de empleos para desarrolladores con filtros por tecnología,
-          ubicación y nivel.
+          Ofertas de empleo para desarrolladores: tecnología, ubicación y nivel.
         </p>
 
         {/* biome-ignore lint/a11y/useSemanticElements: role=search en <form> es el patron ARIA vigente; usar <search> romperia el submit del formulario */}

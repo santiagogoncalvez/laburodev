@@ -2,6 +2,7 @@ import { type ChangeEvent, type FormEvent, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { FilterSelect } from '@/components/FilterSelect';
 import { ItemInput } from '@/components/ItemInput';
+import { JobFormPageSkeleton } from '@/components/JobFormPageSkeleton';
 import { Link } from '@/components/Link';
 import { TagInput } from '@/components/TagInput';
 import { EMPLOYMENT_OPTIONS } from '@/constants/employment';
@@ -359,11 +360,7 @@ export default function JobFormPage() {
   };
 
   if (loading) {
-    return (
-      <div className={styles.container}>
-        <p className={styles.subtitle}>Cargando empleo…</p>
-      </div>
-    );
+    return <JobFormPageSkeleton />;
   }
 
   return (

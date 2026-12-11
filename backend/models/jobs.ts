@@ -11,7 +11,17 @@ import type {
   GetAllParams,
   Job,
   PaginatedJobsResponse,
+  PostedWithin,
 } from "@/types/index.js";
+
+/** Milisegundos de cada ventana del filtro de fecha (GET /jobs?postedWithin=). */
+const POSTED_WITHIN_MS: Record<PostedWithin, number> = {
+  "24h": 24 * 60 * 60 * 1000,
+  "3d": 3 * 24 * 60 * 60 * 1000,
+  "7d": 7 * 24 * 60 * 60 * 1000,
+  "14d": 14 * 24 * 60 * 60 * 1000,
+  "30d": 30 * 24 * 60 * 60 * 1000,
+};
 
 // Helpers de normalización en el límite con la DB: todo verificado, sin `as`.
 function asString(v: unknown): string {
@@ -87,9 +97,12 @@ export class JobModel {
     technology,
     modality,
     location,
+    employmentType,
+    postedWithin,
+    salaryCurrency,
+    salaryMin,
     userId,
     ids,
-    sort,
   }: GetAllParams = {}): Promise<PaginatedJobsResponse> {
     // T-006: ?ids= (lista vacía) → página vacía SIN consultar la DB:
     // nunca error y nunca "cae hacia atrás" devolviendo todos los empleos.
@@ -118,8 +131,11 @@ export class JobModel {
     }
 
     if (search) {
-      sql += " AND (title LIKE ? OR description LIKE ?)";
-      params.push(`%${search}%`, `%${search}%`);
+      // El placeholder del buscador promete empresas: company entra al LIKE
+      // (titulo o descripcion ya estaban cubiertos).
+      sql +=
+        " AND (title LIKE ? OR description LIKE ? OR company LIKE ?)";
+      params.push(`%${search}%`, `%${search}%`, `%${search}%`);
     }
 
     if (level) {
@@ -145,6 +161,31 @@ export class JobModel {
       params.push(location);
     }
 
+    if (employmentType) {
+      sql += " AND employment_type = ?";
+      params.push(employmentType);
+    }
+
+    // Salario: columnas dedicadas (currency + from). salaryMin=0 = "tiene salario".
+    if (salaryCurrency) {
+      sql += " AND salary_currency = ?";
+      params.push(salaryCurrency);
+    }
+
+    if (salaryMin !== undefined) {
+      sql += " AND salary_from >= ?";
+      params.push(salaryMin);
+    }
+
+    // Ventana de publicacion (filtro de fecha): created_at se guarda en ISO,
+    // asi que el corte tambien se calcula en ISO y comparar strings alcanza.
+    if (postedWithin) {
+      sql += " AND created_at >= ?";
+      params.push(
+        new Date(Date.now() - POSTED_WITHIN_MS[postedWithin]).toISOString(),
+      );
+    }
+
     const countSql = sql.replace("SELECT *", "SELECT COUNT(*) as count");
     // El COUNT se calcula ANTES de agregar LIMIT/OFFSET: params contiene solo
     // los filtros y hay que pasarlos TODOS (el slice(0, -2) anterior borraba
@@ -152,12 +193,10 @@ export class JobModel {
     const countResult = await db.execute({ sql: countSql, args: params });
     const total = Number(countResult.rows[0].count);
 
-    // Home "Últimos empleos" (?sort=recent): más recientes primero. El rowid
-    // desempata porque los empleos del seed comparten created_at. Va DESPUÉS
-    // del COUNT para no ensuciar el countSql (que se deriva de este sql).
-    if (sort === "recent") {
-      sql += " ORDER BY created_at DESC, rowid DESC";
-    }
+    // Orden por defecto de la API: mA?s recientes primero. El rowid desempata
+    // porque los empleos del seed comparten created_at. Va despuAcs del COUNT
+    // para no ensuciar el countSql (que se deriva de este sql).
+    sql += " ORDER BY created_at DESC, rowid DESC";
 
     sql += " LIMIT ? OFFSET ?";
     params.push(Number(limit ?? 10), Number(offset ?? 0));

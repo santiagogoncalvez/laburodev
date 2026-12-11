@@ -25,9 +25,18 @@ export function SearchPageSkeleton() {
           }}
           aria-hidden="true"
         >
+          {/* Mismos 6 filtros en orden: fecha · ubicación · modalidad ·
+              nivel · contrato · tecnología */}
           <Skeleton
             style={{
-              width: '7rem',
+              width: '8rem',
+              height: '2.25rem',
+              borderRadius: 'var(--r-full)',
+            }}
+          />
+          <Skeleton
+            style={{
+              width: '5rem',
               height: '2.25rem',
               borderRadius: 'var(--r-full)',
             }}
@@ -42,6 +51,20 @@ export function SearchPageSkeleton() {
           <Skeleton
             style={{
               width: '8rem',
+              height: '2.25rem',
+              borderRadius: 'var(--r-full)',
+            }}
+          />
+          <Skeleton
+            style={{
+              width: '8rem',
+              height: '2.25rem',
+              borderRadius: 'var(--r-full)',
+            }}
+          />
+          <Skeleton
+            style={{
+              width: '6rem',
               height: '2.25rem',
               borderRadius: 'var(--r-full)',
             }}

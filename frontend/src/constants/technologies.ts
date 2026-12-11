@@ -1,5 +1,7 @@
-// Parseo API → UI para tecnologías (mismo patrón que levels.ts): el dato
-// llega con guiones (react-native, scikit-learn) y se muestra con espacio.
+// Parseo API → UI para tecnologías: el dato llega con guiones
+// (react-native, scikit-learn) y se muestra sin ellos y capitalizado.
+import { humanizeLabel } from '@/lib/label';
+
 export function formatTechnology(technology: string): string {
-  return technology.replace(/-/g, ' ');
+  return humanizeLabel(technology);
 }
