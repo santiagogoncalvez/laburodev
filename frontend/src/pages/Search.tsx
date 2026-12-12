@@ -103,7 +103,10 @@ const useFilters = (mode: SearchMode) => {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // Reintento del fetch: cambiar el token vuelve a disparar el efecto.
+  const [retryToken, setRetryToken] = useState(0);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: retryToken es el disparador intencional del reintento (P3)
   useEffect(() => {
     // T-006 favoritos: sin sesión no hay fetch (la vista muestra el CTA) y
     // con sesión se espera sessionReady para usar los ids ya sincronizados.
@@ -185,6 +188,7 @@ const useFilters = (mode: SearchMode) => {
     hasSession,
     sessionReady,
     favoritesKey,
+    retryToken,
   ]);
 
   // Atrás/adelante del navegador: la URL manda, el estado la sigue.
@@ -254,11 +258,6 @@ const useFilters = (mode: SearchMode) => {
     });
   };
 
-  // Mismo mecanismo que la cruz del buscador: limpia el texto vía URL
-  const handleClearSearch = () => {
-    handleTextFilter('');
-  };
-
   // Botón "Restablecer": misma escritura de URL que los demás filtros, pero
   // con todo vacío — writeParams omite los vacíos, así que la query queda
   // limpia y la URL (que manda) resetea texto, selects y página a cero.
@@ -294,8 +293,9 @@ const useFilters = (mode: SearchMode) => {
     handlePageChange,
     handleSearch,
     handleTextFilter,
-    handleClearSearch,
     handleReset,
+    // Reintento del fetch tras un error de red.
+    retry: () => setRetryToken((t) => t + 1),
   };
 };
 
@@ -320,8 +320,8 @@ export default function SearchPage({ mode = 'all' }: SearchPageProps) {
     handlePageChange,
     handleSearch,
     handleTextFilter,
-    handleClearSearch,
     handleReset,
+    retry,
   } = useFilters(mode);
 
   // En `all` mandan los defaults de SearchFormSection (nada cambia en /search).
@@ -396,7 +396,18 @@ export default function SearchPage({ mode = 'all' }: SearchPageProps) {
                 <SearchResultsSkeleton count={RESULTS_PER_PAGE} />
               </>
             ) : error ? (
-              <p className="error-text">{error}</p>
+              <div className="error-state">
+                <p className="error-text" role="alert">
+                  {error}
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={retry}
+                >
+                  Reintentar
+                </button>
+              </div>
             ) : showModeEmpty && empty ? (
               <div className="empty-state">
                 <p>{empty.message}</p>
@@ -410,7 +421,9 @@ export default function SearchPage({ mode = 'all' }: SearchPageProps) {
                   {total} resultado{total === 1 ? '' : 's'} encontrado
                   {total === 1 ? '' : 's'}
                 </p>
-                <JobListings jobs={jobs} onClear={handleClearSearch} />
+                {/* Limpiar búsqueda = salir de cero: borra texto Y filtros
+                    (el vacío puede haberlo causado cualquiera de los dos). */}
+                <JobListings jobs={jobs} onClear={handleReset} />
               </>
             )}
             {totalPages > 1 && (

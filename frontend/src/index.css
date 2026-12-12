@@ -954,6 +954,33 @@ footer {
 	color: var(--danger);
 }
 
+/* Error de carga con salida: mensaje + reintento (patrón del detalle). */
+.error-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-6) var(--space-4);
+	text-align: center;
+}
+
+/* Aviso transitorio (toast): un solo mensaje, se autocierra. */
+.toast {
+	position: fixed;
+	bottom: var(--space-5);
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 30;
+	max-width: min(90vw, 28rem);
+	padding: var(--space-2) var(--space-4);
+	background-color: var(--bg-soft);
+	color: var(--text);
+	border: 1px solid var(--border, var(--bg-soft));
+	border-radius: var(--r-full);
+	font-size: var(--fs-small);
+	box-shadow: var(--card-shadow);
+}
+
 /* Carga: skeleton + spinner */
 /* Tarjeta de vista compartida (Login / Registro / Perfil): una sola
    referencia de ancho, padding y estilo — las vistas componen desde

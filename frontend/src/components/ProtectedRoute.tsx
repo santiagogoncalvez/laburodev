@@ -35,8 +35,9 @@ export function ProtectedRoute({
 
   // Hay sesión pero no el rol pedido → al perfil: ahí está el selector
   // Candidato/Reclutador (T-005) para activar el rol y poder publicar.
+  // state avisa al Perfil por qué llegó (el usuario no debe adivinarlo).
   if (requiredRole && getUserRole(data.user) !== requiredRole) {
-    return <Navigate to="/profile" replace />;
+    return <Navigate to="/profile" replace state={{ roleRequired: true }} />;
   }
 
   return children;

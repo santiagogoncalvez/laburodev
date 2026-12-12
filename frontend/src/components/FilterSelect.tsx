@@ -218,7 +218,7 @@ export function FilterSelect({
             className="filter-select-input"
             placeholder={placeholder}
             // Con panel cerrado: manda la selección; sin selección, el
-            // borrador tipeado (nunca se pierde lo escrito al salir del foco).
+            // borrador tipeado (visible mientras el foco sigue en el campo).
             value={open ? query : (selected?.label ?? (query || value))}
             onChange={(event) => {
               setQuery(event.target.value);
@@ -226,6 +226,25 @@ export function FilterSelect({
               // se ve en el input y el panel vuelve filtrado.
               setOpen(true);
               setHighlight(-1);
+            }}
+            // Salir del campo sin elegir: si el texto coincide exactamente
+            // con una opción se selecciona; si no, se descarta el borrador.
+            // Así el campo nunca muestra texto que no está elegido (evita
+            // "Seleccioná la ubicación" con el campo aparentemente completo).
+            onBlur={(event) => {
+              const next = event.relatedTarget;
+              if (next instanceof Node && rootRef.current?.contains(next)) {
+                return;
+              }
+              const draft = query.trim();
+              if (!draft) return;
+              const match = options.find(
+                (option) =>
+                  normalizeForSearch(option.label) ===
+                  normalizeForSearch(draft),
+              );
+              setQuery('');
+              if (match && match.value !== value) onChange(match.value);
             }}
             onFocus={openPanel}
             onClick={openPanel}
@@ -333,6 +352,9 @@ export function FilterSelect({
                     type="button"
                     role="option"
                     aria-selected={option.value === value}
+                    // Sin esto, el mousedown mueve el foco del input y su
+                    // blur puede limpiar el borrador antes del click.
+                    onMouseDown={(event) => event.preventDefault()}
                     onKeyDown={handleOptionKeyDown}
                     onClick={() => selectOption(option.value)}
                   >

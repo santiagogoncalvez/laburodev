@@ -22,6 +22,7 @@ import { useSession } from '@/lib/auth-client';
 import { deleteJob } from '@/lib/jobsApi';
 import { formatRelativeDate } from '@/lib/relativeDate';
 import { useFavoritesStore } from '@/store/favoritesStore';
+import { useToastStore } from '@/store/toastStore';
 import { getUserRole, type Job } from '@/types/api';
 import styles from './Detail.module.css';
 
@@ -117,6 +118,7 @@ function DetailOwnerActions({ job }: DetailPageHeaderProps) {
     setError(null);
     try {
       await deleteJob(job.id);
+      useToastStore.getState().showToast('Empleo eliminado');
       navigate('/search');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No se pudo eliminar');

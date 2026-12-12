@@ -1,5 +1,6 @@
 import { Briefcase, Check, User } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router';
 import { authClient, useSession } from '@/lib/auth-client';
 import { useFavoritesStore } from '@/store/favoritesStore';
 import { getUserRole, type UserRole } from '@/types/api';
@@ -12,7 +13,21 @@ export default function Profile() {
   const currentRole = getUserRole(user);
   const [switching, setSwitching] = useState(false);
   const [roleError, setRoleError] = useState<string | null>(null);
-  const [roleNotice, setRoleNotice] = useState<string | null>(null);
+  // Llegada desde /jobs/new u otra ruta con rol requerido: explica por qué
+  // (state solo existe en ese redirect; un refresh no lo repite).
+  const location = useLocation();
+  const [roleNotice, setRoleNotice] = useState<string | null>(() =>
+    (location.state as { roleRequired?: boolean } | null)?.roleRequired
+      ? 'Para publicar o administrar empleos necesitás el rol Reclutador. Activalo acá abajo.'
+      : null,
+  );
+  // El aviso se lee una sola vez: se limpia el state del history para que un
+  // refresh no lo repita (sin cambiar la URL ni disparar navegación).
+  useEffect(() => {
+    if (location.state) {
+      window.history.replaceState({ ...window.history.state, usr: null }, '');
+    }
+  }, [location.state]);
 
   const handleRoleChange = async (role: UserRole) => {
     // Mismo rol o cambio en curso: no hace nada.

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { deleteFavorite, postFavorite } from '@/lib/favoritesApi';
+import { useToastStore } from '@/store/toastStore';
 
 interface FavoritesState {
   // Estado
@@ -101,9 +102,13 @@ export const useFavoritesStore = create<FavoritesState>()(
         }
 
         isFav ? removeFavorite(jobId) : addFavorite(jobId);
-        // Optimista: si falla, el merge del próximo inicio de sesión corrige.
+        // Optimista: si falla, se revierte el cambio y se avisa (el estado
+        // no puede quedar mintiendo); el merge de sesión igual corrige.
         void (isFav ? deleteFavorite(jobId) : postFavorite(jobId)).catch(() => {
-          // Sin red o API caída: lo sincroniza useFavoritesSync.
+          isFav ? addFavorite(jobId) : removeFavorite(jobId);
+          useToastStore
+            .getState()
+            .showToast('No se pudo guardar el favorito. Probá de nuevo.');
         });
       },
 

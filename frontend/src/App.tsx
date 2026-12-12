@@ -6,6 +6,7 @@ import { Header } from '@/components/Header';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { RouteFallback } from '@/components/RouteFallback';
 import { ScrollToTop } from '@/components/ScrollToTop';
+import { Toast } from '@/components/Toast';
 import { useFavoritesSync } from '@/hooks/useFavoritesSync';
 
 const HomePage = lazy(() => import('@/pages/Home'));
@@ -26,6 +27,7 @@ function App() {
       <ScrollToTop />
       <Header />
       <FavoriteLoginModal />
+      <Toast />
 
       <Suspense fallback={<RouteFallback />}>
         <Routes>
