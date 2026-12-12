@@ -23,7 +23,20 @@ app.use(helmet());
 app.use(corsMiddleware());
 // Better Auth ANTES de express.json(): su handler lee el body del stream crudo
 // (si express.json() lo consume primero, Better Auth no puede procesar el body).
-app.all("/api/auth/*splat", toNodeHandler(auth));
+// Límite propio: express.json() no cubre esta ruta (lee el stream crudo).
+const AUTH_BODY_MAX = 64 * 1024;
+app.all(
+  "/api/auth/*splat",
+  (req, res, next) => {
+    const length = Number(req.headers["content-length"] ?? 0);
+    if (Number.isFinite(length) && length > AUTH_BODY_MAX) {
+      res.status(413).json({ message: "El cuerpo de la petición es demasiado grande" });
+      return;
+    }
+    next();
+  },
+  toNodeHandler(auth),
+);
 app.use(express.json());
 app.use(generalLimiter);
 

@@ -118,8 +118,14 @@ function refineApplyAndSalary(
 
 const dataSchema = z.object({
   technology: z
-    .array(z.string().min(1, "Las tecnologías no pueden estar vacías"))
-    .min(1, "Debe haber al menos una tecnología"),
+    .array(
+      z
+        .string()
+        .min(1, "Las tecnologías no pueden estar vacías")
+        .max(100, "Una tecnología no puede tener más de 100 caracteres"),
+    )
+    .min(1, "Debe haber al menos una tecnología")
+    .max(50, "Máximo 50 tecnologías"),
   mode: z.string().min(1, "La modalidad es obligatoria"),
   level: z.enum(LEVELS, { error: "El nivel no es válido" }),
   // El form siempre manda la preselección; la clave sigue siendo opcional
@@ -128,14 +134,32 @@ const dataSchema = z.object({
 });
 
 const contentSchema = z.object({
-  description: z.string().min(1, "La descripción es obligatoria"),
+  description: z
+    .string()
+    .min(1, "La descripción es obligatoria")
+    .max(8000, "La descripción no puede tener más de 8000 caracteres"),
   responsibilities: z
-    .array(z.string().min(1, "Las responsabilidades no pueden estar vacías"))
-    .min(1, "Debe haber al menos una responsabilidad"),
+    .array(
+      z
+        .string()
+        .min(1, "Las responsabilidades no pueden estar vacías")
+        .max(500, "Una responsabilidad no puede tener más de 500 caracteres"),
+    )
+    .min(1, "Debe haber al menos una responsabilidad")
+    .max(50, "Máximo 50 responsabilidades"),
   requirements: z
-    .array(z.string().min(1, "Los requisitos no pueden estar vacíos"))
-    .min(1, "Debe haber al menos un requisito"),
-  about: z.string().min(1, "La sección acerca de la empresa es obligatoria"),
+    .array(
+      z
+        .string()
+        .min(1, "Los requisitos no pueden estar vacíos")
+        .max(500, "Un requisito no puede tener más de 500 caracteres"),
+    )
+    .min(1, "Debe haber al menos un requisito")
+    .max(50, "Máximo 50 requisitos"),
+  about: z
+    .string()
+    .min(1, "La sección acerca de la empresa es obligatoria")
+    .max(5000, "Acerca de la empresa no puede tener más de 5000 caracteres"),
 });
 
 const jobBase = z.object({
@@ -149,9 +173,13 @@ const jobBase = z.object({
     .string({
       error: "La empresa es obligatoria",
     })
-    .min(1, "La empresa es obligatoria"),
-  location: z.string().min(1, "La ubicación es obligatoria"),
-  description: z.string().optional(),
+    .min(1, "La empresa es obligatoria")
+    .max(200, "La empresa no puede tener más de 200 caracteres"),
+  location: z
+    .string()
+    .min(1, "La ubicación es obligatoria")
+    .max(100, "La ubicación no puede tener más de 100 caracteres"),
+  description: z.string().max(1000, "La descripción no puede superar 1000 caracteres").optional(),
   // Opcional en la forma: si falta o viene vacío, el superRefine de abajo
   // responde con el mensaje amigable (no el default de Zod).
   apply: applySchema.optional(),
