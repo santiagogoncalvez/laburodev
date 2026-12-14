@@ -179,7 +179,10 @@ const jobBase = z.object({
     .string()
     .min(1, "La ubicación es obligatoria")
     .max(100, "La ubicación no puede tener más de 100 caracteres"),
-  description: z.string().max(1000, "La descripción no puede superar 1000 caracteres").optional(),
+  description: z
+    .string()
+    .max(1000, "La descripción no puede superar 1000 caracteres")
+    .optional(),
   // Opcional en la forma: si falta o viene vacío, el superRefine de abajo
   // responde con el mensaje amigable (no el default de Zod).
   apply: applySchema.optional(),

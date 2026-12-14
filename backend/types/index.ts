@@ -61,7 +61,7 @@ export interface GetAllParams {
   userId?: string;
   /** Lista blanca de ids (T-006, GET /jobs?ids=...). */
   ids?: string[];
-    /** Tipo de contrato: GET /jobs?employmentType=full-time. */
+  /** Tipo de contrato: GET /jobs?employmentType=full-time. */
   employmentType?: string;
   /** Ventana de publicaciA3n del filtro de fecha: GET /jobs?postedWithin=24h. */
   postedWithin?: PostedWithin;

@@ -133,8 +133,7 @@ export class JobModel {
     if (search) {
       // El placeholder del buscador promete empresas: company entra al LIKE
       // (titulo o descripcion ya estaban cubiertos).
-      sql +=
-        " AND (title LIKE ? OR description LIKE ? OR company LIKE ?)";
+      sql += " AND (title LIKE ? OR description LIKE ? OR company LIKE ?)";
       params.push(`%${search}%`, `%${search}%`, `%${search}%`);
     }
 

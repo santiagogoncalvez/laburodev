@@ -30,7 +30,9 @@ app.all(
   (req, res, next) => {
     const length = Number(req.headers["content-length"] ?? 0);
     if (Number.isFinite(length) && length > AUTH_BODY_MAX) {
-      res.status(413).json({ message: "El cuerpo de la petición es demasiado grande" });
+      res
+        .status(413)
+        .json({ message: "El cuerpo de la petición es demasiado grande" });
       return;
     }
     next();
