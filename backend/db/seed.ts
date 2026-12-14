@@ -192,8 +192,8 @@ async function seed() {
 
       await db.execute({
         sql: `
-          INSERT INTO jobs (id, title, company, location, level, modality, technology, description, responsibilities, requirements, about)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          INSERT INTO jobs (id, title, company, location, level, modality, technology, description, responsibilities, requirements, about, apply_url, apply_whatsapp, apply_email, salary_currency, salary_from, salary_to, company_url, employment_type)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `,
         args: [
           job.id,
@@ -207,6 +207,14 @@ async function seed() {
           JSON.stringify(toArray(job.content.responsibilities)),
           JSON.stringify(toArray(job.content.requirements)),
           job.content.about,
+          job.apply?.url || null,
+          job.apply?.whatsapp || null,
+          job.apply?.email || null,
+          job.salary?.currency || null,
+          job.salary?.from ?? null,
+          job.salary?.to ?? null,
+          job.companyUrl || null,
+          job.data.employmentType || null,
         ],
       });
     }

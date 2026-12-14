@@ -4,7 +4,7 @@
     "title": "Desarrollador de Software Senior",
     "company": "Tech Solutions Inc.",
     "location": "Argentina",
-    "description": "Buscamos un ingeniero de software con experiencia en desarrollo web y conocimientos en JavaScript, React y Node.js. El candidato ideal debe ser capaz de trabajar en equipo y tener buenas habilidades de comunicación.",
+    "description": "Plataforma de turnos médicos en React y Node. Equipo de 8, 100% remoto y sin burocracia.",
     "data": {
       "technology": [
         "react",
@@ -12,13 +12,25 @@
         "javascript"
       ],
       "mode": "remoto",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "Tech Solutions Inc. está buscando un Ingeniero de Software Senior altamente motivado y experimentado para unirse a nuestro equipo remoto. El candidato ideal tendrá una sólida formación en desarrollo de software, con experiencia en el diseño, desarrollo e implementación de soluciones de software escalables y de alto rendimiento. Como Ingeniero de Software Senior, usted será responsable de liderar proyectos de desarrollo, mentorizar a ingenieros junior y colaborar con equipos multifuncionales para entregar productos de software de alta calidad.",
-      "responsibilities": "- Diseñar, desarrollar y mantener aplicaciones web utilizando tecnologías modernas.\n- Colaborar con equipos de producto y diseño para definir y entregar nuevas características.\n- Escribir código limpio, eficiente y bien documentado.\n- Realizar revisiones de código y proporcionar retroalimentación constructiva a los miembros del equipo.\n- Mentorizar ingenieros junior y guiar su desarrollo profesional.\n- Participar en reuniones de planificación y retrospectivas del equipo.\n- Mantenerse actualizado con las últimas tendencias y mejores prácticas en desarrollo de software.",
-      "requirements": "- Licenciatura en Informática o campo relacionado.\n- Mínimo de 5 años de experiencia en desarrollo de software.\n- Experiencia con frameworks de JavaScript (por ejemplo, React, Angular, Vue.js).\n- Familiaridad con metodologías ágiles y herramientas de control de versiones (por ejemplo, Git).\n- Excelentes habilidades de comunicación y capacidad para trabajar en equipo.\n- Capacidad demostrada para resolver problemas complejos y pensar de manera crítica.",
-      "about": "Tech Solutions Inc. es una empresa de tecnología innovadora que se centra en la creación de soluciones de software de vanguardia para diversas industrias. Estamos comprometidos con el fomento de un entorno de trabajo colaborativo e inclusivo donde cada empleado pueda prosperar y crecer profesionalmente. Ofrecemos salarios competitivos, beneficios integrales y oportunidades de desarrollo profesional continuo."
+      "description": "Tech Solutions Inc. busca un desarrollador senior para evolucionar una plataforma de turnos médicos que ya atiende a más de 200 clínicas. Trabajarás sobre un monolito Node que estamos troceando en servicios, con React como frontend. Las decisiones técnicas las toma el equipo, no la gerencia.",
+      "responsibilities": "- Evolucionar la plataforma de turnos en React y Node.js.\n- Trocear el monolito en servicios chicos (empezamos por facturación).\n- Revisar código de todo el equipo y mentorizar a dos devs semisenior.\n- Acompañar a soporte en la detección de errores en producción.",
+      "requirements": "- 5 años o más desarrollando en JavaScript/TypeScript.\n- React y Node.js en producción, con tests.\n- Experiencia troceando monolitos o levantando servicios nuevos.\n- Git fluente: rebase, PRs y revisiones de código.\n- Comunicación directa: no trabajamos con intermediarios.",
+      "about": "Tech Solutions Inc. es una empresa argentina de software médico. Somos 25 personas, la mitad del producto son devs. Trabajo 100% remoto con dos encuentros presenciales por año."
+    },
+    "companyUrl": "https://techsolutions.com.ar",
+    "salary": {
+      "currency": "USD",
+      "from": 2800,
+      "to": null
+    },
+    "apply": {
+      "url": "https://techsolutions.com.ar/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -26,7 +38,7 @@
     "title": "Analista de Datos",
     "company": "Data Driven Co.",
     "location": "México",
-    "description": "Estamos buscando un analista de datos con experiencia en el manejo de grandes conjuntos de datos y herramientas de visualización. Se requiere conocimiento en SQL, Python y R.",
+    "description": "Tableros y cohortes para un e-commerce en CDMX. Python, SQL y mucho negocio, no solo dashboards.",
     "data": {
       "technology": [
         "python",
@@ -35,13 +47,25 @@
         "pandas"
       ],
       "mode": "cdmx",
-      "level": "junior"
+      "level": "junior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "Data Driven Co. está en busca de un Analista de Datos para unirse a nuestro equipo en Ciudad de México. Esta posición es ideal para profesionales que están comenzando su carrera en análisis de datos y desean trabajar con grandes volúmenes de información para generar insights valiosos que impulsen decisiones de negocio.",
-      "responsibilities": "- Recolectar, procesar y analizar grandes conjuntos de datos para identificar patrones y tendencias.\n- Crear visualizaciones e informes utilizando herramientas como Tableau o Power BI.\n- Colaborar con diferentes departamentos para entender sus necesidades de datos.\n- Escribir consultas SQL eficientes para extraer y transformar datos.\n- Desarrollar scripts en Python o R para automatizar análisis recurrentes.\n- Presentar hallazgos y recomendaciones a stakeholders no técnicos.",
-      "requirements": "- Título universitario en Estadística, Matemáticas, Ciencias de la Computación o campo relacionado.\n- Conocimiento sólido en SQL para consultas de bases de datos.\n- Experiencia con Python (Pandas, NumPy) o R para análisis de datos.\n- Familiaridad con herramientas de visualización de datos.\n- Capacidad analítica y atención al detalle.\n- Buenas habilidades de comunicación para explicar resultados técnicos.",
-      "about": "Data Driven Co. es una empresa líder en soluciones de análisis de datos que ayuda a organizaciones a tomar decisiones basadas en información. Ofrecemos un ambiente de aprendizaje continuo, oportunidades de crecimiento profesional y la posibilidad de trabajar con tecnologías de vanguardia en el campo del análisis de datos."
+      "description": "Data Driven Co. busca analista de datos junior para el equipo de crecimiento de un e-commerce con 400.000 pedidos mensuales. Tu trabajo: cohortes, embudos y experimentos A/B, no reportes decorativos. Vas a trabajar codo a codo con el equipo de producto.",
+      "responsibilities": "- Construir tableros de cohortes y embudos en SQL y Python.\n- Analizar experimentos A/B y presentar conclusiones accionables.\n- Mantener las métricas del equipo de crecimiento.\n- Automatizar reportes repetitivos con scripts en Python.",
+      "requirements": "- SQL sólido: joins, ventanas y CTEs.\n- Python con pandas para análisis.\n- Nociones de estadística para experimentos.\n- Curiosidad de negocio: preguntar por qué antes de graficar.",
+      "about": "Data Driven Co. es un equipo de datos de 12 personas que trabaja con e-commerce de LATAM. Oficina en CDMX con esquema híbrido de 3 días."
+    },
+    "companyUrl": "https://datadriven.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 900,
+      "to": 1400
+    },
+    "apply": {
+      "url": "https://datadriven.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -49,7 +73,7 @@
     "title": "Desarrollador de Aplicaciones Móviles",
     "company": "Mobile Apps Ltd.",
     "location": "México",
-    "description": "Buscamos un desarrollador de aplicaciones móviles con experiencia en iOS y/o Android. El candidato debe tener conocimientos en Swift, Kotlin y el desarrollo de interfaces de usuario.",
+    "description": "Apps nativas y multiplataforma para un grupo de retail. Swift, Kotlin o Flutter según el producto.",
     "data": {
       "technology": [
         "swift",
@@ -58,13 +82,25 @@
         "flutter"
       ],
       "mode": "guadalajara",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "Mobile Apps Ltd. busca un Desarrollador de Aplicaciones Móviles con experiencia en crear aplicaciones nativas y multiplataforma. Trabajarás en proyectos diversos que impactan a millones de usuarios, desarrollando soluciones móviles innovadoras y de alto rendimiento.",
-      "responsibilities": "- Desarrollar aplicaciones móviles nativas para iOS utilizando Swift o Android con Kotlin.\n- Implementar interfaces de usuario atractivas y funcionales siguiendo guías de diseño.\n- Integrar APIs RESTful y servicios backend en las aplicaciones móviles.\n- Optimizar el rendimiento de las aplicaciones para diferentes dispositivos.\n- Participar en revisiones de código y pruebas de calidad.\n- Mantenerse actualizado con las últimas tendencias en desarrollo móvil.",
-      "requirements": "- Experiencia demostrable desarrollando aplicaciones móviles (iOS o Android).\n- Dominio de Swift para iOS o Kotlin para Android.\n- Conocimientos en frameworks multiplataforma como React Native o Flutter.\n- Comprensión de principios de diseño UI/UX móvil.\n- Experiencia con control de versiones (Git).\n- Portafolio de aplicaciones publicadas en App Store o Google Play es un plus.",
-      "about": "Mobile Apps Ltd. es una empresa especializada en desarrollo de aplicaciones móviles que ha creado soluciones para clientes en diversos sectores. Valoramos la creatividad, la innovación y el trabajo en equipo. Ofrecemos un ambiente dinámico donde los desarrolladores pueden crecer profesionalmente y trabajar con las últimas tecnologías móviles."
+      "description": "Mobile Apps Ltd. busca desarrollador móvil para una cartera de apps de retail con más de 2 millones de descargas. Mantenemos apps nativas en Swift y Kotlin y una multiplataforma en Flutter; el stack lo defines vos según el producto. Énfasis en performance y en el detalle de la experiencia.",
+      "responsibilities": "- Desarrollar y mantener apps en Swift, Kotlin o Flutter.\n- Publicar versiones en App Store y Google Play.\n- Trabajar con diseño en Figma y backend en Node.\n- Medir y mejorar la tasa de crashes y los tiempos de arranque.",
+      "requirements": "- 3 años en desarrollo móvil con una de las plataformas.\n- Swift, Kotlin o Flutter (las otras se aprenden en el puesto).\n- Experiencia publicando en tiendas.\n- Manejo de Git y CI móvil básico.",
+      "about": "Mobile Apps Ltd. es un estudio de apps de retail con sede en Guadalajara. Somos 18 personas y trabajamos en esquema híbrido de 2 días en oficina."
+    },
+    "companyUrl": "https://mobileapps.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 1700,
+      "to": 2600
+    },
+    "apply": {
+      "url": "https://mobileapps.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -72,7 +108,7 @@
     "title": "Ingeniero de DevOps",
     "company": "Cloud Services SA",
     "location": "Chile",
-    "description": "Estamos buscando un ingeniero de DevOps con experiencia en la gestión de infraestructuras en la nube, automatización de procesos y herramientas de integración continua. Se requiere conocimiento en AWS, Azure o GCP.",
+    "description": "Infraestructura multi-cloud para clientes en Chile y LATAM. Terraform, Kubernetes y guardias livianas.",
     "data": {
       "technology": [
         "aws",
@@ -83,13 +119,21 @@
         "terraform"
       ],
       "mode": "remoto",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "Cloud Services SA busca un Ingeniero de DevOps para gestionar y optimizar nuestra infraestructura cloud. Serás responsable de implementar prácticas de CI/CD, automatizar despliegues y garantizar la alta disponibilidad de nuestros sistemas en producción.",
-      "responsibilities": "- Diseñar, implementar y mantener infraestructura cloud en AWS, Azure o GCP.\n- Desarrollar y mantener pipelines de CI/CD para automatizar despliegues.\n- Gestionar contenedores con Docker y orquestarlos con Kubernetes.\n- Implementar infraestructura como código usando Terraform o CloudFormation.\n- Monitorear sistemas y resolver incidencias de producción.\n- Optimizar costos y rendimiento de la infraestructura cloud.\n- Colaborar con equipos de desarrollo para mejorar procesos de entrega.",
-      "requirements": "- Experiencia práctica con al menos una plataforma cloud (AWS, Azure o GCP).\n- Conocimiento sólido de Docker y Kubernetes.\n- Experiencia con herramientas de IaC como Terraform o Ansible.\n- Familiaridad con herramientas de CI/CD (Jenkins, GitLab CI, GitHub Actions).\n- Habilidades en scripting (Bash, Python).\n- Comprensión de redes, seguridad y mejores prácticas cloud.\n- Certificaciones cloud son un plus.",
-      "about": "Cloud Services SA es una empresa líder en soluciones cloud que ayuda a organizaciones a migrar y optimizar sus infraestructuras. Trabajamos con tecnologías de vanguardia y ofrecemos un entorno de trabajo flexible y remoto, con oportunidades de certificación y desarrollo profesional continuo."
+      "description": "Cloud Services SA busca ingeniero de DevOps para una plataforma multi-cloud que corre en AWS, Azure y GCP. Infraestructura como código con Terraform, clústeres EKS y GKE, y guardias rotativas con on-call pago. Automatizamos todo lo que se pueda automatizar.",
+      "responsibilities": "- Mantener y evolucionar la infraestructura con Terraform.\n- Operar clústeres Kubernetes en AWS y GCP.\n- Automatizar desplieges con CI/CD (GitHub Actions).\n- Participar de guardias rotativas con compensación.",
+      "requirements": "- 3 años en DevOps o SRE con nube.\n- Terraform y Kubernetes en producción.\n- AWS o GCP como principal; la otra nube se aprende.\n- Scripting en Bash o Python.",
+      "about": "Cloud Services SA es una consultora cloud chilena con clientes en toda LATAM. Somos 40 personas, esquema remoto con encuentros de equipo por trimestre."
+    },
+    "companyUrl": "https://cloudservices.cl",
+    "salary": null,
+    "apply": {
+      "url": "",
+      "whatsapp": "",
+      "email": "rrhh@cloudservices.cl"
     }
   },
   {
@@ -97,7 +141,7 @@
     "title": "Diseñador UX/UI",
     "company": "Creative Minds Studio",
     "location": "España",
-    "description": "Estamos buscando un diseñador UX/UI con pasión por crear experiencias digitales excepcionales. Se requiere experiencia en Figma, diseño centrado en el usuario y colaboración con equipos de desarrollo.",
+    "description": "Diseño de producto para apps y web de clientes europeos. Figma, research y design systems.",
     "data": {
       "technology": [
         "figma",
@@ -106,13 +150,25 @@
         "prototyping"
       ],
       "mode": "barcelona",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "Creative Minds Studio busca un Diseñador UX/UI creativo y orientado al detalle para crear interfaces intuitivas y visualmente atractivas. Trabajarás en proyectos innovadores, desde la conceptualización hasta la entrega final.",
-      "responsibilities": "- Crear wireframes, prototipos y diseños de alta fidelidad utilizando Figma.\n- Realizar investigación de usuarios y pruebas de usabilidad.\n- Diseñar interfaces centradas en el usuario para aplicaciones web y móviles.\n- Colaborar estrechamente con desarrolladores para asegurar la correcta implementación.\n- Mantener y evolucionar sistemas de diseño y guías de estilo.\n- Presentar conceptos de diseño a stakeholders y clientes.",
-      "requirements": "- Portfolio sólido que demuestre experiencia en diseño UX/UI.\n- Dominio de Figma y conocimientos de otras herramientas como Sketch o Adobe XD.\n- Experiencia en metodologías de diseño centrado en el usuario.\n- Comprensión de principios de diseño visual, tipografía y teoría del color.\n- Capacidad para crear prototipos interactivos.\n- Excelentes habilidades de comunicación y presentación.",
-      "about": "Creative Minds Studio es un estudio de diseño digital en Barcelona especializado en crear experiencias excepcionales para marcas innovadoras. Fomentamos la creatividad, la colaboración y el crecimiento profesional en un ambiente inspirador."
+      "description": "Creative Minds Studio busca diseñador UX/UI para proyectos de producto para clientes de España y LATAM. Trabajarás en equipos mixtos con devs, haciendo research, prototipos en Figma y manteniendo design systems. No es solo maquetar: se participa de las decisiones de producto.",
+      "responsibilities": "- Diseñar flujos y pantallas de producto en Figma.\n- Hacer research: entrevistas, tests de usabilidad.\n- Mantener y evolucionar los design systems de los clientes.\n- Colaborar directamente con devs en la implementación.",
+      "requirements": "- 3 años diseñando producto digital.\n- Figma avanzado: componentes, auto layout, variables.\n- Portfolio con casos de research y no solo pantallas.\n- Inglés para reuniones con clientes.",
+      "about": "Creative Minds Studio es un estudio de diseño de producto en Barcelona. Somos 15 personas, trabajo en híbrido de 2 días y proyectos de mínimo 3 meses."
+    },
+    "companyUrl": "https://creativeminds.es",
+    "salary": {
+      "currency": "EUR",
+      "from": 2500,
+      "to": 3100
+    },
+    "apply": {
+      "url": "",
+      "whatsapp": "+34 612 34 56 78",
+      "email": ""
     }
   },
   {
@@ -120,7 +176,7 @@
     "title": "Administrador de Bases de Datos",
     "company": "Secure Data Corp.",
     "location": "Argentina",
-    "description": "Se busca un administrador de bases de datos con experiencia en PostgreSQL y MySQL. El candidato deberá asegurar la disponibilidad, seguridad y rendimiento de las bases de datos de producción.",
+    "description": "PostgreSQL y MySQL en producción con alta disponibilidad. Planificación de capacidad y cero ventanas de corte.",
     "data": {
       "technology": [
         "postgresql",
@@ -129,13 +185,25 @@
         "redis"
       ],
       "mode": "bsas",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "Secure Data Corp. busca un Administrador de Bases de Datos experimentado para gestionar y optimizar nuestros sistemas de bases de datos críticos. Serás responsable de garantizar la integridad, disponibilidad y seguridad de los datos de la empresa.",
-      "responsibilities": "- Administrar y mantener bases de datos PostgreSQL y MySQL en entornos de producción.\n- Implementar estrategias de backup y recuperación ante desastres.\n- Monitorear rendimiento de bases de datos y optimizar consultas.\n- Gestionar seguridad de bases de datos, usuarios y permisos.\n- Planificar y ejecutar actualizaciones y migraciones de bases de datos.\n- Resolver incidencias críticas relacionadas con bases de datos.\n- Documentar procedimientos y configuraciones.",
-      "requirements": "- Experiencia sólida en administración de PostgreSQL y MySQL.\n- Conocimiento de bases de datos NoSQL como MongoDB o Redis.\n- Experiencia con scripts de automatización (Bash, Python).\n- Comprensión de replicación, clustering y alta disponibilidad.\n- Conocimientos de seguridad de bases de datos y mejores prácticas.\n- Capacidad para trabajar bajo presión y resolver problemas críticos.",
-      "about": "Secure Data Corp. es una empresa especializada en soluciones de gestión de datos seguros para empresas de diversos sectores. Ofrecemos un ambiente profesional con oportunidades de crecimiento y certificaciones en tecnologías de bases de datos."
+      "description": "Secure Data Corp. busca administrador de bases de datos para un parque de más de 60 bases en PostgreSQL y MySQL que sostienen sistemas de pago. El foco es disponibilidad: replicación, backups probados y restauraciones ensayadas. También hay Redis y MongoDB en la mezcla.",
+      "responsibilities": "- Operar PostgreSQL y MySQL en alta disponibilidad.\n- Planificar capacidad y optimizar consultas lentas.\n- Ejecutar y ensayar backups y restauraciones.\n- Automatizar tareas repetitivas en Bash o Python.",
+      "requirements": "- 4 años administrando bases en producción.\n- PostgreSQL avanzado: réplicas, extensiones, VACUUM.\n- MySQL con InnoDB y replicación.\n- Experiencia con Redis o MongoDB.",
+      "about": "Secure Data Corp. es una empresa chilena de datos y cumplimiento. Somos 60 personas, oficina en Santiago con esquema híbrido y viernes libres al mes."
+    },
+    "companyUrl": "https://securedata.com.ar",
+    "salary": {
+      "currency": "USD",
+      "from": 1500,
+      "to": null
+    },
+    "apply": {
+      "url": "https://securedata.com.ar/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -143,7 +211,7 @@
     "title": "Especialista en Ciberseguridad",
     "company": "SafeNet Solutions",
     "location": "Colombia",
-    "description": "Buscamos un especialista en ciberseguridad con conocimientos en protección de infraestructuras, análisis de vulnerabilidades y respuesta ante incidentes. Se valorará experiencia con SIEM y certificaciones de seguridad.",
+    "description": "Defensa de infraestructura y respuesta a incidentes para clientes corporativos. SIEM y análisis de vulnerabilidades.",
     "data": {
       "technology": [
         "siem",
@@ -152,13 +220,25 @@
         "security-tools"
       ],
       "mode": "remoto",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "SafeNet Solutions busca un Especialista en Ciberseguridad para proteger nuestros sistemas y datos contra amenazas. Trabajarás en la implementación de medidas de seguridad, análisis de riesgos y respuesta a incidentes de seguridad.",
-      "responsibilities": "- Monitorear y analizar eventos de seguridad utilizando herramientas SIEM.\n- Realizar evaluaciones de vulnerabilidades y pruebas de penetración.\n- Implementar y gestionar soluciones de seguridad (firewalls, IDS/IPS).\n- Responder a incidentes de seguridad y realizar investigaciones forenses.\n- Desarrollar y mantener políticas y procedimientos de seguridad.\n- Mantenerse actualizado sobre amenazas emergentes y tendencias de seguridad.\n- Capacitar al personal en mejores prácticas de seguridad.",
-      "requirements": "- Experiencia en ciberseguridad y gestión de riesgos.\n- Conocimiento de herramientas SIEM y análisis de logs.\n- Experiencia con pruebas de penetración y evaluación de vulnerabilidades.\n- Familiaridad con frameworks de seguridad (NIST, ISO 27001).\n- Certificaciones como CEH, CISSP o CompTIA Security+ son valoradas.\n- Habilidades analíticas y capacidad para resolver problemas complejos.",
-      "about": "SafeNet Solutions es una empresa líder en servicios de ciberseguridad que ayuda a organizaciones a proteger sus activos digitales. Ofrecemos un entorno de trabajo remoto flexible, oportunidades de certificación y desarrollo profesional continuo en el campo de la seguridad informática."
+      "description": "SafeNet Solutions busca especialista en ciberseguridad para un SOC que atiende a empresas de Colombia. Monitoreo con SIEM, análisis de vulnerabilidades y respuesta a incidentes en ventana de oficina (sin guardias pesadas). Trabajarás con clientes que recién empiezan a madurar su seguridad.",
+      "responsibilities": "- Monitorear alertas y triage en SIEM.\n- Analizar vulnerabilidades y priorizar remediaciones.\n- Responder incidentes y documentar lecciones.\n- Capacitar equipos de clientes en higiene de seguridad.",
+      "requirements": "- 3 años en seguridad informática.\n- Experiencia con SIEM (Wazuh, Splunk o similar).\n- Conocimiento de vulnerabilidades OWASP y red.\n- Certificación (CEH, Security+) valorada.",
+      "about": "SafeNet Solutions es una consultora de ciberseguridad en Bogotá. Somos 25 personas, trabajo remoto con encuentros trimestrales."
+    },
+    "companyUrl": "https://safenetsolutions.com.co",
+    "salary": {
+      "currency": "USD",
+      "from": 1300,
+      "to": 2000
+    },
+    "apply": {
+      "url": "https://safenetsolutions.com.co/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -166,7 +246,7 @@
     "title": "Product Manager",
     "company": "NextGen Technologies",
     "location": "España",
-    "description": "Estamos buscando un Product Manager con experiencia en la definición y lanzamiento de productos digitales. Se requiere capacidad analítica, liderazgo y conocimiento en metodologías ágiles.",
+    "description": "Producto B2B SaaS en fintech. Definís roadmap con datos y entregás con un squad de 6.",
     "data": {
       "technology": [
         "agile",
@@ -176,13 +256,21 @@
         "product-strategy"
       ],
       "mode": "madrid",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "NextGen Technologies busca un Product Manager senior para liderar el desarrollo y lanzamiento de productos digitales innovadores. Serás responsable de definir la visión del producto, trabajar con stakeholders y guiar equipos multifuncionales.",
-      "responsibilities": "- Definir y comunicar la visión y estrategia del producto.\n- Gestionar el backlog y priorizar features basadas en valor de negocio.\n- Colaborar con equipos de desarrollo, diseño y marketing.\n- Realizar investigación de mercado y análisis competitivo.\n- Analizar métricas de producto y tomar decisiones basadas en datos.\n- Planificar y coordinar lanzamientos de producto.\n- Recopilar feedback de usuarios y stakeholders.",
-      "requirements": "- Experiencia demostrada como Product Manager de productos digitales.\n- Sólido conocimiento de metodologías ágiles (Scrum, Kanban).\n- Habilidades analíticas y experiencia con herramientas de analytics.\n- Excelentes habilidades de comunicación y liderazgo.\n- Capacidad para tomar decisiones basadas en datos.\n- Experiencia con herramientas como Jira, Confluence.\n- Título universitario en negocios, tecnología o campo relacionado.",
-      "about": "NextGen Technologies es una empresa innovadora que desarrolla productos digitales de vanguardia. Valoramos el liderazgo, la innovación y el pensamiento estratégico. Ofrecemos un ambiente dinámico con oportunidades de crecimiento y desarrollo profesional."
+      "description": "NextGen Technologies busca Product Manager senior para un SaaS B2B de pagos con clientes en España y México. Definís el roadmap con el equipo, priorizás con datos y entregás con un squad fijo de 6 personas. Sin comités eternos: se decide en el equipo.",
+      "responsibilities": "- Definir y defender el roadmap del producto.\n- Priorizar backlog con métricas y entrevistas a clientes.\n- Acompañar al squad desde discovery hasta entrega.\n- Reportar resultados a dirección con datos.",
+      "requirements": "- 5 años en producto,preferentemente B2B.\n- Experiencia con métricas de producto y experimentos.\n- Manejo de Jira y de datos para decisiones (SQL ayuda).\n- Inglés para conversar con clientes.",
+      "about": "NextGen Technologies es una fintech en Madrid con 80 personas. Híbrido de 3 días y presupuesto anual de formación."
+    },
+    "companyUrl": "https://nextgentechnologies.es",
+    "salary": null,
+    "apply": {
+      "url": "https://nextgentechnologies.es/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -190,7 +278,7 @@
     "title": "Frontend Developer",
     "company": "Bright Web Studio",
     "location": "España",
-    "description": "Buscamos un desarrollador frontend con experiencia en React, TypeScript y Tailwind CSS. Se valorará conocimiento en optimización de rendimiento y accesibilidad web.",
+    "description": "Sitios y web apps en React y Tailwind para clientes del este de España. Accesibilidad y performance en serio.",
     "data": {
       "technology": [
         "react",
@@ -199,13 +287,25 @@
         "css"
       ],
       "mode": "valencia",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "Bright Web Studio busca un Frontend Developer con experiencia en tecnologías modernas para crear interfaces web atractivas y de alto rendimiento. Trabajarás en proyectos diversos que requieren atención al detalle y excelencia técnica.",
-      "responsibilities": "- Desarrollar y mantener aplicaciones web utilizando React y TypeScript.\n- Implementar diseños responsivos con Tailwind CSS.\n- Optimizar aplicaciones para máximo rendimiento y escalabilidad.\n- Garantizar accesibilidad web siguiendo estándares WCAG.\n- Colaborar con diseñadores y desarrolladores backend.\n- Escribir código limpio, mantenible y bien documentado.\n- Participar en code reviews y mejora continua.",
-      "requirements": "- Experiencia sólida con React y TypeScript.\n- Dominio de Tailwind CSS y CSS moderno.\n- Conocimientos de optimización de rendimiento web.\n- Familiaridad con accesibilidad web (a11y).\n- Experiencia con Git y workflows de desarrollo colaborativo.\n- Comprensión de principios de diseño responsivo.\n- Conocimientos de herramientas de build (Vite, Webpack).",
-      "about": "Bright Web Studio es un estudio web en Valencia especializado en crear experiencias web excepcionales. Ofrecemos un ambiente creativo y colaborativo donde los desarrolladores pueden crecer profesionalmente y trabajar en proyectos desafiantes."
+      "description": "Bright Web Studio busca desarrollador frontend para sitios y web apps en React y TypeScript. Trabajamos con Tailwind, medimos Core Web Vitals y tomamos accesibilidad en serio (no es un checkbox). Proyectos de 2 a 6 meses con clientes directos.",
+      "responsibilities": "- Construir interfaces en React y TypeScript.\n- Maquetar con Tailwind siguiendo el design system.\n- Mejorar performance y accesibilidad (WCAG AA).\n- Escribir tests de componentes con Testing Library.",
+      "requirements": "- 3 años de frontend con React.\n- TypeScript a diario.\n- CSS moderno y conocimiento real de accesibilidad.\n- Inglés técnico para documentación.",
+      "about": "Bright Web Studio es una agencia web de Valencia. Somos 14 personas, trabajo en híbrido de 2 días y sin horas extra recurrentes."
+    },
+    "companyUrl": "https://brightweb.es",
+    "salary": {
+      "currency": "EUR",
+      "from": 2500,
+      "to": 3100
+    },
+    "apply": {
+      "url": "https://brightweb.es/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -213,7 +313,7 @@
     "title": "Backend Developer",
     "company": "APIWorks",
     "location": "Colombia",
-    "description": "Estamos buscando un desarrollador backend con experiencia en Node.js, Express y bases de datos NoSQL. Se requiere conocimiento en arquitectura de microservicios.",
+    "description": "APIs de alto tráfico en Node y Express. Microservicios chicos, MongoDB y desplieges automatizados.",
     "data": {
       "technology": [
         "node",
@@ -222,13 +322,25 @@
         "microservices"
       ],
       "mode": "bogota",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "APIWorks busca un Backend Developer con experiencia en Node.js para desarrollar APIs robustas y escalables. Trabajarás en arquitecturas de microservicios y sistemas distribuidos de alto rendimiento.",
-      "responsibilities": "- Diseñar y desarrollar APIs RESTful utilizando Node.js y Express.\n- Implementar lógica de negocio en arquitectura de microservicios.\n- Trabajar con bases de datos NoSQL, especialmente MongoDB.\n- Optimizar rendimiento de consultas y operaciones de base de datos.\n- Implementar autenticación, autorización y seguridad en APIs.\n- Escribir pruebas unitarias e integración.\n- Documentar APIs y código.",
-      "requirements": "- Experiencia sólida con Node.js y Express.\n- Conocimiento profundo de JavaScript/TypeScript.\n- Experiencia con MongoDB y bases de datos NoSQL.\n- Comprensión de arquitectura de microservicios.\n- Familiaridad con APIs RESTful y principios de diseño.\n- Experiencia con control de versiones (Git).\n- Conocimientos de contenedores (Docker) es un plus.",
-      "about": "APIWorks es una empresa especializada en desarrollo de APIs y soluciones backend escalables. Ofrecemos un ambiente profesional con oportunidades de trabajar en proyectos desafiantes utilizando tecnologías modernas."
+      "description": "APIWorks busca desarrollador backend para APIs que manejan 50 millones de requests diarios en Node.js y Express. Microservicios chicos con MongoDB, mensajes con RabbitMQ y desplieges automatizados. El código pasa por revisión siempre.",
+      "responsibilities": "- Desarrollar y mantener microservicios en Node.js.\n- Diseñar esquemas de MongoDB y endpoints REST.\n- Escribir tests y documentar en OpenAPI.\n- Participar de desplieges y monitoreo con Datadog.",
+      "requirements": "- 3 años con Node.js en producción.\n- Express y diseño de APIs REST.\n- MongoDB: modelado y agregaciones.\n- Git y entornos con Docker.",
+      "about": "APIWorks es una empresa de APIs en Bogotá. Somos 30 personas, trabajo remoto con coordinación por horario flexible."
+    },
+    "companyUrl": "https://apiworks.com.co",
+    "salary": {
+      "currency": "USD",
+      "from": 1300,
+      "to": 2000
+    },
+    "apply": {
+      "url": "https://apiworks.com.co/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -236,7 +348,7 @@
     "title": "Ingeniero de Machine Learning",
     "company": "AI Labs",
     "location": "España",
-    "description": "Buscamos un ingeniero de machine learning con experiencia en modelos de predicción y procesamiento de datos. Se valorará conocimiento en TensorFlow, PyTorch y MLOps.",
+    "description": "Modelos de predicción en producción, no notebooks eternos. TensorFlow, PyTorch y MLOps real.",
     "data": {
       "technology": [
         "python",
@@ -246,13 +358,25 @@
         "mlops"
       ],
       "mode": "remoto",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "AI Labs busca un Ingeniero de Machine Learning senior para desarrollar e implementar modelos de ML en producción. Trabajarás en proyectos de vanguardia aplicando técnicas avanzadas de aprendizaje automático para resolver problemas complejos.",
-      "responsibilities": "- Diseñar, entrenar y desplegar modelos de machine learning.\n- Procesar y analizar grandes volúmenes de datos para entrenamiento.\n- Implementar pipelines de MLOps para automatizar el ciclo de vida de modelos.\n- Evaluar y optimizar rendimiento de modelos en producción.\n- Colaborar con equipos de producto e ingeniería de datos.\n- Investigar y aplicar nuevas técnicas y algoritmos de ML.\n- Documentar procesos, modelos y resultados.",
-      "requirements": "- Máster o PhD en Ciencias de la Computación, Estadística o campo relacionado.\n- Experiencia sólida con TensorFlow, PyTorch o frameworks similares.\n- Dominio de Python y librerías de ML (scikit-learn, pandas, numpy).\n- Experiencia desplegando modelos en producción.\n- Conocimientos de MLOps y herramientas de orquestación.\n- Fuerte background en matemáticas y estadística.\n- Publicaciones o contribuciones a proyectos de ML son un plus.",
-      "about": "AI Labs es una empresa de investigación y desarrollo en inteligencia artificial que trabaja en soluciones de ML para diversos sectores. Ofrecemos un entorno de trabajo remoto flexible, acceso a recursos computacionales de vanguardia y oportunidades para contribuir a investigación innovadora."
+      "description": "AI Labs busca ingeniero de machine learning senior para llevar modelos de predicción a producción: sistemas de recomendación y forecasting para e-commerce europeo. El foco es MLOps: pipelines de entrenamiento, monitoreo de drift y redes de inferencia. Trabajo remoto con equipo en Madrid.",
+      "responsibilities": "- Entrenar y evaluar modelos con TensorFlow o PyTorch.\n- Poner modelos en producción con APIs de inferencia.\n- Construir pipelines de reentrenamiento y monitoreo de drift.\n- Colaborar con ingeniería de datos en los features.",
+      "requirements": "- 4 años aplicando ML en producción.\n- TensorFlow o PyTorch a nivel ingeniería.\n- Experiencia con MLOps (MLflow, Kubeflow o similar).\n- Python sólido y bases de estadística.",
+      "about": "AI Labs es un laboratorio de IA en España que trabaja con e-commerce y retail. Equipo remoto de 20 personas, cuatro días de trabajo por semana."
+    },
+    "companyUrl": "https://ailabs.es",
+    "salary": {
+      "currency": "EUR",
+      "from": 3400,
+      "to": null
+    },
+    "apply": {
+      "url": "",
+      "whatsapp": "",
+      "email": "rrhh@ailabs.es"
     }
   },
   {
@@ -260,7 +384,7 @@
     "title": "QA Automation Engineer",
     "company": "Quality First",
     "location": "Perú",
-    "description": "Se busca ingeniero de QA con experiencia en automatización de pruebas utilizando herramientas como Selenium, Cypress o Playwright. Conocimiento deseado en CI/CD.",
+    "description": "Suite de 1.200 tests en Selenium, Cypress y Playwright. CI estable y cero tests flaky tolerados.",
     "data": {
       "technology": [
         "selenium",
@@ -270,13 +394,21 @@
         "testing"
       ],
       "mode": "lima",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "Quality First busca un QA Automation Engineer para desarrollar y mantener suites de pruebas automatizadas. Serás clave en asegurar la calidad del software mediante estrategias de testing efectivas.",
-      "responsibilities": "- Diseñar e implementar pruebas automatizadas con Selenium, Cypress o Playwright.\n- Desarrollar frameworks de automatización de pruebas escalables.\n- Integrar pruebas automatizadas en pipelines de CI/CD.\n- Ejecutar y mantener suites de pruebas de regresión.\n- Identificar, documentar y dar seguimiento a defectos.\n- Colaborar con desarrolladores para mejorar la testabilidad del código.\n- Generar reportes de calidad y métricas de cobertura.",
-      "requirements": "- Experiencia en automatización de pruebas web con herramientas modernas.\n- Conocimiento de Selenium, Cypress o Playwright.\n- Experiencia con frameworks de testing (Jest, Mocha, JUnit).\n- Familiaridad con integración CI/CD (Jenkins, GitLab CI, GitHub Actions).\n- Conocimientos de JavaScript/TypeScript o Python.\n- Comprensión de metodologías de testing y mejores prácticas.\n- Habilidades analíticas y atención al detalle.",
-      "about": "Quality First es una empresa dedicada a asegurar la excelencia en calidad de software. Ofrecemos un ambiente colaborativo donde los ingenieros de QA son valorados como parte integral del proceso de desarrollo."
+      "description": "Quality First busca ingeniero QA automation para una suite de 1.200 tests que corre en CI en cada pull request. Selenium para la suite vieja, Playwright para la nueva, Cypress en el medio. El objetivo es simple: builds confiables y cero flaky.",
+      "responsibilities": "- Mantener y ampliar la suite de automatización.\n- Cazar y eliminar tests flaky.\n- Integrar la suite en CI (GitHub Actions).\n- Automatizar checks de API con Postman o similar.",
+      "requirements": "- 3 años en QA con automatización.\n- Selenium, Cypress o Playwright (al menos uno a fondo).\n- JavaScript o Python para los tests.\n- Experiencia con CI/CD.",
+      "about": "Quality First es una consultora QA en Lima. Somos 35 personas, esquema remoto con proyectos estables (no rotación de clientes)."
+    },
+    "companyUrl": "https://qualityfirst.com.pe",
+    "salary": null,
+    "apply": {
+      "url": "https://qualityfirst.com.pe/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -284,7 +416,7 @@
     "title": "Administrador de Sistemas",
     "company": "InfraTech Global",
     "location": "Chile",
-    "description": "Buscamos un administrador de sistemas con experiencia en Linux, Docker y monitoreo de servidores. Conocimiento en scripting Bash o Python será un plus.",
+    "description": "Servidores Linux y Docker para clientes en Chile. Monitoreo, scripting y respuestas rápidas.",
     "data": {
       "technology": [
         "linux",
@@ -294,13 +426,25 @@
         "monitoring"
       ],
       "mode": "santiago",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "InfraTech Global busca un Administrador de Sistemas para gestionar y mantener nuestra infraestructura de servidores Linux. Serás responsable de garantizar la disponibilidad, rendimiento y seguridad de nuestros sistemas.",
-      "responsibilities": "- Administrar y mantener servidores Linux en entornos de producción.\n- Configurar y gestionar contenedores Docker.\n- Implementar y mantener sistemas de monitoreo y alertas.\n- Desarrollar scripts de automatización en Bash o Python.\n- Realizar tareas de mantenimiento preventivo y correctivo.\n- Gestionar backups y procedimientos de recuperación.\n- Resolver incidencias técnicas y problemas de rendimiento.",
-      "requirements": "- Experiencia sólida en administración de sistemas Linux.\n- Conocimientos de Docker y contenedorización.\n- Habilidades en scripting (Bash, Python).\n- Experiencia con herramientas de monitoreo (Prometheus, Grafana, Nagios).\n- Conocimientos de redes y seguridad de sistemas.\n- Capacidad para trabajar bajo presión y resolver problemas críticos.\n- Certificaciones Linux (LPIC, RHCE) son valoradas.",
-      "about": "InfraTech Global es una empresa de servicios de infraestructura tecnológica que provee soluciones a empresas de diversos tamaños. Ofrecemos un ambiente profesional con oportunidades de certificación y crecimiento en el área de infraestructura."
+      "description": "InfraTech Global busca administrador de sistemas para un parque de servidores Linux que corre contenedores Docker para clientes corporativos. Monitoreo con Zabbix y Prometheus, scripting en Bash y Python para automatizar lo repetitivo. Guardias livianas con compensación.",
+      "responsibilities": "- Administrar servidores Linux (Debian y RHEL).\n- Operar contenedores Docker y reverse proxies.\n- Automatizar tareas con Bash y Python.\n- Mantener monitoreo y alertas.",
+      "requirements": "- 3 años administrando Linux en producción.\n- Docker y redes básicas.\n- Scripting en Bash o Python.\n- Actitud de troubleshooting, no de papeleo.",
+      "about": "InfraTech Global es una empresa de infraestructura en Santiago. Somos 50 personas, híbrido de 3 días y plan de capacitación anual."
+    },
+    "companyUrl": "https://infratechglobal.cl",
+    "salary": {
+      "currency": "USD",
+      "from": 1600,
+      "to": 2400
+    },
+    "apply": {
+      "url": "https://infratechglobal.cl/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -308,7 +452,7 @@
     "title": "Scrum Master",
     "company": "Agile Minds",
     "location": "España",
-    "description": "Estamos buscando un Scrum Master con experiencia en metodologías ágiles y gestión de equipos multidisciplinarios. Certificación Scrum Master deseable.",
+    "description": "Scrum Master para 2 squads en retail digital. Facilitación real, no solo ceremonias.",
     "data": {
       "technology": [
         "scrum",
@@ -318,13 +462,25 @@
         "kanban"
       ],
       "mode": "madrid",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "Agile Minds busca un Scrum Master para facilitar y liderar equipos ágiles de desarrollo. Serás responsable de asegurar que el equipo siga las prácticas Scrum y alcance sus objetivos de sprint.",
-      "responsibilities": "- Facilitar ceremonias Scrum (daily standups, planning, retrospectives, reviews).\n- Eliminar impedimentos que bloqueen el progreso del equipo.\n- Coaching a equipos en prácticas y valores ágiles.\n- Gestionar backlog y asegurar que las historias de usuario estén listas.\n- Promover mejora continua mediante retrospectivas efectivas.\n- Colaborar con Product Owner y stakeholders.\n- Generar métricas y reportes de progreso del equipo.",
-      "requirements": "- Certificación como Scrum Master (CSM, PSM) deseable.\n- Experiencia facilitando equipos Scrum.\n- Sólido conocimiento de metodologías ágiles (Scrum, Kanban).\n- Experiencia con Jira y Confluence.\n- Excelentes habilidades de comunicación y facilitación.\n- Capacidad para resolver conflictos y liderar equipos.\n- Orientación a resultados y mejora continua.",
-      "about": "Agile Minds es una consultora especializada en transformación ágil que ayuda a empresas a adoptar metodologías ágiles. Ofrecemos un ambiente de aprendizaje continuo, certificaciones y la oportunidad de trabajar con diversos clientes."
+      "description": "Agile Minds busca Scrum Master para dos squads de un cliente de retail digital en Madrid. Facilitás ceremonias, retirás impedimentos y ayudás al equipo a mejorar su flujo. Experiencia real mejorando procesos, no solo certificados en la pared.",
+      "responsibilities": "- Facilitar ceremonias y sostener el flujo de los squads.\n- Retirar impedimentos y coordinar con áreas externas.\n- Medir y proponer mejoras de proceso.\n- Mentorear al equipo en prácticas ágiles.",
+      "requirements": "- 3 años como Scrum Master en equipos de software.\n- Certificación Scrum Master (CSM, PSM).\n- Conocimiento de Kanban y métricas de flujo.\n- Excelente facilitación en español.",
+      "about": "Agile Minds es una consultora ágil en Madrid. Trabajamos con clientes de gran tamaño y un máximo de 2 clientes por persona."
+    },
+    "companyUrl": "https://agileminds.es",
+    "salary": {
+      "currency": "EUR",
+      "from": 2500,
+      "to": 3100
+    },
+    "apply": {
+      "url": "",
+      "whatsapp": "+34 612 34 56 78",
+      "email": ""
     }
   },
   {
@@ -332,7 +488,7 @@
     "title": "Soporte Técnico Nivel 2",
     "company": "HelpDesk Pro",
     "location": "México",
-    "description": "Buscamos un técnico de soporte con habilidades en resolución de incidencias, redes y sistemas operativos. Se requiere atención al detalle y excelente trato con el usuario.",
+    "description": "Soporte N2 para 3.000 usuarios: Windows, redes y sistemas. Escalamiento directo al equipo de IT.",
     "data": {
       "technology": [
         "windows",
@@ -341,13 +497,25 @@
         "troubleshooting"
       ],
       "mode": "monterrey",
-      "level": "junior"
+      "level": "junior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "HelpDesk Pro busca un Técnico de Soporte Nivel 2 para atender incidencias técnicas escaladas y brindar soluciones efectivas. Serás parte de un equipo dedicado a garantizar la satisfacción de nuestros usuarios.",
-      "responsibilities": "- Atender y resolver tickets de soporte técnico de nivel 2.\n- Diagnosticar y solucionar problemas de hardware y software.\n- Configurar y mantener equipos Windows y Linux.\n- Brindar soporte en temas de redes y conectividad.\n- Documentar soluciones y procedimientos en la base de conocimientos.\n- Escalar incidencias complejas a nivel 3 cuando sea necesario.\n- Mantener comunicación efectiva con usuarios finales.",
-      "requirements": "- Experiencia en soporte técnico o helpdesk.\n- Conocimientos de sistemas operativos Windows y Linux.\n- Comprensión básica de redes (TCP/IP, DNS, DHCP).\n- Habilidades de troubleshooting y resolución de problemas.\n- Excelentes habilidades de comunicación y servicio al cliente.\n- Capacidad para trabajar bajo presión.\n- Certificaciones IT+ o similares son un plus.",
-      "about": "HelpDesk Pro es una empresa de servicios de soporte técnico que brinda asistencia a empresas de diversos sectores. Ofrecemos un ambiente de aprendizaje donde los técnicos pueden desarrollar sus habilidades y crecer profesionalmente."
+      "description": "HelpDesk Pro busca técnico de soporte nivel 2 para una cartera de 3.000 usuarios en Monterrey. Resolución de incidencias de Windows, redes y aplicaciones internas, con escalamiento directo al equipo de infraestructura. Turnos rotativos en horario de oficina, sin guardias nocturnas.",
+      "responsibilities": "- Resolver incidencias N2 de Windows y aplicaciones.\n- Diagnosticar problemas de red y VPN.\n- Documentar soluciones en la base de conocimiento.\n- Escalar a N3 cuando corresponda.",
+      "requirements": "- 2 años en soporte técnico.\n- Windows y Active Directory.\n- Nociones de redes (DNS, DHCP, VPN).\n- Buena comunicación con usuarios no técnicos.",
+      "about": "HelpDesk Pro es una empresa de soporte en Monterrey con clientes del norte de México. Somos 80 personas, trabajo en oficina con esquema de turnos rotativos."
+    },
+    "companyUrl": "https://helpdeskpro.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 900,
+      "to": 1400
+    },
+    "apply": {
+      "url": "https://helpdeskpro.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -355,7 +523,7 @@
     "title": "Full Stack Developer",
     "company": "WebDev Masters",
     "location": "México",
-    "description": "Se busca desarrollador full stack con dominio de tecnologías frontend y backend. Experiencia con React, Node.js, PostgreSQL y Docker es esencial.",
+    "description": "Plataforma SaaS en React, Node y PostgreSQL. Despliegues en Docker y ownership de extremo a extremo.",
     "data": {
       "technology": [
         "react",
@@ -365,13 +533,21 @@
         "typescript"
       ],
       "mode": "remoto",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "WebDev Masters busca un Full Stack Developer senior con experiencia completa en el desarrollo de aplicaciones web. Trabajarás en proyectos end-to-end, desde el diseño de la UI hasta la arquitectura de backend.",
-      "responsibilities": "- Desarrollar aplicaciones web completas utilizando React y Node.js.\n- Diseñar y mantener APIs RESTful escalables.\n- Trabajar con bases de datos PostgreSQL, diseñar esquemas y optimizar queries.\n- Implementar y gestionar contenedores Docker.\n- Escribir código TypeScript limpio y mantenible.\n- Participar en decisiones de arquitectura y diseño.\n- Colaborar con equipos multifuncionales en todas las fases del desarrollo.",
-      "requirements": "- Experiencia sólida como Full Stack Developer.\n- Dominio de React y desarrollo frontend moderno.\n- Experiencia con Node.js y desarrollo de APIs.\n- Conocimiento profundo de PostgreSQL y SQL.\n- Experiencia con Docker y contenedorización.\n- Dominio de TypeScript.\n- Comprensión de mejores prácticas de desarrollo y patrones de diseño.\n- Experiencia con Git y metodologías ágiles.",
-      "about": "WebDev Masters es una empresa de desarrollo web que crea soluciones digitales innovadoras para clientes globales. Ofrecemos trabajo remoto 100%, proyectos desafiantes y oportunidades de crecimiento profesional continuo."
+      "description": "WebDev Masters busca desarrollador full stack senior para una plataforma SaaS de logística con clientes en México y EE. UU. React y TypeScript en el frontend, Node y PostgreSQL en el backend, todo en Docker. Ownership de extremo a extremo: del feature al despliegue.",
+      "responsibilities": "- Desarrollar features de punta a punta (frontend y backend).\n- Diseñar esquemas en PostgreSQL y APIs en Node.\n- Revisar código y proponer mejoras de arquitectura.\n- Desplegar y monitorear con Docker y GitHub Actions.",
+      "requirements": "- 5 años en desarrollo web (React y Node obligatorios).\n- PostgreSQL a nivel de diseño y optimización.\n- Experiencia con Docker en producción.\n- Inglés para comunicación con clientes.",
+      "about": "WebDev Masters es una empresa de SaaS en México con equipo remoto. Somos 45 personas, trabajo 100% remoto y días libres por cumpleaños."
+    },
+    "companyUrl": "https://webdevmasters.mx",
+    "salary": null,
+    "apply": {
+      "url": "https://webdevmasters.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -379,7 +555,7 @@
     "title": "Data Engineer",
     "company": "BigData Solutions",
     "location": "México",
-    "description": "Buscamos ingeniero de datos con experiencia en pipelines ETL, Apache Spark y arquitecturas de data lakes. Conocimientos en AWS o GCP requeridos.",
+    "description": "Pipelines ETL y Spark en AWS para un marketplace. Airflow, datos confiables y SLAs claros.",
     "data": {
       "technology": [
         "python",
@@ -389,13 +565,25 @@
         "airflow"
       ],
       "mode": "cdmx",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "BigData Solutions busca un Data Engineer para diseñar e implementar pipelines de datos escalables. Trabajarás con grandes volúmenes de datos, construyendo infraestructura que permita análisis y decisiones basadas en datos.",
-      "responsibilities": "- Diseñar y desarrollar pipelines ETL/ELT utilizando Apache Spark.\n- Construir y mantener arquitecturas de data lake y data warehouse.\n- Orquestar workflows de datos con Apache Airflow.\n- Trabajar con servicios de datos en AWS (S3, Redshift, EMR, Glue).\n- Optimizar consultas SQL y rendimiento de procesamiento de datos.\n- Implementar prácticas de calidad y gobernanza de datos.\n- Colaborar con data scientists y analistas para satisfacer necesidades de datos.",
-      "requirements": "- Experiencia sólida en ingeniería de datos y pipelines ETL.\n- Dominio de Python para procesamiento de datos.\n- Experiencia con Apache Spark para big data.\n- Conocimiento de AWS o GCP y sus servicios de datos.\n- Experiencia con Apache Airflow u otras herramientas de orquestación.\n- Sólidos conocimientos de SQL y modelado de datos.\n- Experiencia con control de versiones y CI/CD.",
-      "about": "BigData Solutions es una empresa especializada en soluciones de big data y analítica avanzada. Ofrecemos un ambiente innovador donde los ingenieros de datos trabajan con tecnologías de vanguardia y grandes volúmenes de información."
+      "description": "BigData Solutions busca ingeniero de datos para pipelines que mueven 2 TB diarios en AWS: ingesta, transformación con Spark y orquestación en Airflow. Trabajas con un equipo de analítica que depende de tus datos para decidir. Confianza y monitoreo por encima de volumen.",
+      "responsibilities": "- Construir y mantener pipelines ETL con Airflow.\n- Transformar datos con Spark (batch y algo de streaming).\n- Modelar en el data warehouse (Redshift o Snowflake).\n- Monitorear calidad y SLAs de los datos.",
+      "requirements": "- 3 años en ingeniería de datos.\n- Python y SQL a diario.\n- Spark y Airflow en producción.\n- Experiencia con AWS (S3, Glue o similar).",
+      "about": "BigData Solutions es una empresa de datos en CDMX. Somos 40 personas, esquema híbrido de 3 días y presupuesto de certificaciones."
+    },
+    "companyUrl": "https://bigdatasolutions.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 1700,
+      "to": 2600
+    },
+    "apply": {
+      "url": "https://bigdatasolutions.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -403,7 +591,7 @@
     "title": "iOS Developer",
     "company": "AppFactory Inc.",
     "location": "México",
-    "description": "Desarrollador iOS con experiencia en Swift, SwiftUI y arquitectura MVVM. Se valorará portfolio de apps publicadas en App Store.",
+    "description": "Apps en Swift y SwiftUI para un marketplace de servicios. MVVM, tests y releases sin estrés.",
     "data": {
       "technology": [
         "swift",
@@ -412,13 +600,25 @@
         "xcode"
       ],
       "mode": "guadalajara",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "AppFactory Inc. busca un iOS Developer apasionado por crear aplicaciones móviles excepcionales. Trabajarás en el desarrollo de apps nativas para iPhone y iPad utilizando las últimas tecnologías de Apple.",
-      "responsibilities": "- Desarrollar aplicaciones iOS nativas utilizando Swift y SwiftUI.\n- Implementar arquitectura MVVM y patrones de diseño.\n- Integrar APIs RESTful y servicios backend.\n- Optimizar rendimiento y experiencia de usuario.\n- Realizar pruebas unitarias y de UI.\n- Publicar y mantener aplicaciones en App Store.\n- Mantenerse actualizado con las últimas novedades de iOS.",
-      "requirements": "- Experiencia sólida desarrollando aplicaciones iOS.\n- Dominio de Swift y SwiftUI.\n- Conocimiento profundo de arquitectura MVVM.\n- Experiencia con Xcode y herramientas de desarrollo Apple.\n- Comprensión de Human Interface Guidelines.\n- Experiencia publicando apps en App Store.\n- Portfolio de aplicaciones iOS es deseable.\n- Conocimientos de Combine y async/await es un plus.",
-      "about": "AppFactory Inc. es un estudio de desarrollo de aplicaciones móviles que crea apps innovadoras para clientes de diversos sectores. Ofrecemos un ambiente creativo donde los desarrolladores pueden trabajar en proyectos desafiantes y crecer profesionalmente."
+      "description": "AppFactory Inc. busca desarrollador iOS para apps en Swift y SwiftUI con 500.000 usuarios activos en México. Arquitectura MVVM, tests unitarios y releases automatizados con Fastlane. Énfasis en una experiencia fluida y en la calidad del código.",
+      "responsibilities": "- Desarrollar features en Swift y SwiftUI.\n- Mantener la arquitectura MVVM y los tests.\n- Publicar versiones con Fastlane.\n- Colaborar con diseño en Figma.",
+      "requirements": "- 3 años desarrollando en Swift.\n- SwiftUI en producción.\n- Experiencia con arquitectura MVVM.\n- Publicaciones en App Store.",
+      "about": "AppFactory Inc. es un estudio de apps en Guadalajara. Somos 20 personas, híbrido de 2 días y equipo de producto joven."
+    },
+    "companyUrl": "https://appfactory.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 1700,
+      "to": 2600
+    },
+    "apply": {
+      "url": "",
+      "whatsapp": "",
+      "email": "rrhh@appfactory.mx"
     }
   },
   {
@@ -426,7 +626,7 @@
     "title": "Cloud Architect",
     "company": "CloudNative Corp",
     "location": "Perú",
-    "description": "Arquitecto cloud senior con expertise en diseño de soluciones escalables en AWS, Azure o GCP. Certificaciones cloud altamente valoradas.",
+    "description": "Diseño de arquitecturas cloud para clientes de LATAM. AWS, Azure y GCP con foco en costos.",
     "data": {
       "technology": [
         "aws",
@@ -436,13 +636,25 @@
         "microservices"
       ],
       "mode": "remoto",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "CloudNative Corp busca un Cloud Architect senior para diseñar soluciones cloud escalables, seguras y costo-efectivas. Liderarás iniciativas de arquitectura cloud y guiarás a equipos en la adopción de mejores prácticas.",
-      "responsibilities": "- Diseñar arquitecturas cloud escalables y resilientes.\n- Definir estrategias de migración a la nube.\n- Implementar soluciones basadas en microservicios y contenedores.\n- Establecer estándares de seguridad, gobernanza y compliance cloud.\n- Liderar evaluaciones técnicas y pruebas de concepto.\n- Optimizar costos de infraestructura cloud.\n- Mentorizar equipos de ingeniería en arquitectura cloud.",
-      "requirements": "- Amplia experiencia como Cloud Architect o similar.\n- Expertise en al menos una plataforma cloud (AWS, Azure, GCP).\n- Experiencia con Kubernetes y orquestación de contenedores.\n- Conocimiento profundo de infraestructura como código (Terraform).\n- Experiencia diseñando arquitecturas de microservicios.\n- Certificaciones cloud profesionales (AWS Solutions Architect, Azure Architect).\n- Excelentes habilidades de comunicación y liderazgo técnico.",
-      "about": "CloudNative Corp es una consultora especializada en soluciones cloud-native que ayuda a empresas en su transformación digital. Ofrecemos trabajo remoto, proyectos desafiantes con clientes enterprise y oportunidades de certificación continua."
+      "description": "CloudNative Corp busca arquitecto cloud senior para diseñar soluciones escalables para clientes de LATAM en AWS, Azure y GCP. El trabajo va desde la propuesta técnica hasta el acompañamiento de implementación, con foco en costos y en lo que el equipo del cliente pueda mantener.",
+      "responsibilities": "- Diseñar arquitecturas cloud y documentarlas.\n- Proponer optimizaciones de costos.\n- Acompañar la implementación con los equipos del cliente.\n- Evaluar servicios nuevos y riesgos de adopción.",
+      "requirements": "- 5 años en cloud, al menos 2 en AWS.\n- Certificación Solutions Architect (valorada).\n- Experiencia con Kubernetes y Terraform.\n- Presentación y documentación en español e inglés.",
+      "about": "CloudNative Corp es una consultora cloud con sede en Lima y clientes en toda LATAM. Trabajo remoto con viajes ocasionales al cliente."
+    },
+    "companyUrl": "https://cloudnative.com.pe",
+    "salary": {
+      "currency": "USD",
+      "from": 2300,
+      "to": 3300
+    },
+    "apply": {
+      "url": "https://cloudnative.com.pe/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -450,7 +662,7 @@
     "title": "UX Researcher",
     "company": "UserCentric Design",
     "location": "España",
-    "description": "Investigador UX para realizar estudios de usuarios, análisis de usabilidad y pruebas A/B. Experiencia con metodologías cualitativas y cuantitativas.",
+    "description": "Research cualitativo y cuantitativo para productos de salud y banca en España.",
     "data": {
       "technology": [
         "figma",
@@ -459,13 +671,21 @@
         "prototyping"
       ],
       "mode": "barcelona",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "UserCentric Design busca un UX Researcher para comprender las necesidades de los usuarios y guiar decisiones de diseño basadas en evidencia. Trabajarás en investigaciones que impactan directamente en la experiencia del producto.",
-      "responsibilities": "- Planificar y conducir investigaciones de usuarios (entrevistas, encuestas, usability testing).\n- Realizar pruebas de usabilidad y análisis heurísticos.\n- Diseñar y ejecutar pruebas A/B y experimentos de usuario.\n- Analizar datos cualitativos y cuantitativos de investigación.\n- Crear personas, journey maps y otros artefactos de UX.\n- Presentar hallazgos y recomendaciones a equipos de producto y diseño.\n- Colaborar con diseñadores y product managers.",
-      "requirements": "- Experiencia en investigación de usuarios y UX research.\n- Conocimiento de metodologías cualitativas y cuantitativas.\n- Experiencia conduciendo entrevistas y usability tests.\n- Familiaridad con herramientas de analytics y testing.\n- Capacidad para analizar datos y extraer insights accionables.\n- Excelentes habilidades de comunicación y presentación.\n- Conocimientos de Figma o herramientas de prototipado es un plus.",
-      "about": "UserCentric Design es una consultora de diseño UX en Barcelona especializada en investigación y estrategia centrada en el usuario. Ofrecemos un ambiente colaborativo donde la investigación impulsa decisiones de diseño."
+      "description": "UserCentric Design busca investigador UX para estudios de usuarios en sectores de salud y banca en España. Entrevistas, tests de usabilidad y análisis de comportamiento para alimentar las decisiones de producto. Trabajarás junto a dos diseñadoras y un equipo de producto.",
+      "responsibilities": "- Diseñar y moderar estudios de usabilidad.\n- Analizar datos cualitativos y cuantitativos (incluye pruebas A/B).\n- Entregar insights accionables a producto y diseño.\n- Mantener el repository de research.",
+      "requirements": "- 3 años en research UX.\n- Métodos cualitativos y cuantitativos.\n- Herramientas: Figjam, Maze o similar.\n- Español e inglés para entrevistas.",
+      "about": "UserCentric Design es un estudio de research en Barcelona. Somos 10 personas, trabajo híbrido de 2 días y proyectos de largo plazo."
+    },
+    "companyUrl": "https://usercentricdesign.es",
+    "salary": null,
+    "apply": {
+      "url": "https://usercentricdesign.es/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -473,7 +693,7 @@
     "title": "Database Administrator",
     "company": "DataSecure Systems",
     "location": "Argentina",
-    "description": "Administrador de bases de datos con expertise en Oracle, SQL Server y MongoDB. Responsable de optimización, backups y recuperación ante desastres.",
+    "description": "Oracle y SQL Server en banca y seguros. Migraciones planificadas y cero pérdida de datos.",
     "data": {
       "technology": [
         "oracle",
@@ -482,13 +702,25 @@
         "postgresql"
       ],
       "mode": "bsas",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "DataSecure Systems busca un Database Administrator senior con experiencia en múltiples plataformas de bases de datos. Serás responsable de gestionar bases de datos críticas en entornos enterprise de alta disponibilidad.",
-      "responsibilities": "- Administrar bases de datos Oracle, SQL Server, MongoDB y PostgreSQL.\n- Implementar estrategias avanzadas de backup y disaster recovery.\n- Optimizar rendimiento de bases de datos y queries complejas.\n- Planificar y ejecutar migraciones y actualizaciones de bases de datos.\n- Gestionar seguridad, auditoría y compliance de datos.\n- Implementar alta disponibilidad y replicación.\n- Proporcionar soporte 24/7 para incidencias críticas.",
-      "requirements": "- Amplia experiencia administrando Oracle y SQL Server.\n- Conocimiento de bases de datos NoSQL como MongoDB.\n- Experiencia con PostgreSQL es deseable.\n- Expertise en tuning de rendimiento y optimización.\n- Sólido conocimiento de alta disponibilidad y disaster recovery.\n- Experiencia con scripting (PowerShell, Python, SQL).\n- Certificaciones en Oracle o SQL Server son altamente valoradas.",
-      "about": "DataSecure Systems es una empresa líder en gestión de datos enterprise que maneja infraestructuras críticas para grandes corporaciones. Ofrecemos un ambiente profesional con oportunidades de certificación y desarrollo continuo."
+      "description": "DataSecure Systems busca administrador de bases de datos senior para entornos críticos de banca y seguros en Argentina. Oracle y SQL Server como plataformas principales, con PostgreSQL en migraciones en curso. El foco es disponibilidad y respaldos probados.",
+      "responsibilities": "- Administrar Oracle y SQL Server en alta disponibilidad.\n- Ejecutar migraciones a PostgreSQL sin ventana de corte.\n- Optimizar consultas críticas del negocio.\n- Automatizar respaldos y auditorías.",
+      "requirements": "- 5 años administrando bases en entornos críticos.\n- Oracle y SQL Server avanzado.\n- Experiencia en migraciones entre motores.\n- Conocimiento de regulación (BCRA o similar) es plus.",
+      "about": "DataSecure Systems es una empresa de datos en Buenos Aires. Somos 45 personas, híbrido de 2 días y feriados con flexibilidad."
+    },
+    "companyUrl": "https://datasecuresystems.com.ar",
+    "salary": {
+      "currency": "USD",
+      "from": 2800,
+      "to": null
+    },
+    "apply": {
+      "url": "https://datasecuresystems.com.ar/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -496,7 +728,7 @@
     "title": "Penetration Tester",
     "company": "SecureIT Labs",
     "location": "Argentina",
-    "description": "Especialista en pentesting para evaluar seguridad de aplicaciones web, móviles e infraestructura. Certificaciones OSCP o CEH deseables.",
+    "description": "Pentesting de web, mobile e infraestructura para clientes de LATAM. Informes que se leen.",
     "data": {
       "technology": [
         "kali-linux",
@@ -505,13 +737,25 @@
         "python"
       ],
       "mode": "remoto",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "SecureIT Labs busca un Penetration Tester para realizar evaluaciones de seguridad ofensivas. Identificarás vulnerabilidades en sistemas, aplicaciones e infraestructura antes de que sean explotadas por actores maliciosos.",
-      "responsibilities": "- Realizar pruebas de penetración en aplicaciones web y móviles.\n- Evaluar seguridad de infraestructura y redes.\n- Identificar y explotar vulnerabilidades de forma ética.\n- Documentar hallazgos y crear reportes detallados.\n- Proporcionar recomendaciones de remediación.\n- Mantenerse actualizado sobre técnicas de ataque y vulnerabilidades.\n- Utilizar herramientas de pentesting (Kali Linux, Burp Suite, Metasploit).",
-      "requirements": "- Experiencia en penetration testing y ethical hacking.\n- Dominio de herramientas de pentesting (Burp Suite, Metasploit, Nmap).\n- Experiencia con Kali Linux y sistemas operativos de seguridad.\n- Conocimientos de programación/scripting (Python, Bash).\n- Comprensión de OWASP Top 10 y vulnerabilidades comunes.\n- Certificaciones como OSCP, CEH o GPEN son altamente valoradas.\n- Habilidades de comunicación para reportar hallazgos técnicos.",
-      "about": "SecureIT Labs es una empresa de seguridad ofensiva que ayuda a organizaciones a identificar y remediar vulnerabilidades. Ofrecemos trabajo remoto, capacitación continua y oportunidades de obtener certificaciones de seguridad."
+      "description": "SecureIT Labs busca penetration tester para evaluar aplicaciones web, móviles e infraestructura de clientes en Argentina y la región. Trabajarás con autonomía: planificás, atacás y escribís informes con remediación clara. Sin certificaciones decorativas: se valora lo que podés demostrar.",
+      "responsibilities": "- Realizar pruebas de intrusión en web, mobile e infraestructura.\n- Escribir informes con hallazgos priorizados y remediación.\n- Automatizar checks con scripts propios.\n- Acompañar a los equipos del cliente en la corrección.",
+      "requirements": "- 3 años en seguridad ofensiva.\n- Kali, Burp Suite y metodologías OWASP.\n- Experiencia con redes y APIs.\n- Certificación OSCP o similar es plus.",
+      "about": "SecureIT Labs es un laboratorio de seguridad en Argentina. Equipo remoto de 15 personas con capacitación continua pagada."
+    },
+    "companyUrl": "https://secureitlabs.com.ar",
+    "salary": {
+      "currency": "USD",
+      "from": 1500,
+      "to": 2300
+    },
+    "apply": {
+      "url": "https://secureitlabs.com.ar/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -519,7 +763,7 @@
     "title": "Technical Product Owner",
     "company": "AgileTech Solutions",
     "location": "España",
-    "description": "Product Owner técnico con background en desarrollo de software. Experiencia gestionando backlog, escribiendo user stories y trabajando con equipos ágiles.",
+    "description": "Product Owner técnico en una plataforma de pagos: backlog, user stories y conversación con la API.",
     "data": {
       "technology": [
         "agile",
@@ -529,13 +773,25 @@
         "api"
       ],
       "mode": "madrid",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "contract"
     },
     "content": {
-      "description": "AgileTech Solutions busca un Technical Product Owner con sólido background técnico para liderar productos complejos. Combinarás conocimientos técnicos con habilidades de producto para maximizar el valor entregado.",
-      "responsibilities": "- Gestionar y priorizar el product backlog.\n- Escribir user stories técnicas detalladas y criterios de aceptación.\n- Colaborar con stakeholders para definir requerimientos.\n- Trabajar estrechamente con equipos de desarrollo en decisiones técnicas.\n- Participar en sprint planning, reviews y retrospectivas.\n- Tomar decisiones sobre trade-offs técnicos y de producto.\n- Analizar métricas de producto y feedback de usuarios.",
-      "requirements": "- Background técnico en desarrollo de software o ingeniería.\n- Experiencia demostrada como Product Owner o similar.\n- Sólido conocimiento de metodologías ágiles (Scrum).\n- Experiencia con Jira y herramientas de gestión de producto.\n- Conocimientos técnicos (SQL, APIs, arquitectura de software).\n- Excelentes habilidades de comunicación y liderazgo.\n- Certificación CSPO o similar es un plus.",
-      "about": "AgileTech Solutions es una consultora ágil que ayuda a empresas a desarrollar productos digitales. Ofrecemos un ambiente donde la excelencia técnica y de producto van de la mano, con oportunidades de crecimiento profesional."
+      "description": "AgileTech Solutions busca Product Owner técnico para una plataforma de pagos en Madrid. Traducís necesidades de negocio en historias entendibles por el equipo, priorizás el backlog y respondés preguntas técnicas con ayuda de ingeniería. Background de desarrollo valorado: vas a leer endpoints.",
+      "responsibilities": "- Gestionar y priorizar el backlog del equipo.\n- Escribir historias claras con criterios de aceptación.\n- Participar en refinamientos con devs y QA.\n- Coordinar con stakeholders y soporte.",
+      "requirements": "- 4 años en roles de producto u ownership.\n- Experiencia en entornos técnicos (pagos o fintech, plus).\n- Conocimiento de APIs REST y de métricas.\n- Jira y Scrum a diario.",
+      "about": "AgileTech Solutions es una consultora de producto en Madrid. Trabajamos con fintech de la eurozona y máximo 2 asignaciones por persona."
+    },
+    "companyUrl": "https://agiletechsolutions.es",
+    "salary": {
+      "currency": "EUR",
+      "from": 3400,
+      "to": 4300
+    },
+    "apply": {
+      "url": "",
+      "whatsapp": "+34 612 34 56 78",
+      "email": ""
     }
   },
   {
@@ -543,7 +799,7 @@
     "title": "React Native Developer",
     "company": "MobileFirst Studio",
     "location": "España",
-    "description": "Desarrollador especializado en React Native para crear aplicaciones móviles multiplataforma. Experiencia con integración de APIs y publicación en stores.",
+    "description": "Apps multiplataforma en React Native para clientes de Europa. TypeScript, Redux y publicación en stores.",
     "data": {
       "technology": [
         "react-native",
@@ -552,13 +808,21 @@
         "redux"
       ],
       "mode": "valencia",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "MobileFirst Studio busca un React Native Developer para desarrollar aplicaciones móviles multiplataforma de alta calidad. Crearás experiencias móviles fluidas que funcionen perfectamente en iOS y Android.",
-      "responsibilities": "- Desarrollar aplicaciones móviles multiplataforma con React Native.\n- Implementar interfaces de usuario responsivas y performantes.\n- Integrar APIs RESTful y servicios backend.\n- Gestionar estado de aplicación con Redux o Context API.\n- Optimizar rendimiento de aplicaciones móviles.\n- Publicar y mantener apps en App Store y Google Play.\n- Colaborar con diseñadores para implementar UIs pixel-perfect.",
-      "requirements": "- Experiencia sólida desarrollando con React Native.\n- Dominio de JavaScript/TypeScript.\n- Experiencia con Redux o herramientas de gestión de estado.\n- Conocimiento de APIs nativas y módulos nativos.\n- Experiencia publicando apps en App Store y Google Play.\n- Familiaridad con herramientas de build (Xcode, Android Studio).\n- Comprensión de mejores prácticas de desarrollo móvil.",
-      "about": "MobileFirst Studio es un estudio de desarrollo móvil en Valencia que crea aplicaciones innovadoras para clientes de diversos sectores. Ofrecemos un ambiente creativo y colaborativo con proyectos desafiantes."
+      "description": "MobileFirst Studio busca desarrollador React Native para apps multiplataforma de clientes en España y Alemania. TypeScript, Redux y una base de tests que queremos seguir creciendo. Publicás en App Store y Google Play y medís el resultado de cada release.",
+      "responsibilities": "- Desarrollar features en React Native y TypeScript.\n- Integrar APIs nativas y servicios de terceros.\n- Publicar versiones en ambas tiendas.\n- Escribir tests con Jest y Detox.",
+      "requirements": "- 3 años con React Native en producción.\n- TypeScript y Redux (o Zustand).\n- Experiencia publicando en stores.\n- Inglés para comunicación con clientes.",
+      "about": "MobileFirst Studio es un estudio de apps en Valencia. Somos 18 personas, trabajo remoto con reuniones de equipo semanales."
+    },
+    "companyUrl": "https://mobilefirst.es",
+    "salary": null,
+    "apply": {
+      "url": "https://mobilefirst.es/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -566,7 +830,7 @@
     "title": "Golang Backend Engineer",
     "company": "ScalableSystems",
     "location": "Colombia",
-    "description": "Ingeniero backend especializado en Go para desarrollo de microservicios de alto rendimiento. Experiencia con gRPC, PostgreSQL y sistemas distribuidos.",
+    "description": "Microservicios en Go con alto rendimiento: gRPC, Redis y Kubernetes. Sistemas distribuidos en serio.",
     "data": {
       "technology": [
         "golang",
@@ -576,13 +840,25 @@
         "kubernetes"
       ],
       "mode": "bogota",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "ScalableSystems busca un Golang Backend Engineer senior para desarrollar microservicios de alto rendimiento. Trabajarás en sistemas distribuidos que manejan millones de requests diarios.",
-      "responsibilities": "- Desarrollar microservicios en Go con arquitecturas escalables.\n- Implementar comunicación entre servicios usando gRPC.\n- Diseñar y optimizar esquemas de bases de datos PostgreSQL.\n- Implementar caching con Redis para optimizar rendimiento.\n- Desplegar y gestionar servicios en Kubernetes.\n- Escribir pruebas unitarias y de integración robustas.\n- Optimizar rendimiento y escalabilidad de sistemas.",
-      "requirements": "- Experiencia sólida desarrollando en Go (Golang).\n- Conocimiento profundo de gRPC y Protocol Buffers.\n- Experiencia con PostgreSQL y diseño de bases de datos.\n- Familiaridad con Redis y estrategias de caching.\n- Experiencia con Kubernetes y contenedorización.\n- Comprensión de sistemas distribuidos y microservicios.\n- Experiencia con concurrencia y goroutines.",
-      "about": "ScalableSystems es una empresa que desarrolla sistemas backend de alto rendimiento para clientes enterprise. Ofrecemos un ambiente técnico desafiante donde los ingenieros trabajan en problemas de escala y rendimiento."
+      "description": "ScalableSystems busca ingeniero backend senior en Go para microservicios que procesan transacciones en tiempo real. gRPC entre servicios, PostgreSQL y Redis como almacenamiento, todo corriendo en Kubernetes. Sistemas distribuidos con trazas y métricas desde el día uno.",
+      "responsibilities": "- Diseñar y desarrollar microservicios en Go.\n- Definir contratos gRPC y versionarlos.\n- Optimizar rendimiento y latencias.\n- Operar en Kubernetes con Helm.",
+      "requirements": "- 4 años en backend, 2 con Go en producción.\n- gRPC y sistemas distribuidos.\n- PostgreSQL, Redis y Kubernetes.\n- Inglés técnico para documentación.",
+      "about": "ScalableSystems es una empresa de software financiero en Bogotá. Equipo remoto de 35 personas con foco en ingeniería (sin gestion de cuentas)."
+    },
+    "companyUrl": "https://scalablesystems.com.co",
+    "salary": {
+      "currency": "USD",
+      "from": 2400,
+      "to": 3600
+    },
+    "apply": {
+      "url": "",
+      "whatsapp": "",
+      "email": "rrhh@scalablesystems.com.co"
     }
   },
   {
@@ -590,7 +866,7 @@
     "title": "AI Research Scientist",
     "company": "DeepLearning Labs",
     "location": "Chile",
-    "description": "Científico investigador en IA para desarrollar modelos de deep learning. PhD o Máster en IA/ML requerido. Publicaciones en conferencias valoradas.",
+    "description": "Deep learning para NLP y visión en proyectos de investigación aplicada. Publicación y producción.",
     "data": {
       "technology": [
         "python",
@@ -600,13 +876,25 @@
         "computer-vision"
       ],
       "mode": "remoto",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "DeepLearning Labs busca un AI Research Scientist para desarrollar modelos de deep learning de vanguardia. Trabajarás en proyectos de investigación avanzados en NLP y Computer Vision.",
-      "responsibilities": "- Investigar y desarrollar nuevos algoritmos de deep learning.\n- Implementar modelos de NLP y Computer Vision con TensorFlow/PyTorch.\n- Diseñar y ejecutar experimentos de investigación.\n- Publicar resultados en conferencias y journals científicos.\n- Colaborar con equipos de ingeniería para llevar investigación a producción.\n- Mantenerse actualizado con la investigación más reciente en AI/ML.\n- Mentorizar investigadores junior.",
-      "requirements": "- PhD o Máster en Computer Science, AI, ML o campo relacionado.\n- Sólido background en matemáticas, estadística y machine learning.\n- Experiencia con TensorFlow, PyTorch y frameworks de deep learning.\n- Expertise en NLP, Computer Vision o áreas relacionadas.\n- Publicaciones en conferencias de primer nivel (NeurIPS, ICML, CVPR, ACL).\n- Habilidades de programación en Python.\n- Capacidad para comunicar investigación compleja.",
-      "about": "DeepLearning Labs es un laboratorio de investigación en inteligencia artificial que trabaja en problemas desafiantes de AI. Ofrecemos trabajo remoto, acceso a recursos computacionales de vanguardia y la oportunidad de contribuir a investigación innovadora."
+      "description": "DeepLearning Labs busca científico de IA senior para investigación aplicada en procesamiento de lenguaje y visión por computadora. Publicás en conferencias y además llevás los modelos a producción con el equipo de ingeniería. Recursos de cómputo: GPU dedicada para cada proyecto.",
+      "responsibilities": "- Investigar y entrenar modelos de deep learning.\n- Publicar en conferencias (ACL, CVPR o similares).\n- Colaborar en la puesta en producción de los modelos.\n- Mentorizar a investigadores junior.",
+      "requirements": "- PhD o máster en IA/ML con publicaciones.\n- TensorFlow o PyTorch a nivel de investigación.\n- Experiencia en NLP o computer vision.\n- Inglés para papers y conferencias.",
+      "about": "DeepLearning Labs es un laboratorio de IA en Chile, asociado a universidades. Somos 20 investigadores con presupuesto de cómputo y congresos."
+    },
+    "companyUrl": "https://deeplearninglabs.cl",
+    "salary": {
+      "currency": "USD",
+      "from": 2900,
+      "to": null
+    },
+    "apply": {
+      "url": "https://deeplearninglabs.cl/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -614,7 +902,7 @@
     "title": "Manual QA Tester",
     "company": "QualityAssurance Pro",
     "location": "Perú",
-    "description": "Tester manual para ejecutar planes de prueba, reportar bugs y validar funcionalidades. Experiencia con metodologías de testing y herramientas de gestión de casos.",
+    "description": "Testing manual funcional para un sistema de seguros. Casos, bugs claros y atención al detalle.",
     "data": {
       "technology": [
         "testing",
@@ -623,13 +911,25 @@
         "sql"
       ],
       "mode": "lima",
-      "level": "junior"
+      "level": "junior",
+      "employmentType": "part-time"
     },
     "content": {
-      "description": "QualityAssurance Pro busca un Manual QA Tester para asegurar la calidad de nuestros productos de software. Ejecutarás pruebas manuales detalladas y ayudarás a mantener altos estándares de calidad.",
-      "responsibilities": "- Ejecutar casos de prueba manuales según planes de testing.\n- Identificar, documentar y reportar bugs con detalle.\n- Realizar pruebas de regresión para validar correcciones.\n- Participar en refinamiento de user stories y criterios de aceptación.\n- Crear y mantener documentación de casos de prueba.\n- Realizar pruebas exploratorias para descubrir issues.\n- Colaborar con desarrolladores para reproducir y resolver defectos.",
-      "requirements": "- Experiencia en testing manual de software.\n- Conocimiento de metodologías de testing y ciclo de vida QA.\n- Familiaridad con herramientas de gestión de casos (Jira, TestRail).\n- Conocimientos básicos de SQL para validación de datos.\n- Atención excepcional al detalle.\n- Habilidades analíticas y de resolución de problemas.\n- Buenas habilidades de comunicación escrita.",
-      "about": "QualityAssurance Pro es una empresa dedicada a servicios de QA que ayuda a empresas a entregar software de calidad. Ofrecemos un ambiente de aprendizaje donde los testers pueden desarrollar sus habilidades y crecer profesionalmente."
+      "description": "QualityAssurance Pro busca tester manual para la validación funcional de un sistema de seguros que usan 500 corredores. Ejecutás casos de prueba, reportás bugs con pasos reproducibles y validás correcciones. Entrada con formación en testing: se entrena en el producto.",
+      "responsibilities": "- Ejecutar planes de prueba manuales.\n- Reportar bugs con evidencia y pasos claros.\n- Validar correcciones y regresiones.\n- Mantener y mejorar los casos de prueba.",
+      "requirements": "- Conocimientos de testing (formación o experiencia).\n- Atención al detalle y organización.\n- Manejo de Jira o similar.\n- Español nativo y nociones de inglés.",
+      "about": "QualityAssurance Pro es una empresa de QA en Lima con clientes del sector financiero. Capacitación inicial de 3 semanas pagada."
+    },
+    "companyUrl": "https://qualityassurancepro.com.pe",
+    "salary": {
+      "currency": "USD",
+      "from": 700,
+      "to": 1100
+    },
+    "apply": {
+      "url": "https://qualityassurancepro.com.pe/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -637,7 +937,7 @@
     "title": "Site Reliability Engineer",
     "company": "ReliableOps",
     "location": "Chile",
-    "description": "SRE para garantizar disponibilidad y rendimiento de sistemas críticos. Experiencia con Kubernetes, monitoring, alerting y automatización.",
+    "description": "Disponibilidad de sistemas críticos: SLOs, Kubernetes y observabilidad. Guardias con compensación.",
     "data": {
       "technology": [
         "kubernetes",
@@ -647,13 +947,21 @@
         "python"
       ],
       "mode": "santiago",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "ReliableOps busca un Site Reliability Engineer senior para garantizar la confiabilidad, disponibilidad y rendimiento de nuestros sistemas. Aplicarás principios de ingeniería de software a operaciones de infraestructura.",
-      "responsibilities": "- Garantizar disponibilidad y rendimiento de servicios críticos.\n- Implementar y mantener sistemas de monitoreo con Prometheus y Grafana.\n- Gestionar infraestructura Kubernetes en producción.\n- Automatizar operaciones con Terraform y scripting Python.\n- Definir e implementar SLIs, SLOs y SLAs.\n- Participar en rotación on-call para soporte 24/7.\n- Realizar análisis post-mortem y mejora continua.",
-      "requirements": "- Experiencia sólida como SRE o en roles similares.\n- Expertise en Kubernetes y orquestación de contenedores.\n- Experiencia con Prometheus, Grafana y herramientas de observabilidad.\n- Conocimiento de infraestructura como código (Terraform).\n- Habilidades de programación en Python o Go.\n- Comprensión profunda de sistemas distribuidos.\n- Experiencia con cloud providers (AWS, GCP, Azure).",
-      "about": "ReliableOps es una empresa que se especializa en ingeniería de confiabilidad para sistemas críticos. Ofrecemos un ambiente técnico desafante con oportunidades de trabajar en sistemas de alta escala y disponibilidad."
+      "description": "ReliableOps busca site reliability engineer para sistemas de pagos con 99.95% de disponibilidad. Kubernetes, Terraform y un stack de observabilidad maduro (Prometheus, Grafana, Loki). Definís SLOs, atendés incidentes con postmortems sin culpas y mejorás la confiabilidad del sistema.",
+      "responsibilities": "- Mantener SLOs y presupuestos de error.\n- Operar Kubernetes y Terraform.\n- Evolucionar el stack de observabilidad.\n- Participar de guardias rotativas con compensación.",
+      "requirements": "- 4 años en SRE o DevOps.\n- Kubernetes y Terraform en producción.\n- Prometheus y Grafana a diario.\n- Scripting en Python o Go.",
+      "about": "ReliableOps es una empresa de confiabilidad en Santiago. Somos 30 personas, remoto con guardias rotativas pagadas y días libres post-incidente."
+    },
+    "companyUrl": "https://reliableops.cl",
+    "salary": null,
+    "apply": {
+      "url": "https://reliableops.cl/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -661,7 +969,7 @@
     "title": "Agile Coach",
     "company": "TransformationHub",
     "location": "España",
-    "description": "Coach ágil para guiar equipos y organizaciones en transformación ágil. Experiencia con Scrum, Kanban, SAFe y facilitación de workshops.",
+    "description": "Coaching ágil para equipos y organizaciones en transformación. Scrum, Kanban y SAFe con cabeza.",
     "data": {
       "technology": [
         "scrum",
@@ -671,13 +979,25 @@
         "coaching"
       ],
       "mode": "madrid",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "contract"
     },
     "content": {
-      "description": "TransformationHub busca un Agile Coach senior para guiar transformaciones ágiles organizacionales. Trabajarás con equipos y liderazgo para adoptar e integrar prácticas ágiles efectivas.",
-      "responsibilities": "- Coaching a equipos y liderazgo en prácticas ágiles.\n- Facilitar transformaciones ágiles a nivel organizacional.\n- Diseñar e impartir workshops y entrenamientos ágiles.\n- Implementar frameworks ágiles (Scrum, Kanban, SAFe).\n- Identificar impedimentos organizacionales y facilitar su resolución.\n- Mentorizar Scrum Masters y Product Owners.\n- Medir y comunicar progreso de transformación ágil.",
-      "requirements": "- Experiencia extensa como Agile Coach o similar.\n- Sólido conocimiento de Scrum, Kanban y SAFe.\n- Certificaciones ágiles (CSM, CSPO, SAFe SPC) altamente valoradas.\n- Experiencia facilitando transformaciones organizacionales.\n- Excelentes habilidades de coaching y facilitación.\n- Capacidad para influenciar y trabajar con todos los niveles organizacionales.\n- Habilidades de presentación y diseño de entrenamientos.",
-      "about": "TransformationHub es una consultora especializada en transformación ágil que ayuda a organizaciones a adoptar prácticas ágiles. Ofrecemos la oportunidad de trabajar en transformaciones significativas y desarrollo profesional continuo."
+      "description": "TransformationHub busca agile coach senior para acompañar transformaciones ágiles en empresas de España. Trabajas con equipos, middle management y dirección: facilitás, entrenás y adaptás las prácticas a la realidad de cada organización (sin dogmas). Proyectos de 6 a 12 meses.",
+      "responsibilities": "- Coachear equipos y roles de agile leadership.\n- Diseñar y dictar talleres de prácticas ágiles.\n- Acompañar la transformación con métricas de flujo.\n- Mentorear scrum masters del cliente.",
+      "requirements": "- 5 años en agilidad, 2 como coach.\n- Scrum, Kanban y SAFe (o equivalente).",
+      "about": "TransformationHub es una consultora de transformación en Madrid. Trabajamos con 4 clientes como máximo y fomentamos el equilibrio vida-trabajo."
+    },
+    "companyUrl": "https://transformationhub.es",
+    "salary": {
+      "currency": "EUR",
+      "from": 3400,
+      "to": 4300
+    },
+    "apply": {
+      "url": "https://transformationhub.es/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -685,7 +1005,7 @@
     "title": "IT Support Specialist",
     "company": "TechSupport Solutions",
     "location": "México",
-    "description": "Especialista de soporte IT para atención de incidencias, mantenimiento de equipos y administración de usuarios. Conocimientos de Active Directory y Office 365.",
+    "description": "Soporte IT presencial y remoto: Windows, Active Directory y Office 365 para 1.200 usuarios.",
     "data": {
       "technology": [
         "windows",
@@ -694,13 +1014,25 @@
         "networking"
       ],
       "mode": "monterrey",
-      "level": "junior"
+      "level": "junior",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "TechSupport Solutions busca un IT Support Specialist para brindar soporte técnico integral a usuarios finales. Serás parte de un equipo dedicado a mantener la productividad de los empleados.",
-      "responsibilities": "- Brindar soporte técnico de primer nivel a usuarios.\n- Gestionar cuentas de usuario en Active Directory.\n- Configurar y administrar cuentas de Office 365.\n- Realizar mantenimiento preventivo y correctivo de equipos.\n- Configurar equipos nuevos y realizar migraciones.\n- Resolver problemas de conectividad de red.\n- Documentar soluciones y procedimientos en base de conocimientos.",
-      "requirements": "- Experiencia en soporte técnico IT.\n- Conocimientos de Windows 10/11 y administración de sistemas.\n- Experiencia con Active Directory y gestión de usuarios.\n- Familiaridad con Office 365 y aplicaciones Microsoft.\n- Conocimientos básicos de redes y troubleshooting.\n- Excelente atención al cliente y habilidades de comunicación.\n- Capacidad para trabajar de forma independiente y en equipo.",
-      "about": "TechSupport Solutions es una empresa de servicios de soporte IT que brinda asistencia a empresas de diversos tamaños. Ofrecemos un ambiente de aprendizaje continuo con oportunidades de certificación y crecimiento profesional."
+      "description": "TechSupport Solutions busca especialista de soporte IT para 1.200 usuarios en Monterrey. Incidencias de Windows, Active Directory y Office 365, con atención presencial cuando hace falta. Rotación entre mesa de ayuda y soporte de segundo nivel.",
+      "responsibilities": "- Atender incidencias de hardware y software.\n- Administrar usuarios y grupos en Active Directory.\n- Gestionar cuentas y licencias de Office 365.\n- Documentar soluciones en la base de conocimiento.",
+      "requirements": "- 1 año en soporte IT (o formación con prácticas).\n- Windows y Office 365.\n- Nociones de Active Directory.\n- Buena presentación y trato con el usuario.",
+      "about": "TechSupport Solutions es una empresa de soporte en Monterrey. Somos 100 personas con planes de crecimiento interno y turnos en horario de oficina."
+    },
+    "companyUrl": "https://techsupportsolutions.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 900,
+      "to": 1400
+    },
+    "apply": {
+      "url": "https://techsupportsolutions.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -708,7 +1040,7 @@
     "title": "Blockchain Developer",
     "company": "CryptoTech Innovations",
     "location": "Colombia",
-    "description": "Desarrollador blockchain para crear smart contracts y dApps. Experiencia con Solidity, Ethereum, Web3.js y frameworks como Hardhat o Truffle.",
+    "description": "Smart contracts y dApps en Solidity. Auditoría de código y Ethereum como red principal.",
     "data": {
       "technology": [
         "solidity",
@@ -718,13 +1050,25 @@
         "blockchain"
       ],
       "mode": "remoto",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "contract"
     },
     "content": {
-      "description": "CryptoTech Innovations busca un Blockchain Developer para desarrollar smart contracts y aplicaciones descentralizadas. Trabajarás en proyectos innovadores en el ecosistema blockchain.",
-      "responsibilities": "- Desarrollar smart contracts seguros en Solidity.\n- Crear y mantener aplicaciones descentralizadas (dApps).\n- Integrar aplicaciones web con blockchain usando Web3.js.\n- Realizar pruebas y auditorías de seguridad de smart contracts.\n- Optimizar costos de gas y rendimiento de contratos.\n- Implementar y desplegar contratos en Ethereum y otras blockchains.\n- Mantenerse actualizado con el ecosistema blockchain.",
-      "requirements": "- Experiencia desarrollando smart contracts en Solidity.\n- Conocimiento profundo de Ethereum y EVM.\n- Experiencia con Web3.js, ethers.js o librerías similares.\n- Familiaridad con frameworks como Hardhat o Truffle.\n- Comprensión de seguridad de smart contracts y vulnerabilidades comunes.\n- Conocimientos de JavaScript/TypeScript.\n- Experiencia con IPFS, The Graph u otras tecnologías Web3 es un plus.",
-      "about": "CryptoTech Innovations es una empresa de tecnología blockchain que desarrolla soluciones descentralizadas innovadoras. Ofrecemos trabajo remoto, proyectos desafiantes en el ecosistema crypto y la oportunidad de trabajar con tecnologías de vanguardia."
+      "description": "CryptoTech Innovations busca desarrollador blockchain para smart contracts en Solidity que procesan tokens en Ethereum. Trabajarás con revisión de seguridad obligatoria (Slither, tests de invariantes) y una dApp en React. Proyectos con foco real de uso, no especulación.",
+      "responsibilities": "- Desarrollar y testear smart contracts en Solidity.\n- Integrar contratos con frontend en React.\n- Aplicar prácticas de seguridad y auditoría.\n- Seguir actualizaciones de EVM y L2s.",
+      "requirements": "- 2 años desarrollando en Solidity.\n- Hardhat o Foundry y tests de contratos.\n- Conocimiento de Ethereum y estándares ERC.\n- JavaScript para el frontend.",
+      "about": "CryptoTech Innovations es una empresa web3 en Bogotá, 100% remota. Equipo de 12 personas con contratos a plazo indeterminado."
+    },
+    "companyUrl": "https://cryptotechinnovations.com.co",
+    "salary": {
+      "currency": "USD",
+      "from": 1300,
+      "to": null
+    },
+    "apply": {
+      "url": "https://cryptotechinnovations.com.co/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -732,7 +1076,7 @@
     "title": "Business Intelligence Analyst",
     "company": "DataInsights Corp",
     "location": "México",
-    "description": "Analista de BI para crear dashboards, reportes y análisis de datos de negocio. Experiencia con Power BI, Tableau y SQL requerida.",
+    "description": "Dashboards de negocio en Power BI y Tableau para retail y finanzas en CDMX.",
     "data": {
       "technology": [
         "powerbi",
@@ -742,13 +1086,21 @@
         "dax"
       ],
       "mode": "cdmx",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "DataInsights Corp busca un Business Intelligence Analyst para transformar datos en insights accionables. Crearás visualizaciones y reportes que impulsan decisiones de negocio estratégicas.",
-      "responsibilities": "- Crear dashboards interactivos con Power BI y Tableau.\n- Desarrollar reportes de negocio y análisis de datos.\n- Escribir consultas SQL complejas para extraer y transformar datos.\n- Crear medidas y cálculos con DAX en Power BI.\n- Colaborar con stakeholders para entender necesidades de datos.\n- Realizar análisis de tendencias y patrones de negocio.\n- Documentar procesos de BI y modelos de datos.",
-      "requirements": "- Experiencia sólida con Power BI y/o Tableau.\n- Dominio de SQL para consultas y análisis de datos.\n- Conocimiento de DAX para crear medidas en Power BI.\n- Experiencia con Excel avanzado (tablas dinámicas, macros).\n- Comprensión de modelado de datos y data warehousing.\n- Habilidades analíticas y atención al detalle.\n- Capacidad para comunicar insights a audiencias no técnicas.",
-      "about": "DataInsights Corp es una empresa de analítica de negocios que ayuda a organizaciones a tomar decisiones basadas en datos. Ofrecemos un ambiente dinámico donde los analistas trabajan con datos de diversos sectores y aprenden continuamente."
+      "description": "DataInsights Corp busca analista de BI para construir dashboards que usan directamente los equipos comerciales y financieros de sus clientes. Power BI y Tableau sobre SQL, con foco en que el dato se entienda y se accione, no en adornar gráficos.",
+      "responsibilities": "- Construir y mantener dashboards en Power BI y Tableau.\n- Modelar datos con SQL para cada caso de uso.\n- Definir métricas con los equipos de negocio.\n- Automatizar actualizaciones de datos.",
+      "requirements": "- 3 años en BI o análisis de datos.\n- Power BI o Tableau avanzado.\n- SQL sólido (modelado y consultas).\n- Habilidad para explicar datos a no técnicos.",
+      "about": "DataInsights Corp es una consultora de datos en CDMX. Somos 40 personas, esquema híbrido de 3 días y capacitación interna semanal."
+    },
+    "companyUrl": "https://datainsights.mx",
+    "salary": null,
+    "apply": {
+      "url": "",
+      "whatsapp": "+52 55 2345-6789",
+      "email": ""
     }
   },
   {
@@ -756,7 +1108,7 @@
     "title": "Android Developer",
     "company": "MobileTech Studio",
     "location": "México",
-    "description": "Desarrollador Android nativo con experiencia en Kotlin, Jetpack Compose y arquitectura MVVM. Portfolio de apps publicadas es un plus.",
+    "description": "Apps Android nativas en Kotlin con Jetpack Compose. MVVM, tests y releases continuos.",
     "data": {
       "technology": [
         "kotlin",
@@ -765,13 +1117,25 @@
         "mvvm"
       ],
       "mode": "guadalajara",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
-      "description": "MobileTech Studio busca un Android Developer para desarrollar aplicaciones nativas de alta calidad. Trabajarás con las últimas tecnologías de Android para crear experiencias móviles excepcionales.",
-      "responsibilities": "- Desarrollar aplicaciones Android nativas con Kotlin.\n- Implementar UIs modernas con Jetpack Compose.\n- Aplicar arquitectura MVVM y patrones de diseño.\n- Integrar APIs RESTful y servicios backend.\n- Optimizar rendimiento y experiencia de usuario.\n- Realizar pruebas unitarias e instrumentadas.\n- Publicar y mantener aplicaciones en Google Play Store.",
-      "requirements": "- Experiencia sólida desarrollando aplicaciones Android.\n- Dominio de Kotlin y desarrollo Android moderno.\n- Experiencia con Jetpack Compose para construir UIs.\n- Conocimiento profundo de arquitectura MVVM.\n- Familiaridad con Android Jetpack y librerías modernas.\n- Experiencia publicando apps en Google Play.\n- Portfolio de aplicaciones Android es deseable.\n- Conocimientos de Coroutines y Flow es un plus.",
-      "about": "MobileTech Studio es un estudio de desarrollo móvil en Guadalajara que crea aplicaciones Android innovadoras. Ofrecemos un ambiente donde los desarrolladores trabajan con las últimas tecnologías y mejores prácticas de Android."
+      "description": "MobileTech Studio busca desarrollador Android para apps nativas en Kotlin con Jetpack Compose y arquitectura MVVM. Publicás en Google Play con releases quincenales y medís la estabilidad con Crashlytics. Equipo de 5 devs mobile en Guadalajara.",
+      "responsibilities": "- Desarrollar features en Kotlin y Jetpack Compose.\n- Mantener la arquitectura MVVM y los tests.\n- Publicar versiones en Google Play.\n- Trabajar con el equipo de diseño en Figma.",
+      "requirements": "- 3 años desarrollando en Android nativo.\n- Kotlin y Jetpack Compose en producción.\n- Experiencia con MVVM y coroutines.\n- Publicaciones en Google Play.",
+      "about": "MobileTech Studio es un estudio de apps en Guadalajara. Somos 22 personas, híbrido de 2 días y viernes de demo."
+    },
+    "companyUrl": "https://mobiletech.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 1700,
+      "to": 2600
+    },
+    "apply": {
+      "url": "https://mobiletech.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -779,7 +1143,7 @@
     "title": "Technical Writer",
     "company": "DocuTech Solutions",
     "location": "España",
-    "description": "Redactor técnico para crear documentación de APIs, guías de usuario y tutoriales. Background técnico en desarrollo de software valorado.",
+    "description": "Documentación de APIs y guías de usuario en inglés. Markdown, Git y mentalidad de producto.",
     "data": {
       "technology": [
         "markdown",
@@ -788,13 +1152,25 @@
         "technical-writing"
       ],
       "mode": "remoto",
-      "level": "junior"
+      "level": "junior",
+      "employmentType": "contract"
     },
     "content": {
-      "description": "DocuTech Solutions busca un Technical Writer para crear documentación clara y precisa de productos de software. Traducirás conceptos técnicos complejos en contenido accesible para diversos públicos.",
-      "responsibilities": "- Crear y mantener documentación de APIs y referencias técnicas.\n- Escribir guías de usuario, tutoriales y documentación de producto.\n- Colaborar con desarrolladores para comprender funcionalidades técnicas.\n- Crear diagramas y contenido visual para documentación.\n- Mantener documentación en sistemas de control de versiones (Git).\n- Revisar y editar documentación existente para mejorar claridad.\n- Organizar y estructurar documentación de forma lógica.",
-      "requirements": "- Excelentes habilidades de escritura técnica en español e inglés.\n- Experiencia creando documentación de software o APIs.\n- Conocimiento de Markdown y formatos de documentación.\n- Familiaridad con Git y workflows de documentación.\n- Background técnico o conocimientos de programación es un plus.\n- Capacidad para aprender rápidamente conceptos técnicos.\n- Atención al detalle y enfoque en la experiencia del usuario.",
-      "about": "DocuTech Solutions es una empresa especializada en documentación técnica que ayuda a empresas de tecnología a crear contenido de calidad. Ofrecemos trabajo remoto y oportunidades de desarrollar habilidades en escritura técnica y tecnologías modernas."
+      "description": "DocuTech Solutions busca redactor técnico junior para documentar APIs REST y guías de usuario en inglés. Trabajarás con los devs del equipo: leés el código, pruebas los endpoints y escribís documentación que se usa. Esquema remoto total.",
+      "responsibilities": "- Escribir y actualizar documentación de APIs.\n- Crear guías de usuario y tutoriales.\n- Revisar docs de pull requests con los devs.\n- Mantener la documentación en Markdown y Git.",
+      "requirements": "- Inglés escrito de nivel profesional.\n- Capacidad técnica para entender APIs.\n- Markdown y Git (o ganas de aprenderlo rápido).\n- Portfolio de textos técnicos es un plus.",
+      "about": "DocuTech Solutions es una empresa de documentación remota con sede en España. Equipo de 8 personas, contratos por proyecto de 6 meses."
+    },
+    "companyUrl": "https://docutechsolutions.es",
+    "salary": {
+      "currency": "EUR",
+      "from": 1900,
+      "to": 2400
+    },
+    "apply": {
+      "url": "https://docutechsolutions.es/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -806,16 +1182,30 @@
     "data": {
       "technology": [
         "react",
-        "javascript"
+        "typescript",
+        "css",
+        "redux"
       ],
       "mode": "remoto",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Nubatech es una fintech argentina de 60 personas, remota desde 2021. Buscamos frontend con 3 años en React para nuestro panel de pagos. Trabajo remoto con equipo en LATAM.",
       "responsibilities": "- Desarrollar features del dashboard en React.\n- Colaborar con diseño en el sistema de componentes.\n- Optimizar tiempos de carga y Core Web Vitals.",
       "requirements": "- 3+ años con React y TypeScript.\n- Experiencia con testing (Vitest o Jest).\n- Inglés para lectura técnica.",
       "about": "Nubatech es una fintech argentina de 60 personas, remota desde 2021."
+    },
+    "companyUrl": "https://nubatech.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 1700,
+      "to": 2600
+    },
+    "apply": {
+      "url": "https://nubatech.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -826,17 +1216,27 @@
     "description": "Backend Node para APIs de logística con alto tráfico. Híbrido en Palermo.",
     "data": {
       "technology": [
-        "nodejs",
-        "javascript"
+        "node",
+        "express",
+        "postgresql",
+        "docker"
       ],
       "mode": "buenos-aires",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Startup logística con respaldo de fondos regionales, 120 empleados. Backend Node para APIs de logística con alto tráfico. Híbrido en Palermo.",
       "responsibilities": "- Diseñar endpoints REST usados por 200k repartidores.\n- Mejorar latencia p95 de la API.\n- Hacer code review y mentorear perfiles SSR.",
       "requirements": "- 5+ años con Node.js y PostgreSQL.\n- Experiencia con colas (RabbitMQ o SQS).\n- Haber trabajado con tráfico alto.",
       "about": "Startup logística con respaldo de fondos regionales, 120 empleados."
+    },
+    "companyUrl": "https://riolabs.com.ar",
+    "salary": null,
+    "apply": {
+      "url": "https://riolabs.com.ar/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -847,16 +1247,31 @@
     "description": "Analista de datos para e-commerce: tableros, cohortes y experimentos A/B.",
     "data": {
       "technology": [
-        "python"
+        "python",
+        "sql",
+        "pandas",
+        "powerbi"
       ],
       "mode": "remoto",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Agencia de e-commerce con equipo de datos de 8 personas. Analista de datos para e-commerce: tableros, cohortes y experimentos A/B.",
       "responsibilities": "- Armar dashboards de adquisición y retención.\n- Analizar experimentos A/B.\n- Automatizar reportes semanales.",
       "requirements": "- SQL avanzado y Python (pandas).\n- Experiencia con Metabase o Looker.\n- Criterio de negocio.",
       "about": "Agencia de e-commerce con equipo de datos de 8 personas."
+    },
+    "companyUrl": "https://pampadigital.com.pe",
+    "salary": {
+      "currency": "USD",
+      "from": 1250,
+      "to": 1900
+    },
+    "apply": {
+      "url": "https://pampadigital.com.pe/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -867,16 +1282,31 @@
     "description": "Puesto junior para sumarse al equipo de integraciones. Capacitación paga y mentor asignado.",
     "data": {
       "technology": [
-        "python"
+        "python",
+        "django",
+        "postgresql",
+        "git"
       ],
       "mode": "cdmx",
-      "level": "junior"
+      "level": "junior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Software factory de 40 personas en CDMX. Puesto junior para sumarse al equipo de integraciones. Capacitación paga y mentor asignado.",
       "responsibilities": "- Mantener conectores Python existentes.\n- Escribir tests de integraciones.\n- Documentar endpoints internos.",
       "requirements": "- Python base sólido y ganas de aprender.\n- Git y nociones de APIs REST.\n- Disponibilidad presencial 3 días.",
       "about": "Software factory de 40 personas en CDMX."
+    },
+    "companyUrl": "https://andinasoft.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 900,
+      "to": 1400
+    },
+    "apply": {
+      "url": "https://andinasoft.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -887,17 +1317,32 @@
     "description": "DevOps para plataforma multi-tenant en AWS: Terraform, EKS y observabilidad.",
     "data": {
       "technology": [
-        "python",
-        "nodejs"
+        "docker",
+        "kubernetes",
+        "terraform",
+        "aws",
+        "linux"
       ],
       "mode": "remoto",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Empresa de infraestructura con clientes en 6 países. DevOps para plataforma multi-tenant en AWS: Terraform, EKS y observabilidad.",
       "responsibilities": "- Gestionar clusters EKS con Terraform.\n- Definir SLOs y alertas.\n- Automatizar deploys con GitHub Actions.",
       "requirements": "- 4+ años en AWS y Kubernetes.\n- IaC con Terraform.\n- Guardia rotativa paga.",
       "about": "Empresa de infraestructura con clientes en 6 países."
+    },
+    "companyUrl": "https://nubesur.com.ar",
+    "salary": {
+      "currency": "USD",
+      "from": 2800,
+      "to": 4200
+    },
+    "apply": {
+      "url": "",
+      "whatsapp": "",
+      "email": "rrhh@nubesur.com.ar"
     }
   },
   {
@@ -908,17 +1353,27 @@
     "description": "App de delivery con 1M de descargas busca dev Flutter para el equipo de pagos.",
     "data": {
       "technology": [
-        "java",
-        "javascript"
+        "flutter",
+        "dart",
+        "firebase",
+        "android"
       ],
       "mode": "guadalajara",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Scale-up mexicana de 200 personas. App de delivery con 1M de descargas busca dev Flutter para el equipo de pagos.",
       "responsibilities": "- Desarrollar el flujo de pagos in-app.\n- Reducir crashes por debajo de 0.5%.\n- Publicar releases quincenales.",
       "requirements": "- 2+ años con Flutter y Dart.\n- Integraciones con pasarelas de pago.\n- Inglés intermedio.",
       "about": "Scale-up mexicana de 200 personas."
+    },
+    "companyUrl": "https://mateapp.mx",
+    "salary": null,
+    "apply": {
+      "url": "https://mateapp.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -929,17 +1384,31 @@
     "description": "QA automation para suite de 800 tests en Cypress y Playwright.",
     "data": {
       "technology": [
+        "playwright",
+        "cypress",
         "javascript",
         "python"
       ],
       "mode": "remoto",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Consultora de QA con clientes en USA y LATAM. QA automation para suite de 800 tests en Cypress y Playwright.",
       "responsibilities": "- Automatizar regresiones en Cypress.\n- Mantener pipelines de test en CI.\n- Reportar con evidencia reproducible.",
       "requirements": "- 3+ años en automation JS o Python.\n- CI/CD y Git.\n- Atención al detalle.",
       "about": "Consultora de QA con clientes en USA y LATAM."
+    },
+    "companyUrl": "https://qualitylab.cl",
+    "salary": {
+      "currency": "USD",
+      "from": 1600,
+      "to": null
+    },
+    "apply": {
+      "url": "",
+      "whatsapp": "+56 9 2345 6789",
+      "email": ""
     }
   },
   {
@@ -950,16 +1419,31 @@
     "description": "Modelos de visión para estimación de rindes. Stack Python, PyTorch y datos satelitales.",
     "data": {
       "technology": [
-        "python"
+        "python",
+        "pandas",
+        "tensorflow",
+        "sql"
       ],
       "mode": "remoto",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Agtech con operaciones en Argentina y Brasil. Modelos de visión para estimación de rindes. Stack Python, PyTorch y datos satelitales.",
       "responsibilities": "- Entrenar modelos de segmentación de cultivos.\n- Llevar modelos a producción.\n- Trabajar con ingenieros agrónomos.",
       "requirements": "- 4+ años en ML aplicado, PyTorch.\n- MLOps básico (Docker, MLflow).\n- Portugués o inglés.",
       "about": "Agtech con operaciones en Argentina y Brasil."
+    },
+    "companyUrl": "https://agroia.com.co",
+    "salary": {
+      "currency": "USD",
+      "from": 2400,
+      "to": 3600
+    },
+    "apply": {
+      "url": "https://agroia.com.co/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -971,16 +1455,30 @@
     "data": {
       "technology": [
         "react",
-        "nodejs"
+        "nodejs",
+        "typescript",
+        "postgresql"
       ],
       "mode": "barcelona",
-      "level": "lead"
+      "level": "lead",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Banco digital con 500 empleados en Europa. Liderar squad de 5 en plataforma de inversiones. Inglés diario.",
       "responsibilities": "- Liderar técnicamente un squad.\n- Definir RFCs de arquitectura.\n- Alinear con producto y compliance.",
       "requirements": "- 6+ años fullstack, 2 liderando.\n- Inglés C1.\n- Regulación financiera, un plus.",
       "about": "Banco digital con 500 empleados en Europa."
+    },
+    "companyUrl": "https://fondocapital.es",
+    "salary": {
+      "currency": "EUR",
+      "from": 4700,
+      "to": 5800
+    },
+    "apply": {
+      "url": "https://fondocapital.es/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -992,16 +1490,26 @@
     "data": {
       "technology": [
         "php",
-        "javascript"
+        "laravel",
+        "mysql",
+        "docker"
       ],
       "mode": "monterrey",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Agencia de 25 personas en Monterrey. E-commerce en Laravel: módulos de promociones y cupones.",
       "responsibilities": "- Desarrollar módulos en Laravel.\n- Integrar pasarelas locales.\n- Soporte a tiendas en temporada alta.",
       "requirements": "- 3+ años con Laravel y MySQL.\n- Blade y Livewire.\n- Disponibilidad en Buen Fin.",
       "about": "Agencia de 25 personas en Monterrey."
+    },
+    "companyUrl": "https://tiendanubepartners.mx",
+    "salary": null,
+    "apply": {
+      "url": "https://tiendanubepartners.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -1013,16 +1521,30 @@
     "data": {
       "technology": [
         "react",
-        "javascript"
+        "javascript",
+        "css",
+        "git"
       ],
       "mode": "remoto",
-      "level": "junior"
+      "level": "junior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Estudio boutique con programa junior pago. Primer empleo IT: maquetado y componentes con React, con revisión de código diaria.",
       "responsibilities": "- Maquetar pantallas desde Figma.\n- Componentes accesibles.\n- Pair programming semanal.",
       "requirements": "- HTML/CSS/JS sólidos.\n- Un proyecto propio para mostrar.\n- Muchas ganas de aprender.",
       "about": "Estudio boutique con programa junior pago."
+    },
+    "companyUrl": "https://chacratech.es",
+    "salary": {
+      "currency": "EUR",
+      "from": 1900,
+      "to": 2400
+    },
+    "apply": {
+      "url": "https://chacratech.es/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -1034,16 +1556,30 @@
     "data": {
       "technology": [
         "python",
-        "java"
+        "spark",
+        "airflow",
+        "sql"
       ],
       "mode": "remoto",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Consultora minera con 15 años. Pipelines batch y streaming para minería. Remoto con viajes a faena.",
       "responsibilities": "- Pipelines Spark y Kafka.\n- Data quality y linaje.\n- Modelado dimensional.",
       "requirements": "- 4+ años en data engineering.\n- Spark, Airflow, dbt.\n- Inglés técnico.",
       "about": "Consultora minera con 15 años."
+    },
+    "companyUrl": "https://mineriadatos.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 3000,
+      "to": null
+    },
+    "apply": {
+      "url": "",
+      "whatsapp": "",
+      "email": "rrhh@mineriadatos.mx"
     }
   },
   {
@@ -1055,16 +1591,30 @@
     "data": {
       "technology": [
         "ruby",
-        "javascript"
+        "rails",
+        "hotwire",
+        "postgresql"
       ],
       "mode": "remoto",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Equipo de 9 personas, 100% remoto. SaaS de gestión documental en Rails 7. Equipo chico, decisiones rápidas.",
       "responsibilities": "- Features end-to-end en Rails.\n- Hotwire en el frontend.\n- On-call liviano y pago.",
       "requirements": "- 3+ años con Rails.\n- PostgreSQL.\n- Autonomía total.",
       "about": "Equipo de 9 personas, 100% remoto."
+    },
+    "companyUrl": "https://oficinavirtual.com.pe",
+    "salary": {
+      "currency": "USD",
+      "from": 1250,
+      "to": 1900
+    },
+    "apply": {
+      "url": "https://oficinavirtual.com.pe/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -1075,17 +1625,27 @@
     "description": "AppSec para home banking: SAST, threat modeling y respuesta.",
     "data": {
       "technology": [
-        "python",
-        "java"
+        "owasp",
+        "burp-suite",
+        "sast",
+        "python"
       ],
       "mode": "buenos-aires",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Banca tradicional en transformación digital. AppSec para home banking: SAST, threat modeling y respuesta.",
       "responsibilities": "- Threat modeling de nuevas features.\n- Gestionar hallazgos SAST/DAST.\n- Capacitar a devs en OWASP.",
       "requirements": "- 4+ años en AppSec.\n- OWASP Top 10 en profundidad.\n- Certificaciones, un plus.",
       "about": "Banca tradicional en transformación digital."
+    },
+    "companyUrl": "https://bancodellitoral.com.ar",
+    "salary": null,
+    "apply": {
+      "url": "https://bancodellitoral.com.ar/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -1096,16 +1656,31 @@
     "description": "Historia clínica electrónica en .NET 8. Impacto real en hospitales.",
     "data": {
       "technology": [
-        "csharp"
+        "csharp",
+        "dotnet",
+        "sql-server",
+        "azure"
       ],
       "mode": "cdmx",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Healthtech mexicana en crecimiento. Historia clínica electrónica en .NET 8. Impacto real en hospitales.",
       "responsibilities": "- APIs en .NET 8.\n- Integración HL7/FHIR.\n- Migración de monolito a módulos.",
       "requirements": "- 3+ años con C# y SQL Server.\n- Conocimiento de salud, un plus.\n- Presencial híbrido.",
       "about": "Healthtech mexicana en crecimiento."
+    },
+    "companyUrl": "https://saludplus.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 1700,
+      "to": 2600
+    },
+    "apply": {
+      "url": "https://saludplus.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -1117,16 +1692,30 @@
     "data": {
       "technology": [
         "react",
-        "javascript"
+        "figma",
+        "css",
+        "tailwind"
       ],
       "mode": "remoto",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "freelance"
     },
     "content": {
       "description": "Estudio de 12 personas, clientes regionales. Perfil híbrido: diseño en Figma y front en React para sitios institucionales.",
       "responsibilities": "- Diseñar y maquetar sitios.\n- Design system en código.\n- Animaciones sutiles.",
       "requirements": "- Portfolio con 3+ sitios.\n- React y CSS avanzado.\n- Buen gusto tipográfico.",
       "about": "Estudio de 12 personas, clientes regionales."
+    },
+    "companyUrl": "https://estudiopampa.com.ar",
+    "salary": {
+      "currency": "USD",
+      "from": 1500,
+      "to": 2300
+    },
+    "apply": {
+      "url": "",
+      "whatsapp": "+54 9 11 2345-6789",
+      "email": ""
     }
   },
   {
@@ -1137,17 +1726,31 @@
     "description": "Confiabilidad de pagos: error budgets, incident review sin culpas.",
     "data": {
       "technology": [
-        "python",
-        "nodejs"
+        "kubernetes",
+        "terraform",
+        "prometheus",
+        "python"
       ],
       "mode": "remoto",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Fintech de pagos con operaciones 24/7. Confiabilidad de pagos: error budgets, incident review sin culpas.",
       "responsibilities": "- Definir SLOs por servicio.\n- Automatizar respuesta a incidentes.\n- Chaos engineering trimestral.",
       "requirements": "- 4+ años en SRE o plataforma.\n- GCP o AWS.\n- Calma bajo presión.",
       "about": "Fintech de pagos con operaciones 24/7."
+    },
+    "companyUrl": "https://pagosya.cl",
+    "salary": {
+      "currency": "USD",
+      "from": 2900,
+      "to": null
+    },
+    "apply": {
+      "url": "https://pagosya.cl/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -1159,16 +1762,26 @@
     "data": {
       "technology": [
         "php",
+        "wordpress",
+        "mysql",
         "javascript"
       ],
       "mode": "remoto",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Medios digitales en expansión. Portales de noticias en WordPress VIP: performance y Gutenberg.",
       "responsibilities": "- Bloques Gutenberg a medida.\n- Performance (LCP < 2s).\n- Multisitio.",
       "requirements": "- WordPress avanzado y PHP.\n- Caché y CDN.\n- Ritmo de redacción.",
       "about": "Medios digitales en expansión."
+    },
+    "companyUrl": "https://mediosdelsur.com.co",
+    "salary": null,
+    "apply": {
+      "url": "https://mediosdelsur.com.co/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -1179,16 +1792,31 @@
     "description": "Datos de generación solar: ingesta y tableros.",
     "data": {
       "technology": [
-        "python"
+        "python",
+        "sql",
+        "powerbi",
+        "etl"
       ],
       "mode": "guadalajara",
-      "level": "junior"
+      "level": "junior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Energía renovable con 10 parques. Datos de generación solar: ingesta y tableros.",
       "responsibilities": "- Ingesta de telemetría.\n- Tableros de generación.\n- Limpieza de datos.",
       "requirements": "- Python y SQL base.\n- Curiosidad por energía.\n- Inglés lectura.",
       "about": "Energía renovable con 10 parques."
+    },
+    "companyUrl": "https://verdeenergia.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 900,
+      "to": 1400
+    },
+    "apply": {
+      "url": "",
+      "whatsapp": "",
+      "email": "rrhh@verdeenergia.mx"
     }
   },
   {
@@ -1199,18 +1827,31 @@
     "description": "Primer hire técnico: definir stack y contratar. Equity importante.",
     "data": {
       "technology": [
+        "typescript",
         "react",
         "nodejs",
-        "python"
+        "postgresql"
       ],
       "mode": "remoto",
-      "level": "lead"
+      "level": "lead",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Fundadores con exit previo, remoto total. Primer hire técnico: definir stack y contratar. Equity importante.",
       "responsibilities": "- Elegir stack y arquitectura.\n- Codear el 70% del tiempo.\n- Contratar los primeros 3 devs.",
       "requirements": "- Haber construido y escalado algo.\n- Producto y negocio.\n- Tolerancia al caos.",
       "about": "Fundadores con exit previo, remoto total."
+    },
+    "companyUrl": "https://semillastartup.es",
+    "salary": {
+      "currency": "EUR",
+      "from": 4700,
+      "to": 5800
+    },
+    "apply": {
+      "url": "https://semillastartup.es/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -1221,16 +1862,31 @@
     "description": "Microservicios Spring para pólizas. Español e inglés.",
     "data": {
       "technology": [
-        "java"
+        "java",
+        "spring",
+        "kafka",
+        "postgresql"
       ],
       "mode": "barcelona",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Aseguradora digital con hub en Barcelona. Microservicios Spring para pólizas. Español e inglés.",
       "responsibilities": "- Microservicios Spring Boot.\n- Eventos con Kafka.\n- Cobertura de tests alta.",
       "requirements": "- 5+ años con Java 17+.\n- Kafka y Docker.\n- Inglés B2.",
       "about": "Aseguradora digital con hub en Barcelona."
+    },
+    "companyUrl": "https://aseguradoraandina.es",
+    "salary": {
+      "currency": "EUR",
+      "from": 3400,
+      "to": 4300
+    },
+    "apply": {
+      "url": "https://aseguradoraandina.es/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -1241,16 +1897,27 @@
     "description": "Soporte a ISPs: routing, BGP y fibra.",
     "data": {
       "technology": [
-        "python"
+        "linux",
+        "networking",
+        "bgp",
+        "mikrotik"
       ],
       "mode": "monterrey",
-      "level": "junior"
+      "level": "junior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Telecom con 20 años en el norte. Soporte a ISPs: routing, BGP y fibra.",
       "responsibilities": "- Diagnosticar fallas de red.\n- Configurar equipos.\n- Guardias rotativas.",
       "requirements": "- Redes TCP/IP y CCNA en curso.\n- Linux base.\n- Auto propio.",
       "about": "Telecom con 20 años en el norte."
+    },
+    "companyUrl": "https://redesdelnorte.mx",
+    "salary": null,
+    "apply": {
+      "url": "https://redesdelnorte.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -1262,16 +1929,30 @@
     "data": {
       "technology": [
         "react",
-        "nodejs"
+        "nodejs",
+        "typescript",
+        "postgresql"
       ],
       "mode": "remoto",
-      "level": "mid-level"
+      "level": "mid-level",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "SaaS bootstrapped, equipo de 15. Fullstack con mentalidad de producto: discovery y delivery.",
       "responsibilities": "- Hablar con usuarios cada semana.\n- Shippear semanalmente.\n- Métricas de activación.",
       "requirements": "- Fullstack JS con criterio.\n- Experimentación.\n- Español neutro.",
       "about": "SaaS bootstrapped, equipo de 15."
+    },
+    "companyUrl": "https://turnosweb.mx",
+    "salary": {
+      "currency": "USD",
+      "from": 1700,
+      "to": 2600
+    },
+    "apply": {
+      "url": "https://turnosweb.mx/careers",
+      "whatsapp": "",
+      "email": ""
     }
   },
   {
@@ -1282,17 +1963,31 @@
     "description": "Firmware para estaciones terrenas satelitales.",
     "data": {
       "technology": [
-        "c",
-        "c++"
+        "c++",
+        "embedded",
+        "arm",
+        "rtos"
       ],
       "mode": "buenos-aires",
-      "level": "senior"
+      "level": "senior",
+      "employmentType": "full-time"
     },
     "content": {
       "description": "Empresa espacial argentina en crecimiento. Firmware para estaciones terrenas satelitales.",
       "responsibilities": "- Firmware C++17 en ARM.\n- Drivers y DSP básico.\n- Testing en hardware.",
       "requirements": "- 5+ años en embebidos.\n- Inglés fluido.\n- Presencial en Barracas.",
       "about": "Empresa espacial argentina en crecimiento."
+    },
+    "companyUrl": "https://satcom.com.ar",
+    "salary": {
+      "currency": "USD",
+      "from": 2800,
+      "to": 4200
+    },
+    "apply": {
+      "url": "https://satcom.com.ar/careers",
+      "whatsapp": "",
+      "email": ""
     }
   }
 ]
