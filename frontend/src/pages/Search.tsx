@@ -72,6 +72,18 @@ const readFromParams = (sp: URLSearchParams) => {
   };
 };
 
+// Filtros vacíos: lo que comparten "Limpiar búsqueda" (todo) y
+// "Restablecer" (solo selects, conservando el texto).
+const EMPTY_FILTERS: JobFilters = {
+  technology: '',
+  location: '',
+  experienceLevel: '',
+  modality: '',
+  employmentType: '',
+  postedWithin: '',
+  salary: '',
+};
+
 const useFilters = (mode: SearchMode) => {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -258,24 +270,18 @@ const useFilters = (mode: SearchMode) => {
     });
   };
 
-  // Botón "Restablecer": misma escritura de URL que los demás filtros, pero
-  // con todo vacío — writeParams omite los vacíos, así que la query queda
-  // limpia y la URL (que manda) resetea texto, selects y página a cero.
+  // "Limpiar búsqueda" (estado sin resultados): salir de cero — borra texto
+  // Y filtros, porque cualquiera de los dos pudo causar el vacío.
   const handleReset = () => {
+    setSearchParams(writeParams({ text: '', filters: EMPTY_FILTERS, page: 1 }));
+  };
+
+  // "Restablecer" (barra de filtros): solo los selects. El texto conserva
+  // lo suyo (tiene su propia cruz en el input). writeParams omite lo vacío:
+  // la URL queda con el text actual y sin params de filtro.
+  const handleResetFilters = () => {
     setSearchParams(
-      writeParams({
-        text: '',
-        filters: {
-          technology: '',
-          location: '',
-          experienceLevel: '',
-          modality: '',
-          employmentType: '',
-          postedWithin: '',
-          salary: '',
-        },
-        page: 1,
-      }),
+      writeParams({ text: textToFilter, filters: EMPTY_FILTERS, page: 1 }),
     );
   };
 
@@ -294,6 +300,7 @@ const useFilters = (mode: SearchMode) => {
     handleSearch,
     handleTextFilter,
     handleReset,
+    handleResetFilters,
     // Reintento del fetch tras un error de red.
     retry: () => setRetryToken((t) => t + 1),
   };
@@ -321,6 +328,7 @@ export default function SearchPage({ mode = 'all' }: SearchPageProps) {
     handleSearch,
     handleTextFilter,
     handleReset,
+    handleResetFilters,
     retry,
   } = useFilters(mode);
 
@@ -378,7 +386,7 @@ export default function SearchPage({ mode = 'all' }: SearchPageProps) {
             initialFilters={filters}
             onSearch={handleSearch}
             onTextFilter={handleTextFilter}
-            onReset={handleReset}
+            onReset={handleResetFilters}
             title={headings?.title}
             subtitle={headings?.subtitle}
           />

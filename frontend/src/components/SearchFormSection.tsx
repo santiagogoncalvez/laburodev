@@ -159,9 +159,9 @@ export function SearchFormSection({
     onTextFilter('');
   };
 
-  // "Restablecer" solo cuando hay algo que restablecer (texto o selects).
-  const hasActiveCriteria =
-    (initialText ?? '') !== '' ||
+  // "Restablecer" solo cuando hay filtros activos: el texto no lo toca (tiene
+  // su propia cruz en el input), así que con solo texto no hay nada que hacer.
+  const hasActiveFilters =
     initialFilters.technology !== '' ||
     initialFilters.location !== '' ||
     initialFilters.experienceLevel !== '' ||
@@ -283,11 +283,11 @@ export function SearchFormSection({
             }
           />
 
-          {/* Mismo flujo que los filtros: el handler escribe la URL con todo
-              vacío y la URL (que manda) resetea la vista. Oculto sin
-              criterios activos (no hay nada que restablecer). type=button
-              para no disparar el submit del form. */}
-          {hasActiveCriteria && (
+          {/* El handler escribe la URL sin los params de filtro (el texto
+              queda; lo borra su cruz en el input). Oculto sin filtros
+              activos (no hay nada que restablecer). type=button para no
+              disparar el submit del form. */}
+          {hasActiveFilters && (
             <button
               type="button"
               className="btn btn-ghost btn-sm"
