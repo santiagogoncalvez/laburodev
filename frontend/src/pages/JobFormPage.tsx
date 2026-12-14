@@ -10,6 +10,7 @@ import { JOB_LEVELS } from '@/constants/levels';
 import { SALARY_CURRENCIES } from '@/constants/salary';
 import { useSession } from '@/lib/auth-client';
 import { createJob, type JobFormInput, updateJob } from '@/lib/jobsApi';
+import { useToastStore } from '@/store/toastStore';
 import type { Job } from '@/types/api';
 import styles from './Auth.module.css';
 
@@ -347,6 +348,7 @@ export default function JobFormPage() {
     try {
       if (isEdit && jobId) {
         await updateJob(jobId, input);
+        useToastStore.getState().showToast('Empleo actualizado');
         navigate(`/jobs/${jobId}`);
       } else {
         const newId = await createJob(input);
