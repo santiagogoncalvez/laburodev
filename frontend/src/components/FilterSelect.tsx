@@ -243,8 +243,18 @@ export function FilterSelect({
                   normalizeForSearch(option.label) ===
                   normalizeForSearch(draft),
               );
-              setQuery('');
-              if (match && match.value !== value) onChange(match.value);
+              if (match) {
+                setQuery('');
+                if (match.value !== value) onChange(match.value);
+              } else if (value !== '') {
+                // Había una selección: volver a mostrarla. El borrador
+                // contradictorio no puede quedarse, porque el form
+                // guardaría la selección y el campo mentiría.
+                setQuery('');
+              }
+              // Sin selección previa el borrador queda (consistencia con
+              // TagInput/ItemInput: un input conserva lo escrito al salir
+              // del foco; elegir del panel o Escape siguen descartándolo).
             }}
             onFocus={openPanel}
             onClick={openPanel}
