@@ -176,12 +176,18 @@ export class JobModel {
       params.push(salaryMin);
     }
 
-    // Ventana de publicacion (filtro de fecha): created_at se guarda en ISO,
-    // asi que el corte tambien se calcula en ISO y comparar strings alcanza.
+    // Ventana de publicacion (filtro de fecha): created_at lo pone SQLite
+    // como "YYYY-MM-DD HH:MM:SS" (CURRENT_TIMESTAMP, UTC) — el cutoff se
+    // formatea igual para que comparar strings alcance. Con el ISO (T/Z) el
+    // corte quedaba "menor" que los valores del mismo día (el espacio va
+    // antes que la T) y excluía todo lo publicado hoy.
     if (postedWithin) {
       sql += " AND created_at >= ?";
       params.push(
-        new Date(Date.now() - POSTED_WITHIN_MS[postedWithin]).toISOString(),
+        new Date(Date.now() - POSTED_WITHIN_MS[postedWithin])
+          .toISOString()
+          .replace("T", " ")
+          .replace(/\.\d{3}Z$/, ""),
       );
     }
 
