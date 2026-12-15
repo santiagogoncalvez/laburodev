@@ -191,3 +191,18 @@
 	font-size: var(--fs-small);
 	color: var(--text-2);
 }
+
+@media (max-width: 40rem) {
+	.container {
+		padding-block: var(--space-5);
+	}
+
+	/* Título y acciones se acomodan en dos filas si no entran juntos. */
+	.titleRow {
+		flex-wrap: wrap;
+	}
+
+	.titleActions {
+		flex-wrap: wrap;
+	}
+}

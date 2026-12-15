@@ -51,3 +51,14 @@
 .cta {
 	margin-top: var(--space-4);
 }
+
+@media (max-width: 40rem) {
+	.section {
+		padding-block: var(--space-5);
+	}
+
+	/* h2 + acción ("Ver todos") no entran en una fila a 320px. */
+	.sectionHead {
+		flex-wrap: wrap;
+	}
+}

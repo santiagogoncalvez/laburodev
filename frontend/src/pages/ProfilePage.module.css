@@ -117,4 +117,9 @@
 	.actions {
 		flex-direction: column;
 	}
+
+	/* El selector de rol se apila: dos columnas no entran cómodas. */
+	.roleSelector {
+		grid-template-columns: 1fr;
+	}
 }

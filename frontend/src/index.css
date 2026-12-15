@@ -38,8 +38,9 @@
 :root {
 	--font:
 		"Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
-	--fs-display: 2.5rem;
-	--fs-h1: 2rem;
+	/* Tipografía fluida: en móvil baja y desde ~950px queda igual que antes. */
+	--fs-display: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+	--fs-h1: clamp(1.5rem, 1.15rem + 1.5vw, 2rem);
 	--fs-h2: 1.5rem;
 	--fs-h3: 1.125rem;
 	--fs-body: 1rem;
@@ -48,7 +49,8 @@
 	--r-md: 14px;
 	--r-lg: 20px;
 	--r-full: 999px;
-	--gutter: 1.25rem;
+	/* 16px en móvil chico, 20px (el de siempre) desde ~570px. */
+	--gutter: clamp(1rem, 3.5vw, 1.25rem);
 	--page: 70rem;
 	--space-1: 0.25rem;
 	--space-2: 0.5rem;
@@ -65,16 +67,22 @@ body {
 	background-color: var(--bg);
 	color: var(--text);
 	min-height: 100vh;
+	/* biome-ignore lint/suspicious/noDuplicateProperties: fallback para navegadores sin dvh. */
+	min-height: 100dvh;
 	display: flex;
 	flex-direction: column;
 	line-height: 1.6;
 	font-size: var(--fs-body);
+	/* Red de seguridad: nada debe generar scroll horizontal a lo ancho. */
+	overflow-x: clip;
 }
 
 #root {
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
+	/* biome-ignore lint/suspicious/noDuplicateProperties: fallback para navegadores sin dvh. */
+	min-height: 100dvh;
 }
 
 main {
@@ -748,6 +756,60 @@ nav a.nav-link-active {
 	gap: var(--space-3);
 }
 
+/* Header responsive: desde 48rem (768px) para abajo el nav se pliega en un
+   panel que abre el botón de menú; en escritorio no cambia nada. */
+.menu-toggle {
+	display: none;
+}
+
+.site-nav .nav-cta,
+.site-nav .nav-login {
+	display: none;
+}
+
+@media (max-width: 48rem) {
+	.menu-toggle {
+		display: inline-flex;
+	}
+
+	.site-nav {
+		display: none;
+	}
+
+	.site-nav.is-open {
+		display: flex;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		background-color: var(--bg);
+		border-bottom: 1px solid var(--bg-soft);
+		padding: var(--space-2) var(--gutter) var(--space-4);
+	}
+
+	/* Cada enlace del panel es una fila táctil completa. */
+	.site-nav a:not(.btn) {
+		padding: var(--space-3) 0;
+		font-size: var(--fs-body);
+	}
+
+	.site-nav .nav-cta,
+	.site-nav .nav-login {
+		display: inline-flex;
+		justify-content: center;
+		margin-top: var(--space-2);
+	}
+
+	/* El header conserva solo marca + iconos; el resto vive en el panel. */
+	.header-publish,
+	.header-user > .btn-ghost {
+		display: none;
+	}
+}
+
 /* Footer: mismo ancho, centrado */
 footer {
 	padding-block: var(--space-5);
@@ -765,6 +827,7 @@ footer {
    de nav y nav a; solo se centran y separan del copyright. */
 .footer-links {
 	justify-content: center;
+	flex-wrap: wrap;
 	margin-top: var(--space-2);
 }
 
@@ -809,6 +872,8 @@ footer {
 .search-bar input {
 	background: transparent;
 	padding: 0.6rem 0.25rem;
+	/* En flex, el input no debe imponer su ancho mínimo intrínseco. */
+	min-width: 0;
 }
 
 /* La cruz nativa de input[type=search] no es de nuestro estilo y duplica el
@@ -1054,6 +1119,17 @@ footer {
 @keyframes spin {
 	to {
 		transform: rotate(360deg);
+	}
+}
+
+/* Ajustes responsive generales (los del header están arriba). */
+@media (max-width: 48rem) {
+	.jobs-search {
+		padding-top: var(--space-5);
+	}
+
+	.job-listing-card {
+		padding: var(--space-4);
 	}
 }
 

@@ -275,3 +275,19 @@
 .link:hover {
 	text-decoration: underline;
 }
+
+/* Móvil: las filas de campos cortos y las tarjetas de rol se apilan
+   (una columna) en vez de apretarse lado a lado. */
+@media (max-width: 40rem) {
+	.container {
+		padding-block: var(--space-5);
+	}
+
+	.formRow {
+		flex-direction: column;
+	}
+
+	.roleGroup {
+		grid-template-columns: 1fr;
+	}
+}

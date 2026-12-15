@@ -1,5 +1,7 @@
 .pagination {
 	display: flex;
+	/* En pantallas chicas la fila de páginas envuelve en vez de desbordar. */
+	flex-wrap: wrap;
 	justify-content: center;
 	align-items: center;
 	gap: var(--space-2);
