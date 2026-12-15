@@ -166,6 +166,18 @@ button {
 	background-color: var(--bg-soft);
 }
 
+/* Secundario: relleno sólido sutil (el mismo gris que ghost/icon en reposo).
+   Jerarquía del sistema: primario (acento sólido) > secundario (relleno)
+   > ghost (transparente). Sin bordes. */
+.btn-secondary {
+	background-color: var(--bg-soft);
+	color: var(--text);
+}
+
+.btn-secondary:hover {
+	background-color: var(--surface);
+}
+
 /* Misma altura (40px) que .btn: solo cambia el padding y el texto. */
 .btn-sm {
 	padding: 0 0.95rem;

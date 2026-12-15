@@ -55,7 +55,7 @@ function AISummary({ jobId }: AISummaryProps) {
         type="button"
         onClick={generateSummary}
         disabled={loading}
-        className="btn btn-ghost"
+        className="btn btn-secondary"
       >
         {loading ? (
           <>
