@@ -959,7 +959,9 @@ footer {
 	font-weight: 500;
 	padding: 0.25rem 0.8rem;
 	border-radius: var(--r-full);
-	background-color: var(--bg-soft);
+	/* Chip informativo: relleno translúcido (más suave que bg-soft) para no
+	   competir con el relleno de los botones secundarios/ghost. */
+	background-color: color-mix(in srgb, var(--bg-soft) 60%, transparent);
 	color: var(--text-2);
 }
 
