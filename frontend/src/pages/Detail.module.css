@@ -197,12 +197,18 @@
 		padding-block: var(--space-5);
 	}
 
-	/* Título y acciones se acomodan en dos filas si no entran juntos. */
+	/* Título en su propia fila y acciones debajo: el título tiene
+	   min-width: 0, así que nunca dispara el wrap y se aplastaba. */
 	.titleRow {
-		flex-wrap: wrap;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-3);
 	}
 
+	/* Las acciones conservan el ancho de su contenido y envuelven si no
+	   entran (sin estirar el botón principal). */
 	.titleActions {
+		width: 100%;
 		flex-wrap: wrap;
 	}
 }
