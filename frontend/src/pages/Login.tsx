@@ -1,3 +1,4 @@
+import { Eye, EyeOff } from 'lucide-react';
 import { type FormEvent, useId, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { authClient, useSession } from '@/lib/auth-client';
@@ -18,15 +19,39 @@ export default function Login() {
   const passwordId = useId();
   const emailId = useId();
   const [error, setError] = useState<string | null>(null);
+  // Errores por campo (patrón de JobFormPage): aria-invalid + mensaje en
+  // rojo debajo del campo, todo en español. El form es noValidate, sin
+  // burbujas nativas del navegador.
+  const [fieldErrors, setFieldErrors] = useState<{
+    email?: string;
+    password?: string;
+  }>({});
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
+    setFieldErrors({});
 
     const formData = new FormData(e.currentTarget);
     const email = String(formData.get(emailId) ?? '');
     const password = String(formData.get(passwordId) ?? '');
+
+    const errors: { email?: string; password?: string } = {};
+    if (!email.trim()) {
+      errors.email = 'Ingresá tu email';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      errors.email = 'Ingresá un email válido';
+    }
+    if (!password) {
+      errors.password = 'Ingresá tu contraseña';
+    }
+    if (errors.email || errors.password) {
+      setFieldErrors(errors);
+      document.getElementById(errors.email ? emailId : passwordId)?.focus();
+      return;
+    }
 
     setSubmitting(true);
     const { error: signInError } = await authClient.signIn.email({
@@ -63,7 +88,7 @@ export default function Login() {
           Accede a tu cuenta para aplicar a ofertas
         </p>
 
-        <form onSubmit={handleSubmit} className={styles.form}>
+        <form onSubmit={handleSubmit} className={styles.form} noValidate>
           <div className={styles.formGroup}>
             <label htmlFor={emailId} className={styles.label}>
               Email
@@ -75,21 +100,59 @@ export default function Login() {
               className={styles.input}
               placeholder="tu@email.com"
               required
+              aria-invalid={fieldErrors.email ? true : undefined}
+              aria-describedby={
+                fieldErrors.email ? `${emailId}-error` : undefined
+              }
             />
+            {fieldErrors.email && (
+              <p id={`${emailId}-error`} className={styles.error} role="alert">
+                {fieldErrors.email}
+              </p>
+            )}
           </div>
 
           <div className={styles.formGroup}>
             <label htmlFor={passwordId} className={styles.label}>
               Contraseña
             </label>
-            <input
-              id={passwordId}
-              name={passwordId}
-              type="password"
-              className={styles.input}
-              placeholder="••••••••"
-              required
-            />
+            <div className={styles.passwordWrapper}>
+              <input
+                id={passwordId}
+                name={passwordId}
+                type={showPassword ? 'text' : 'password'}
+                className={styles.input}
+                placeholder="••••••••"
+                required
+                aria-invalid={fieldErrors.password ? true : undefined}
+                aria-describedby={
+                  fieldErrors.password ? `${passwordId}-error` : undefined
+                }
+              />
+              <button
+                type="button"
+                className={styles.togglePassword}
+                aria-label={
+                  showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'
+                }
+                onClick={() => setShowPassword((visible) => !visible)}
+              >
+                {showPassword ? (
+                  <EyeOff size={18} aria-hidden="true" />
+                ) : (
+                  <Eye size={18} aria-hidden="true" />
+                )}
+              </button>
+            </div>
+            {fieldErrors.password && (
+              <p
+                id={`${passwordId}-error`}
+                className={styles.error}
+                role="alert"
+              >
+                {fieldErrors.password}
+              </p>
+            )}
           </div>
 
           {error && (
