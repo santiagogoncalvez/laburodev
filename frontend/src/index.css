@@ -172,6 +172,8 @@ button {
 .btn-secondary {
 	background-color: var(--bg-soft);
 	color: var(--text);
+	/* Misma transición que ghost/iconos: el cambio de fondo no debe ser seco. */
+	transition: background-color 0.15s;
 }
 
 .btn-secondary:hover {
