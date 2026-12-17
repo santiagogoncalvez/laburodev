@@ -56,6 +56,9 @@ function mapRow(row: Row): Job {
     createdAt: typeof row.created_at === "string" ? row.created_at : null,
     // Dueño (Etapa B): null = empleo del seed (solo lectura).
     userId: typeof row.user_id === "string" ? row.user_id : null,
+    // Origen externo (importador): null = publicada en laburoDev.
+    source: nullableString(row.source),
+    sourceUrl: nullableString(row.source_url),
     apply: {
       url: nullableString(row.apply_url),
       whatsapp: nullableString(row.apply_whatsapp),

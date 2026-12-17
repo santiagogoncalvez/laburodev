@@ -23,6 +23,10 @@ CREATE TABLE IF NOT EXISTS jobs (
   employment_type TEXT NULL,
   -- Dueño (Etapa B): NULL = empleo del seed, solo lectura para todos.
   user_id TEXT NULL,
+  -- Origen externo (importador): NULL = publicada en laburoDev.
+  -- source_url es la URL original y se usa para deduplicar.
+  source TEXT NULL,
+  source_url TEXT NULL,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 

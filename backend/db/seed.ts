@@ -122,6 +122,9 @@ async function seed() {
         "employment_type",
         "ALTER TABLE jobs ADD COLUMN employment_type TEXT NULL",
       ],
+      // Origen externo del importador (NULL = publicada en laburoDev).
+      ["source", "ALTER TABLE jobs ADD COLUMN source TEXT NULL"],
+      ["source_url", "ALTER TABLE jobs ADD COLUMN source_url TEXT NULL"],
     ];
     for (const [column, alter] of newJobColumns) {
       if (!columns.includes(column)) {
@@ -150,6 +153,11 @@ async function seed() {
     );
     await db.execute(
       "CREATE INDEX IF NOT EXISTS idx_jobs_modality ON jobs(modality)",
+    );
+    // Dedupe del importador: una fila por URL original (NULL se permite
+    // repetido, los empleos publicados en laburoDev no la usan).
+    await db.execute(
+      "CREATE UNIQUE INDEX IF NOT EXISTS idx_jobs_source_url ON jobs(source_url)",
     );
     console.log("✅ Índices creados/verificados.");
 

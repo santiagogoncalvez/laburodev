@@ -16,7 +16,10 @@
     "db:seed:prod": "tsx db/seed-prod.ts",
     "db:migrate": "tsx db/seed.ts --schema-only",
     "db:migrate:dev": "tsx db/seed-dev.ts --schema-only",
-    "db:migrate:prod": "tsx db/seed-prod.ts --schema-only"
+    "db:migrate:prod": "tsx db/seed-prod.ts --schema-only",
+    "db:import": "tsx db/import.ts",
+    "db:import:dev": "tsx db/import-dev.ts",
+    "db:import:prod": "tsx db/import-prod.ts"
   },
   "keywords": [],
   "author": "",

@@ -30,6 +30,10 @@ export interface Job {
   createdAt: string | null;
   /** Dueño (Etapa B). null = empleo del seed, solo lectura. */
   userId: string | null;
+  /** Origen externo (importador). null = publicada en laburoDev. */
+  source: string | null;
+  /** URL original de la oferta importada (atribución y dedupe). */
+  sourceUrl: string | null;
   /** Vías de postulación: al menos una no vacía en escrituras vía API. */
   apply: { url: string | null; whatsapp: string | null; email: string | null };
   /** Salario opcional: null = no se muestra. */
