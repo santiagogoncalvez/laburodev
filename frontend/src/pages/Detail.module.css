@@ -192,6 +192,14 @@
 	color: var(--text-2);
 }
 
+/* Atribución del importador: fuente externa + link al original. */
+.source {
+	display: block;
+	margin-top: var(--space-1);
+	font-size: var(--fs-small);
+	color: var(--text-2);
+}
+
 @media (max-width: 40rem) {
 	.container {
 		padding-block: var(--space-5);

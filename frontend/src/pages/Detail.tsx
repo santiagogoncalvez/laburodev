@@ -271,6 +271,18 @@ function DetailPageHeader({ job }: DetailPageHeaderProps) {
           {formatRelativeDate(job.createdAt)}
         </span>
       )}
+      {job.source && (
+        <span className={styles.source}>
+          Fuente:{' '}
+          {job.sourceUrl ? (
+            <a href={job.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {job.source}
+            </a>
+          ) : (
+            job.source
+          )}
+        </span>
+      )}
     </header>
   );
 }
