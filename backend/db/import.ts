@@ -19,6 +19,8 @@ import { db } from "./index.js";
 const HIMALAYAS_SEARCH = "https://himalayas.app/jobs/api/search";
 const SOURCE = "Himalayas";
 const MAX_TECH = 10;
+// Monedas que acepta el formulario (CURRENCIES en schemas/jobs.ts).
+const ALLOWED_CURRENCIES = new Set(["USD", "ARS", "EUR"]);
 // Recorte de la descripción que se manda a la IA (el resto se guarda igual).
 const AI_INPUT_CHARS = 6000;
 
@@ -47,6 +49,7 @@ const himalayasJobSchema = z.object({
   currency: z.string().nullish(),
   locationRestrictions: z.array(z.string()).nullish(),
   description: z.string().min(1),
+  pubDate: z.number().nullish(),
   applicationLink: z.string().url(),
   guid: z.string().url(),
 });
@@ -89,12 +92,48 @@ function mapEmploymentType(type: string | null | undefined): string | null {
   return null;
 }
 
-function mapLocation(restrictions: string[] | null | undefined): string {
-  const list = restrictions ?? [];
-  if (list.length === 0) return "Remoto";
-  if (list.length === 1) return list[0];
-  if (list.length <= 3) return list.join(", ");
-  return `${list.slice(0, 2).join(", ")} (+${list.length - 2})`;
+function mapLocation(
+  restrictions: string[] | null | undefined,
+  countryByEnglish: Map<string, string>,
+): string | null {
+  for (const name of restrictions ?? []) {
+    const match = countryByEnglish.get(normalizeName(name));
+    if (match) return match;
+  }
+  // Sin match no se inventa una ubicación: mejor descartarla que mostrar una
+  // metadata que no existe en el selector.
+  return null;
+}
+
+// Normaliza nombres de país para comparar ("United States" = "united states").
+function normalizeName(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+// Mapa inverso inglés → español usando la tabla countries y los nombres en
+// inglés que provee Intl (evita un diccionario manual de 196 países).
+async function loadCountryNames(): Promise<Map<string, string>> {
+  const rows = (await db.execute("SELECT code, name FROM countries")).rows;
+  const englishNames = new Intl.DisplayNames(["en"], { type: "region" });
+  const map = new Map<string, string>();
+  for (const row of rows) {
+    const english = englishNames.of(String(row.code));
+    if (english) map.set(normalizeName(english), String(row.name));
+  }
+  return map;
+}
+
+// created_at se guarda como "YYYY-MM-DD HH:MM:SS" en UTC (CURRENT_TIMESTAMP):
+// la fecha de publicación se inserta con el MISMO formato para no romper las
+// comparaciones de texto del filtro postedWithin.
+function toSqliteDate(unixSeconds: number | null | undefined): string {
+  const date =
+    typeof unixSeconds === "number" ? new Date(unixSeconds * 1000) : new Date();
+  return date.toISOString().slice(0, 19).replace("T", " ");
 }
 
 function buildSalary(job: z.infer<typeof himalayasJobSchema>) {
@@ -106,36 +145,77 @@ function buildSalary(job: z.infer<typeof himalayasJobSchema>) {
   };
   const min = num(job.minSalary);
   const max = num(job.maxSalary);
-  if (!job.currency || (min === null && max === null)) return null;
-  return { currency: job.currency, from: min ?? (max as number), to: max };
+  // Mismas monedas que admite el formulario (CURRENCIES en schemas/jobs):
+  // una moneda que la app no conoce se descarta antes que romper la UI.
+  const allowed = job.currency && ALLOWED_CURRENCIES.has(job.currency);
+  if (!allowed || (min === null && max === null)) return null;
+  return {
+    currency: job.currency as string,
+    from: min ?? (max as number),
+    to: max,
+  };
 }
 
-// HTML de la fuente → texto plano (sin inyectar HTML externo en el DOM).
-function htmlToText(html: string): string {
-  return html
-    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<\/(p|div|li|h[1-6]|tr)>/gi, "\n")
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&#(\d+);/g, (_, n: string) => String.fromCharCode(Number(n)))
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/[ \t]+/g, " ")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+// HTML de la fuente → markdown (se renderiza con el mismo JobSection que el
+// seed: snarkdown + DOMPurify + .prose, ya estilizado para ambos temas).
+function htmlToMarkdown(html: string): string {
+  return (
+    html
+      .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ")
+      .replace(/<h[1-6][^>]*>/gi, "\n\n### ")
+      .replace(/<\/h[1-6]>/gi, "\n\n")
+      .replace(/<(strong|b)[^>]*>/gi, "**")
+      .replace(/<\/(strong|b)>/gi, "**")
+      .replace(/<(em|i)[^>]*>/gi, "_")
+      .replace(/<\/(em|i)>/gi, "_")
+      .replace(/<li[^>]*>/gi, "\n- ")
+      .replace(/<\/(ul|ol)>/gi, "\n")
+      .replace(/<(ul|ol)[^>]*>/gi, "\n")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/p>/gi, "\n\n")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&#(\d+);/g, (_, n: string) => String.fromCharCode(Number(n)))
+      .replace(/&#x([0-9a-f]+);/gi, (_, n: string) =>
+        String.fromCharCode(Number.parseInt(n, 16)),
+      )
+      .replace(/&nbsp;/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/[ \t]+/g, " ")
+      // Lista compacta: los <p> internos de cada <li> dejaban una línea en
+      // blanco entre ítems y el párrafo sumaba margen extra.
+      .replace(/\n\n(?=[-*] )/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim()
+  );
 }
 
-// ---------- Enriquecimiento con IA (tecnologías del puesto) ----------
+// ---------- Enriquecimiento con IA ----------
+
+const MAX_BULLETS = 8;
 
 const enrichmentSchema = z.object({
+  descripcion: z
+    .string()
+    .describe("Presentación del puesto sin las secciones que van aparte"),
   tecnologias: z
     .array(z.string())
     .max(MAX_TECH)
     .describe("Tecnologías del stack de este puesto"),
+  responsabilidades: z
+    .array(z.string())
+    .max(MAX_BULLETS)
+    .describe("Tareas concretas del puesto, cortas, en español"),
+  requisitos: z
+    .array(z.string())
+    .max(MAX_BULLETS)
+    .describe("Requisitos del puesto, cortos, en español"),
+  acerca: z
+    .string()
+    .describe("Sobre la empresa SOLO si el texto lo menciona; si no, vacío"),
 });
 
 async function enrich(title: string, description: string) {
@@ -144,12 +224,17 @@ async function enrich(title: string, description: string) {
     schema: enrichmentSchema,
     temperature: 0.1,
     prompt: [
-      "Extraés tecnologías de ofertas de empleo para un tablero.",
-      "A partir del título y la descripción (en inglés) devolvé SOLO las",
-      "tecnologías que son parte del stack de ESTE puesto (lenguajes,",
-      "frameworks, bases, infra). Máximo 10, sin duplicados. Ignorá",
-      "tecnologías de otros puestos que la página liste, beneficios o",
-      "texto legal.",
+      "Leés ofertas de empleo (en inglés) y las preparás para un tablero en español.",
+      "A partir del título y la descripción devolvé:",
+      "- descripcion: la presentación del puesto (contexto, producto, equipo) SIN",
+      "  las secciones de responsabilidades, requisitos ni sobre la empresa, que",
+      "  se muestran aparte. 1-3 párrafos, EN ESPAÑOL.",
+      "- tecnologias: SOLO las del stack de ESTE puesto (máx 10, sin duplicados).",
+      "  Ignorá tecnologías de otros puestos listados, beneficios o texto legal.",
+      "- responsabilidades: hasta 8 tareas concretas, cortas, en español.",
+      "- requisitos: hasta 8 requisitos (experiencia, estudios, idiomas), cortos,",
+      "  en español.",
+      '- acerca: 1-2 frases sobre la empresa SOLO si el texto la describe; si no, "".',
       "",
       `Título: ${title}`,
       `Descripción: ${description.slice(0, AI_INPUT_CHARS)}`,
@@ -181,6 +266,8 @@ async function importPages() {
   let failed = 0;
   let enriched = 0;
   const seen = new Set<string>();
+  // Nombres de país permitidos por el selector (tabla countries).
+  const countryByEnglish = await loadCountryNames();
   // Las URLs ya importadas: se saltean ANTES de llamar a la IA.
   const existing = new Set(
     (
@@ -218,13 +305,32 @@ async function importPages() {
         continue;
       }
 
-      const description = htmlToText(job.description);
+      // Ubicación: solo valores del selector de países; si ninguna restricción
+      // matchea, la oferta se omite antes de gastar IA.
+      const location = mapLocation(job.locationRestrictions, countryByEnglish);
+      if (!location) {
+        failed++;
+        console.log(
+          `  ⚠ ${job.title} · ${job.companyName}: ubicación sin match, se omite`,
+        );
+        continue;
+      }
+
+      const description = htmlToMarkdown(job.description);
+      let descripcion = "";
       let tecnologias: string[] = [];
+      let responsabilidades: string[] = [];
+      let requisitos: string[] = [];
+      let acerca = "";
 
       if (useAi) {
         try {
           const result = await enrichWithRetry(job.title, description);
+          descripcion = result.descripcion.trim();
           tecnologias = [...new Set(result.tecnologias)];
+          responsabilidades = result.responsabilidades;
+          requisitos = result.requisitos;
+          acerca = result.acerca.trim();
           enriched++;
         } catch (error) {
           console.warn(
@@ -239,20 +345,20 @@ async function importPages() {
 						id, title, company, location, level, modality, technology,
 						description, responsibilities, requirements, about,
 						apply_url, salary_currency, salary_from, salary_to,
-						employment_type, source, source_url
-					) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+						employment_type, source, source_url, created_at
+					) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         args: [
           randomUUID(),
           job.title,
           job.companyName,
-          mapLocation(job.locationRestrictions),
+          location,
           mapLevel(job.seniority),
           "remoto",
           JSON.stringify(tecnologias.slice(0, MAX_TECH)),
-          description,
-          "[]",
-          "[]",
-          "",
+          descripcion || description,
+          JSON.stringify(responsabilidades),
+          JSON.stringify(requisitos),
+          acerca,
           job.applicationLink,
           salary?.currency ?? null,
           salary?.from ?? null,
@@ -260,6 +366,7 @@ async function importPages() {
           mapEmploymentType(job.employmentType),
           SOURCE,
           job.guid,
+          toSqliteDate(job.pubDate),
         ],
       });
 

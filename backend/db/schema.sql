@@ -103,3 +103,43 @@ CREATE TABLE IF NOT EXISTS favorites (
 );
 
 CREATE INDEX IF NOT EXISTS idx_favorites_user ON favorites (user_id);
+
+-- Candados de metadata (nivel, modalidad, tipo de empleo y ubicación):
+-- valen para la UI, scripts e importador por igual. Ningún valor fuera de
+-- las opciones existentes puede entrar a la tabla, venga de donde venga.
+-- (La ubicación compara sin distinguir mayúsculas contra countries.)
+CREATE TRIGGER IF NOT EXISTS jobs_meta_insert
+BEFORE INSERT ON jobs
+FOR EACH ROW
+WHEN (
+  NEW.level NOT IN ('junior', 'mid-level', 'senior', 'lead')
+  OR NEW.modality NOT IN ('remoto', 'presencial', 'hibrido')
+  OR (
+    NEW.employment_type IS NOT NULL
+    AND NEW.employment_type NOT IN ('', 'full-time', 'part-time', 'freelance', 'contract')
+  )
+  OR NOT EXISTS (
+    SELECT 1 FROM countries WHERE name = NEW.location COLLATE NOCASE
+  )
+)
+BEGIN
+  SELECT RAISE(ABORT, 'Metadata de empleo fuera de las opciones permitidas');
+END;
+
+CREATE TRIGGER IF NOT EXISTS jobs_meta_update
+BEFORE UPDATE ON jobs
+FOR EACH ROW
+WHEN (
+  NEW.level NOT IN ('junior', 'mid-level', 'senior', 'lead')
+  OR NEW.modality NOT IN ('remoto', 'presencial', 'hibrido')
+  OR (
+    NEW.employment_type IS NOT NULL
+    AND NEW.employment_type NOT IN ('', 'full-time', 'part-time', 'freelance', 'contract')
+  )
+  OR NOT EXISTS (
+    SELECT 1 FROM countries WHERE name = NEW.location COLLATE NOCASE
+  )
+)
+BEGIN
+  SELECT RAISE(ABORT, 'Metadata de empleo fuera de las opciones permitidas');
+END;

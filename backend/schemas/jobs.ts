@@ -5,7 +5,7 @@ import { z } from "zod";
     "id": "7a4d1d8b-1e45-4d8c-9f1a-8c2f9a9121a4",
     "title": "Desarrollador de Software Senior",
     "company": "Tech Solutions Inc.",
-    "location": "Remoto",
+    "location": "Argentina",
     "description": "Buscamos un ingeniero de software con experiencia en desarrollo web y conocimientos en JavaScript, React y Node.js. El candidato ideal debe ser capaz de trabajar en equipo y tener buenas habilidades de comunicación.",
     "data": {
       "technology": [
@@ -126,7 +126,9 @@ const dataSchema = z.object({
     )
     .min(1, "Debe haber al menos una tecnología")
     .max(50, "Máximo 50 tecnologías"),
-  mode: z.string().min(1, "La modalidad es obligatoria"),
+  mode: z.enum(["remoto", "presencial", "hibrido"], {
+    error: "La modalidad no es válida",
+  }),
   level: z.enum(LEVELS, { error: "El nivel no es válido" }),
   // El form siempre manda la preselección; la clave sigue siendo opcional
   // para PATCH. Cuando viene, el formato se valida (y "" permite vaciarlo).
