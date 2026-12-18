@@ -1,4 +1,4 @@
-import DOMPurify from 'dompurify';
+import DOMPurify, { type Config } from 'dompurify';
 import {
   ExternalLink,
   Heart,
@@ -43,10 +43,70 @@ function toBulletList(items: string[]): string {
     .join('\n');
 }
 
+// Allowlist estricta para el contenido de las ofertas (seed, importadas o de
+// usuarios): solo prosa. Sin imágenes (tracking), estilos, clases, iframes ni
+// formularios; los links externos se fuerzan a pestaña nueva sin opener.
+const PROSE_PURIFY_CONFIG: Config = {
+  ALLOWED_TAGS: [
+    'p',
+    'br',
+    'strong',
+    'em',
+    'b',
+    'i',
+    'u',
+    's',
+    'ul',
+    'ol',
+    'li',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'blockquote',
+    'code',
+    'pre',
+    'a',
+  ],
+  ALLOWED_ATTR: ['href', 'title'],
+  ALLOW_DATA_ATTR: false,
+  FORBID_TAGS: [
+    'img',
+    'iframe',
+    'form',
+    'input',
+    'button',
+    'svg',
+    'math',
+    'style',
+    'video',
+    'audio',
+    'source',
+  ],
+  FORBID_ATTR: ['style', 'class', 'id', 'target'],
+};
+
+DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+  if (node.tagName === 'A') {
+    node.setAttribute('target', '_blank');
+    node.setAttribute('rel', 'noopener noreferrer');
+  }
+});
+
+function sanitizeProse(content: string): string {
+  return DOMPurify.sanitize(snarkdown(content), PROSE_PURIFY_CONFIG);
+}
+
 function JobSection({ title, content }: JobSectionProps) {
+  // Sin contenido no se muestra el bloque: las ofertas importadas llegan
+  // sin responsabilidades/requisitos/about y no queremos títulos vacíos.
+  if (!content.trim()) return null;
+
   // XSS (auditoría 2026-11-11): snarkdown deja pasar HTML crudo → DOMPurify
   // sanea el markdown renderizado antes de inyectarlo al DOM.
-  const html = DOMPurify.sanitize(snarkdown(content));
+  const html = sanitizeProse(content);
 
   return (
     <section className={styles.section}>

@@ -991,6 +991,26 @@ footer {
 	line-height: 1.75;
 }
 
+/* Encabezados dentro de prosa: el reset global les deja margin 0 y quedaban
+   pegados al párrafo anterior. Mismo ritmo en todos los niveles. */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+	margin: var(--space-5) 0 var(--space-2);
+	color: var(--text);
+	font-weight: 500;
+}
+
+.prose h1:first-child,
+.prose h2:first-child,
+.prose h3:first-child,
+.prose h4:first-child {
+	margin-top: 0;
+}
+
 .prose p {
 	margin: var(--space-4) 0;
 	color: var(--text-2);
