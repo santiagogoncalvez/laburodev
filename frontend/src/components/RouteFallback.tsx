@@ -19,7 +19,8 @@ export function RouteFallback() {
   if (
     pathname === '/search' ||
     pathname === '/favorites' ||
-    pathname === '/my-jobs'
+    pathname === '/my-jobs' ||
+    pathname === '/my-applications'
   ) {
     return <SearchPageSkeleton />;
   }

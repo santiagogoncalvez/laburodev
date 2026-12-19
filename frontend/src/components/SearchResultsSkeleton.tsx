@@ -10,6 +10,15 @@ export function SearchResultsSkeleton({
 }: SearchResultsSkeletonProps) {
   return (
     <>
+      {/* Fila del contador ("X resultados encontrados"): la misma en el
+          esqueleto de ruta y en el de carga de resultados. */}
+      <Skeleton
+        style={{
+          width: '12rem',
+          height: '1rem',
+          marginBottom: 'var(--space-4)',
+        }}
+      />
       <div
         className="jobs-listings"
         role="status"
