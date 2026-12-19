@@ -19,6 +19,9 @@ export function Header() {
   // sólido naranja lo tiene siempre la página, nunca el header.
   const isRecruiter = !isPending && getUserRole(data?.user) === 'recruiter';
   const isGuest = !isPending && !data?.user;
+  // Candidato con sesión: su página principal es Mis postulaciones (el
+  // espejo de Publicaciones del reclutador). Cada rol ve la suya.
+  const isCandidate = !isPending && Boolean(data?.user) && !isRecruiter;
 
   // El panel móvil se cierra al navegar.
   // biome-ignore lint/correctness/useExhaustiveDependencies: se cierra al cambiar de ruta.
@@ -62,6 +65,16 @@ export function Header() {
                 to="/my-jobs"
               >
                 Publicaciones
+              </NavLink>
+            )}
+            {isCandidate && (
+              <NavLink
+                className={({ isActive }) =>
+                  isActive ? 'nav-link-active' : ''
+                }
+                to="/my-applications"
+              >
+                Mis postulaciones
               </NavLink>
             )}
             <NavLink

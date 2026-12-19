@@ -4,9 +4,11 @@ import { JobCard } from './JobCard';
 interface JobListingsProps {
   jobs: Job[];
   onClear?: () => void;
+  /** Acción extra opcional por tarjeta (ej. quitar postulación). */
+  onRemove?: (jobId: string) => void;
 }
 
-export function JobListings({ jobs, onClear }: JobListingsProps) {
+export function JobListings({ jobs, onClear, onRemove }: JobListingsProps) {
   return (
     <div className="jobs-listings">
       {jobs.length === 0 && (
@@ -28,7 +30,7 @@ export function JobListings({ jobs, onClear }: JobListingsProps) {
       )}
 
       {jobs.map((job) => (
-        <JobCard key={job.id} job={job} />
+        <JobCard key={job.id} job={job} onRemove={onRemove} />
       ))}
     </div>
   );

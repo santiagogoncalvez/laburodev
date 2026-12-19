@@ -143,3 +143,15 @@ WHEN (
 BEGIN
   SELECT RAISE(ABORT, 'Metadata de empleo fuera de las opciones permitidas');
 END;
+
+-- Postulaciones: qué empleos marcó como postulados cada usuario (clic en
+-- Postular). UNIQUE(user_id, job_id) la hace idempotente.
+CREATE TABLE IF NOT EXISTS applications (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES "user" (id) ON DELETE CASCADE,
+  job_id TEXT NOT NULL REFERENCES jobs (id) ON DELETE CASCADE,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (user_id, job_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_applications_user ON applications (user_id);

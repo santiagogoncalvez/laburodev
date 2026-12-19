@@ -9,6 +9,7 @@ import { DEFAULTS } from "./config.js";
 import { corsMiddleware } from "./middlewares/cors.js";
 import { generalLimiter } from "./middlewares/rateLimit.js";
 import { aiRouter } from "./routes/ai.js";
+import { applicationsRouter } from "./routes/applications.js";
 import { favoritesRouter } from "./routes/favorites.js";
 import { jobsRouter } from "./routes/jobs.js";
 
@@ -48,6 +49,7 @@ app.use("/jobs", jobsRouter);
 app.use("/api/jobs", jobsRouter);
 app.use("/ai", aiRouter);
 app.use("/api/favorites", favoritesRouter);
+app.use("/api/applications", applicationsRouter);
 
 app.get("/health", (_req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });

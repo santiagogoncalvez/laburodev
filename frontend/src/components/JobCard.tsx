@@ -1,4 +1,4 @@
-import { Heart } from 'lucide-react';
+import { Heart, X } from 'lucide-react';
 import { formatTechnology } from '@/constants/technologies';
 import { formatRelativeDate } from '@/lib/relativeDate';
 import { useFavoritesStore } from '@/store/favoritesStore';
@@ -37,9 +37,11 @@ function techList(job: Job): string[] {
 
 interface JobCardProps {
   job: Job;
+  /** Acción extra opcional (ej. quitar de mis postulaciones). */
+  onRemove?: (jobId: string) => void;
 }
 
-export function JobCard({ job }: JobCardProps) {
+export function JobCard({ job, onRemove }: JobCardProps) {
   return (
     <article className="job-listing-card">
       <div>
@@ -67,6 +69,16 @@ export function JobCard({ job }: JobCardProps) {
         )}
       </div>
       <div className={styles.actions}>
+        {onRemove && (
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => onRemove(job.id)}
+            aria-label="Quitar de mis postulaciones"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        )}
         <JobCardFavoriteButton jobId={job.id} />
       </div>
     </article>

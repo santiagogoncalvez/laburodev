@@ -7,9 +7,9 @@ import {
   SearchFormSection,
 } from '@/components/SearchFormSection';
 import { SearchResultsSkeleton } from '@/components/SearchResultsSkeleton';
-import { Skeleton } from '@/components/Skeleton';
 import { API_URL } from '@/config';
 import { caughtErrorMessage, parseApiError } from '@/lib/apiError';
+import { deleteApplication, fetchApplicationIds } from '@/lib/applicationsApi';
 import { useSession } from '@/lib/auth-client';
 import { useFavoritesStore } from '@/store/favoritesStore';
 import type { Job, PaginatedJobsResponse } from '@/types/api';
@@ -17,8 +17,8 @@ import styles from './Search.module.css';
 
 const RESULTS_PER_PAGE = 10;
 
-/** T-006: una sola vista, tres modos — la ruta define el modo. */
-export type SearchMode = 'all' | 'mine' | 'favorites';
+/** T-006: una sola vista, cuatro modos — la ruta define el modo. */
+export type SearchMode = 'all' | 'mine' | 'favorites' | 'applications';
 
 /** T-006: títulos de la sección por modo (en `all` mandan los defaults). */
 const HEADINGS_BY_MODE = {
@@ -29,6 +29,10 @@ const HEADINGS_BY_MODE = {
   favorites: {
     title: 'Favoritos',
     subtitle: 'Empleos que guardaste para revisar después.',
+  },
+  applications: {
+    title: 'Mis postulaciones',
+    subtitle: 'Empleos a los que te postulaste.',
   },
 } as const;
 
@@ -44,6 +48,11 @@ const EMPTY_BY_MODE = {
     to: '/search',
     cta: 'Explorar empleos',
   },
+  applications: {
+    message: 'Todavía no te postulaste a ningún empleo',
+    to: '/search',
+    cta: 'Explorar empleos',
+  },
 } as const;
 
 /** T-006: prefijo del <title> por modo. */
@@ -51,6 +60,7 @@ const TITLE_LABEL: Record<SearchMode, string> = {
   all: 'Resultados',
   mine: 'Publicados',
   favorites: 'Favoritos',
+  applications: 'Mis postulaciones',
 };
 
 // Pura (solo usa su argumento): vive a nivel de módulo para que el efecto de
@@ -99,6 +109,28 @@ const useFilters = (mode: SearchMode) => {
   const favoritesKey = mode === 'favorites' ? favorites.join(',') : '';
   const lastCriteriaRef = useRef<string | null>(null);
 
+  // Postulaciones: los ids viven en el server (no hay store local); se
+  // cargan al entrar al modo y se refrescan al quitar una.
+  const [applicationIds, setApplicationIds] = useState<string[] | null>(null);
+  useEffect(() => {
+    if (mode !== 'applications') return;
+    let active = true;
+    fetchApplicationIds()
+      .then((ids) => {
+        if (active) setApplicationIds(ids);
+      })
+      .catch(() => {
+        if (active) setApplicationIds([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [mode]);
+
+  const applicationsReady = mode !== 'applications' || applicationIds !== null;
+  const applicationsKey =
+    mode === 'applications' ? (applicationIds ?? []).join(',') : '';
+
   const [filters, setFilters] = useState<JobFilters>(
     () => readFromParams(searchParams).filters,
   );
@@ -123,6 +155,8 @@ const useFilters = (mode: SearchMode) => {
     // T-006 favoritos: sin sesión no hay fetch (la vista muestra el CTA) y
     // con sesión se espera sessionReady para usar los ids ya sincronizados.
     if (mode === 'favorites' && (!hasSession || !sessionReady)) return;
+    // Postulaciones: hasta tener los ids del server no se consulta.
+    if (!applicationsReady) return;
 
     async function fetchJobs() {
       try {
@@ -163,6 +197,7 @@ const useFilters = (mode: SearchMode) => {
 
         if (mode === 'mine') params.append('mine', 'true');
         if (mode === 'favorites') params.append('ids', favoritesKey);
+        if (mode === 'applications') params.append('ids', applicationsKey);
 
         const queryParams = params.toString();
 
@@ -200,6 +235,8 @@ const useFilters = (mode: SearchMode) => {
     hasSession,
     sessionReady,
     favoritesKey,
+    applicationsReady,
+    applicationsKey,
     retryToken,
   ]);
 
@@ -285,6 +322,12 @@ const useFilters = (mode: SearchMode) => {
     );
   };
 
+  // Quitar una postulación: borra en el server y refresca la lista.
+  const removeApplication = async (jobId: string) => {
+    await deleteApplication(jobId);
+    setApplicationIds((ids) => (ids ?? []).filter((id) => id !== jobId));
+  };
+
   return {
     filters,
     loading,
@@ -301,6 +344,7 @@ const useFilters = (mode: SearchMode) => {
     handleTextFilter,
     handleReset,
     handleResetFilters,
+    removeApplication,
     // Reintento del fetch tras un error de red.
     retry: () => setRetryToken((t) => t + 1),
   };
@@ -329,6 +373,7 @@ export default function SearchPage({ mode = 'all' }: SearchPageProps) {
     handleTextFilter,
     handleReset,
     handleResetFilters,
+    removeApplication,
     retry,
   } = useFilters(mode);
 
@@ -393,16 +438,7 @@ export default function SearchPage({ mode = 'all' }: SearchPageProps) {
 
           <section className={styles.searchResults}>
             {loading ? (
-              <>
-                <Skeleton
-                  style={{
-                    width: '12rem',
-                    height: '1rem',
-                    marginBottom: 'var(--space-4)',
-                  }}
-                />
-                <SearchResultsSkeleton count={RESULTS_PER_PAGE} />
-              </>
+              <SearchResultsSkeleton count={RESULTS_PER_PAGE} />
             ) : error ? (
               <div className="error-state">
                 <p className="error-text" role="alert">
@@ -431,7 +467,13 @@ export default function SearchPage({ mode = 'all' }: SearchPageProps) {
                 </p>
                 {/* Limpiar búsqueda = salir de cero: borra texto Y filtros
                     (el vacío puede haberlo causado cualquiera de los dos). */}
-                <JobListings jobs={jobs} onClear={handleReset} />
+                <JobListings
+                  jobs={jobs}
+                  onClear={handleReset}
+                  onRemove={
+                    mode === 'applications' ? removeApplication : undefined
+                  }
+                />
               </>
             )}
             {totalPages > 1 && (

@@ -18,6 +18,7 @@ import { Link } from '@/components/Link';
 import { API_URL } from '@/config';
 import { formatTechnology } from '@/constants/technologies';
 import { useCloseOnScroll } from '@/hooks/useCloseOnScroll';
+import { postApplication } from '@/lib/applicationsApi';
 import { useSession } from '@/lib/auth-client';
 import { deleteJob } from '@/lib/jobsApi';
 import { formatRelativeDate } from '@/lib/relativeDate';
@@ -286,6 +287,14 @@ function getApplyLink(job: Job): ApplyLink | null {
 
 function DetailPageHeader({ job }: DetailPageHeaderProps) {
   const applyLink = getApplyLink(job);
+  const { data: session } = useSession();
+
+  // El clic en Postular se registra solo con sesión: el link abre siempre
+  // (keepalive dentro de postApplication para que no se corte la navegación).
+  const trackApplication = () => {
+    if (!session?.user) return;
+    void postApplication(job.id).catch(() => {});
+  };
 
   return (
     <header className={styles.header}>
@@ -305,6 +314,7 @@ function DetailPageHeader({ job }: DetailPageHeaderProps) {
               href={applyLink.href}
               target={applyLink.external ? '_blank' : undefined}
               rel={applyLink.external ? 'noopener noreferrer' : undefined}
+              onClick={trackApplication}
             >
               <applyLink.Icon size={16} aria-hidden="true" />
               {applyLink.label}

@@ -45,6 +45,15 @@ function App() {
             }
           />
           <Route path="/jobs/:jobId" element={<JobDetail />} />
+          {/* Postulaciones del usuario: lista de empleos a los que se postuló. */}
+          <Route
+            path="/my-applications"
+            element={
+              <ProtectedRoute redirectTo="/login">
+                <SearchPage mode="applications" />
+              </ProtectedRoute>
+            }
+          />
           {/* CRUD por propietario (Etapa B) + rol recruiter (Etapa C). */}
           <Route
             path="/jobs/new"
