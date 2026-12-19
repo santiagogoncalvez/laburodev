@@ -7,50 +7,35 @@ import { Skeleton } from './Skeleton';
  */
 export function HomePageSkeleton() {
   return (
-    <div className="page" role="status" aria-label="Cargando inicio">
+    <div
+      role="status"
+      aria-label="Cargando inicio"
+      style={{
+        maxWidth: 'var(--page)',
+        margin: '0 auto',
+        width: '100%',
+        paddingInline: 'var(--gutter)',
+      }}
+    >
       <div style={{ paddingBlock: 'var(--space-6) var(--space-4)' }}>
-        <Skeleton style={{ width: '55%', height: '2.5rem' }} />
         <Skeleton
-          style={{ width: '60%', height: '1rem', marginTop: 'var(--space-2)' }}
+          style={{ width: '55%', height: 'calc(var(--fs-display) * 1.25)' }}
+        />
+        <Skeleton
+          style={{
+            width: '60%',
+            height: 'calc(1rem * 1.6)',
+            marginTop: 'var(--space-2)',
+          }}
         />
         <Skeleton
           style={{
             width: '100%',
-            height: '3.5rem',
+            height: '3rem',
             borderRadius: 'var(--r-full)',
             marginTop: 'var(--space-5)',
           }}
         />
-        <div
-          style={{
-            display: 'flex',
-            gap: 'var(--space-2)',
-            marginTop: 'var(--space-3)',
-          }}
-          aria-hidden="true"
-        >
-          <Skeleton
-            style={{
-              width: '8rem',
-              height: '2.25rem',
-              borderRadius: 'var(--r-full)',
-            }}
-          />
-          <Skeleton
-            style={{
-              width: '5rem',
-              height: '2.25rem',
-              borderRadius: 'var(--r-full)',
-            }}
-          />
-          <Skeleton
-            style={{
-              width: '6rem',
-              height: '2.25rem',
-              borderRadius: 'var(--r-full)',
-            }}
-          />
-        </div>
       </div>
 
       <div style={{ paddingBlock: 'var(--space-6)' }}>
